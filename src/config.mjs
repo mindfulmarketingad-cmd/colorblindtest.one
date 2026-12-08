@@ -6,8 +6,6 @@ export const SITE = {
   publisher: 'David F.',
   location: 'Alpharetta, Georgia, USA',
   adsenseClient: 'ca-pub-9332749804326149',
-  // Google Analytics 4 measurement ID for this site. Leave empty until a GA4 property is created.
-  gaId: '',
   amazonTag: 'mindfulmar026-20',
   locale: 'en_US',
   updated: '2026-12-07',

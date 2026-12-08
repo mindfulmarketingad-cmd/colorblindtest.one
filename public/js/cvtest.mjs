@@ -185,7 +185,6 @@ function mount(root) {
       } catch (e) { if (e && e.name === 'AbortError') return; out.textContent = `${msg} ${url}`; }
     });
     const res = root.querySelector('.t-result'); res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start' });
-    try { window.gtag && window.gtag('event', 'cvtest_complete', { result_type: s.type, severity: s.severity }); } catch {}
   }
 
   intro();

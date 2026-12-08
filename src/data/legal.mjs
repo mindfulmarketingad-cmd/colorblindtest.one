@@ -23,13 +23,13 @@ export const legalPages = [
   },
   {
     url: '/privacy-policy', hub: null, kind: 'legal', nav: 'Privacy Policy', h1: 'Privacy Policy',
-    title: 'Privacy Policy – ColorBlindTest.one', description: 'How ColorBlindTest.one handles data, including Google AdSense cookies, Google Analytics, Amazon Associates links, and your choices.',
+    title: 'Privacy Policy – ColorBlindTest.one', description: 'How ColorBlindTest.one handles data, including Google AdSense cookies and Amazon Associates links, and your choices.',
     body: `${upd}
 <p>This policy explains what information is collected when you use ColorBlindTest.one ("we", "us"), published by ${SITE.publisher}, ${SITE.location}.</p>
 <h2>Test answers and tool inputs</h2><p>Our color tests and tools run in your browser. Your answers, results, and any images you load into tools such as the color blindness simulator or color picker are processed on your device and are <strong>not sent to our servers</strong>. We do not ask you to create an account.</p>
 <h2>Information collected automatically</h2><p>Like most websites, our hosting provider (Vercel) processes technical data such as IP address, browser type and requested pages to deliver and secure the site.</p>
 <h2>Advertising: Google AdSense</h2><p>We use Google AdSense to show ads. Google and its partners use cookies and similar technologies to serve ads based on your prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to our site and/or other sites on the internet. You can opt out of personalized advertising at <a href="https://adssettings.google.com" rel="noopener">Google Ads Settings</a>, and learn more at <a href="https://policies.google.com/technologies/ads" rel="noopener">How Google uses information from sites that use its services</a>. You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>. Where required by law (for example in the EEA, UK and Switzerland), consent is requested through a Google-certified consent message.</p>
-<h2>Analytics: Google Analytics</h2><p>We may use Google Analytics to understand how visitors use the site (for example, pages visited and time on page). Google Analytics uses cookies and collects data such as an online identifier and approximate location. We may record that a test was completed and its general result category (for example "normal" or "protan") as an anonymous event, never linked to your identity. You can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google Analytics opt-out browser add-on</a>.</p>
+<h2>Analytics</h2><p>We do not use Google Analytics or other third-party analytics tools on this site. Our test runs entirely in your browser, and we do not collect or store your answers or results.</p>
 <h2>Amazon Associates</h2><p>ColorBlindTest.one is a participant in the Amazon Services LLC Associates Program. When you click an Amazon link, Amazon may set cookies to attribute purchases to us. Amazon's handling of your data is covered by Amazon's privacy notice.</p>
 <h2>Cookies</h2><p>See our <a href="/cookie-policy">cookie policy</a> for details and how to control cookies.</p>
 <h2>Children</h2><p>The site is intended for a general audience. Our kids test is designed to be used with a parent or guardian, and we do not knowingly collect personal information from children under 13.</p>
@@ -68,12 +68,12 @@ export const legalPages = [
   },
   {
     url: '/cookie-policy', hub: null, kind: 'legal', nav: 'Cookie Policy', h1: 'Cookie Policy',
-    title: 'Cookie Policy – ColorBlindTest.one', description: 'Which cookies ColorBlindTest.one and its partners (Google AdSense, Google Analytics, Amazon) may use, and how to manage them.',
+    title: 'Cookie Policy – ColorBlindTest.one', description: 'Which cookies ColorBlindTest.one and its partners (Google AdSense, Amazon) may use, and how to manage them.',
     body: `${upd}
 <p>Cookies are small text files stored by your browser. ColorBlindTest.one does not set its own cookies to run the tests, but our partners may.</p>
 <table class="tbl"><thead><tr><th>Provider</th><th>Purpose</th><th>Learn more / opt out</th></tr></thead><tbody>
 <tr><td>Google AdSense</td><td>Showing and measuring ads, including personalized ads where permitted</td><td><a href="https://adssettings.google.com" rel="noopener">Ads Settings</a></td></tr>
-<tr><td>Google Analytics</td><td>Anonymous usage statistics</td><td><a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Opt-out add-on</a></td></tr>
+
 <tr><td>Amazon</td><td>Attributing purchases made through affiliate links (set on amazon.com)</td><td>Amazon's cookie notice</td></tr></tbody></table>
 <h2>Managing cookies</h2><p>You can block or delete cookies in your browser settings. Blocking cookies does not stop our tests or tools from working. Visitors in regions that require consent will see a consent message before personalized advertising cookies are used.</p>
 <p>More detail is in our <a href="/privacy-policy">privacy policy</a>.</p>`,

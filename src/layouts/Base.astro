@@ -35,7 +35,7 @@ const graph = [
 ];
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
 const isProd = import.meta.env.PROD;
-const showAds = isProd && !noindex;
+// AdSense auto-ads: site-wide, in <head>, all environments (static Astro output = standard async script).
 ---
 <!doctype html>
 <html lang="en">
@@ -70,14 +70,7 @@ const showAds = isProd && !noindex;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <script type="application/ld+json" set:html={ld} />
-    {isProd && SITE.gaId && <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>}
-    {isProd && SITE.gaId && <script is:inline define:vars={{ gaId: SITE.gaId }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', gaId);
-    </script>}
-    {showAds && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`} crossorigin="anonymous"></script>}
+    <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`} crossorigin="anonymous"></script>
     {scripts.map((s) => <script type="module" src={s}></script>)}
   </head>
   <body>
