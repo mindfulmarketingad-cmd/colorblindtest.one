@@ -9,6 +9,8 @@ export const EXTRA_SOURCES = {
   cbaEdu: ['Colour Blind Awareness – Education (information for teachers)', 'https://www.colourblindawareness.org/education/'],
   jordan: ['Jordan, Deeb, Bosten & Mollon (2010), "The dimensionality of color vision in carriers of anomalous trichromacy", Journal of Vision', 'https://doi.org/10.1167/10.8.12'],
   okabe: ['Okabe & Ito – Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people', 'https://jfly.uni-koeln.de/color/'],
+  aaoKids: ['American Academy of Ophthalmology – Testing Children for Color Blindness (2014)', 'https://www.aao.org/eye-health/news/testing-children-color-blindness'],
+  aaposScreen: ['AAPOS – Vision Screening Recommendations', 'https://aapos.org/vision-screening-patients'],
   gag: ['Game Accessibility Guidelines – Ensure no essential information is conveyed by a fixed colour alone', 'https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-a-fixed-colour-alone/'],
 };
 
@@ -20,6 +22,48 @@ const CONFUSE_TABLE = `<table class="tbl"><thead><tr><th>Protanopes tend to conf
 <p class="small">Characteristic confusions as listed by Colour Blind Awareness.</p>`;
 
 export const newPosts = [
+  {
+    url: '/blog/color-blind-test-for-kids', hub: 'blog', kind: 'article', icon: 'kids', nav: 'Color Blind Test for Kids',
+    h1: 'Color Blind Test for Kids: A Parent\'s Guide (With a Free Shape Test)',
+    title: 'Color Blind Test for Kids – Free Shape Test and Parent\'s Guide',
+    description: 'A free color blind test for kids using shapes instead of numbers, plus signs of color blindness in children, the right age to test, school tips and when to see an eye doctor.',
+    card: 'A free shape-based test children can take, plus how to run it and what to do next.',
+    intro: 'Young children often cannot read numbers yet, so the classic number plates do not work for them. Below is a free color blind test for kids that uses shapes, followed by everything parents need to know: signs to watch for, the right age to test, how to run the test at home, and what to do with the result.',
+    scripts: ['/js/cvtest.mjs'],
+    body: `<h2>Take the free color blind test for kids</h2>
+<p>This short test shows 8 dotted plates. Each hides a <strong>circle, square, triangle or star</strong>. Your child taps the shape they see, or "Nothing" if they see none. There is no timer and the buttons are big enough for small fingers. Plates are generated fresh each time, so you can retake it without your child memorizing answers.</p>
+<div class="test-mount kids-embed" data-cvtest data-preset="kids" data-mode="symbol"></div>
+<p class="small">Older children who know their numbers can take the full ${T} (14 plates) or the <a href="/color-tests/color-blind-test-for-kids">kids' shape test page</a>, which has the same test on its own page.</p>
+<h2>How to run the test with your child</h2>
+<ol><li><strong>Set up the screen.</strong> Use a tablet or computer rather than a small phone. Turn brightness up to at least 75% and switch off night mode, Night Shift, True Tone and blue-light filters.</li><li><strong>Get the light right.</strong> Sit in a well-lit room, ideally with daylight or white light. Avoid colored or very warm bulbs and glare on the screen.</li><li><strong>Practice the shapes.</strong> Before you start, check your child can name or point to a circle, square, triangle and star. If not, practice with toys or drawings first.</li><li><strong>Explain the game.</strong> "Each picture is made of dots. Some pictures hide a shape. Tap the shape you see, or tap Nothing if you can't see one."</li><li><strong>Do not help.</strong> Sit beside them but avoid hints, pointing or reactions. It is fine if they say they see nothing – that is useful information.</li><li><strong>Read the result together later.</strong> The result screen explains what the answers suggest and lists next steps.</li></ol>
+<h2>What age can children be tested?</h2>
+<p>The American Academy of Ophthalmology reported on a study of over 4,000 preschool children (ages 3 to 6) in California which found that color vision testing <strong>can be done successfully starting at about age 4</strong>. Below that age, most children cannot reliably name shapes or follow test instructions.</p>
+<p>A practical rule for parents: try the shape test once your child can confidently name the four shapes, usually around 4 years old. If the result is unclear, wait a few months and repeat it. Number plates work once a child reads numbers reliably, usually from about age 6 or 7.</p>
+<h2>Signs of color blindness in children</h2>
+<ul><li>Coloring things in unexpected colors – purple leaves, brown grass, green faces – and doing it consistently.</li><li>Trouble with color-coded games, worksheets or instructions ("put the red block on the green square").</li><li>Mixing up colors that contain red or green: red and green, brown and green, purple and blue, pink and grey.</li><li>Avoiding coloring activities, or relying on a sibling or friend to pick colors.</li><li>Struggling to see red or green pens and chalk, or colored text on colored backgrounds.</li><li>Learning color names late compared with other skills, while knowing shapes and letters well.</li><li>A color blind relative on the mother's side, such as a grandfather, uncle or brother.</li></ul>
+<p>Colour Blind Awareness stresses that problems are not limited to red and green, and that many color blind children go unnoticed: its UK studies found about 80% of color blind pupils were undiagnosed when they reached secondary school. More background in <a href="/blog/color-blindness-in-children">color blindness in children</a>.</p>
+<h2>Understanding your child's result</h2>
+<ul><li><strong>No deficiency detected</strong> – your child read the plates the way children with typical color vision do. If you still notice color mistakes, ask an eye doctor for a formal test.</li><li><strong>Possible red-green deficiency</strong> – the most common type, especially in boys. The kids' test cannot always tell protan from deutan.</li><li><strong>Possible blue-yellow deficiency</strong> – rare when inherited; worth an eye exam because it can also be caused by eye conditions.</li><li><strong>Missed the first (demonstration) plate</strong> – usually a sign that the task was not understood or the screen setup was off. Fix the setup and try again another day.</li></ul>
+<p>Young children get tired and distracted, so a single result is never definitive. A screening result is a reason to talk to an eye doctor, not a diagnosis.</p>
+<h2>How common is it in children?</h2>
+<p>Among children of Northern European ancestry, about <strong>1 in 12 boys and 1 in 200 girls</strong> have red-green color vision deficiency (MedlinePlus Genetics). In the California preschool study reported by the AAO, about 1 in 20 non-Hispanic white boys tested color blind, with lower rates in other groups and in girls. That means a typical classroom is likely to include at least one color blind child.</p>
+<h2>School tips for color blind kids</h2>
+<ul><li>Tell the teacher and ask that it is noted in your child's school record.</li><li>Ask for worksheets and displays that use labels, patterns or symbols as well as color.</li><li>Label crayons, colored pencils and paints with their color names.</li><li>Ask teachers to mark work in a high-contrast color and to avoid red or green markers for key information.</li><li>Teach your child a simple phrase: "I'm color blind – can you tell me which one is which?"</li></ul>
+<p>Our full guide for teachers and parents is <a href="/blog/color-blindness-at-school">color blindness at school</a>.</p>
+<h2>When to see a pediatric eye doctor</h2>
+<p>Book an appointment with a pediatric ophthalmologist or an optometrist who sees children if:</p>
+<ul><li>The test suggests a color vision deficiency, or the result is unclear after two tries.</li><li>Your child's color mistakes continue even though they know their color names.</li><li>There is a family history of color blindness.</li><li>Your child's color vision seems to <strong>change</strong>, or differs between the eyes – this needs prompt attention.</li><li>You notice other signs such as squinting, eye turning, very poor vision, sensitivity to light or wobbling eye movements (nystagmus).</li></ul>
+<p>Color vision is separate from routine vision screening. AAPOS recommends regular vision screening through childhood, but standard sharpness checks do not test color vision, so ask specifically for a color vision test. The AAO article notes that the study leader recommended testing by pediatric eye specialists because home assessments can be unreliable – use this test as a starting point, not a replacement.</p>
+<h2>Color blind glasses for kids</h2>
+<p>Some children enjoy trying color blind glasses, especially outdoors. They can make some colors look more distinct for many children with mild to moderate red-green deficiency, but they do not cure color blindness, they do not help them pass color vision tests, and results vary. Choose a size made for children and a seller with a return window.</p>
+{{product:enchroma-skypark}}
+<p>Compare options and sizes in <a href="/color-blind-glasses/best-color-blind-glasses-for-kids">best color blind glasses for kids</a>, and read <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a> for what the research says.</p>
+<h2>More tests and tools for families</h2>
+<ul><li><a href="/color-tests/red-green-test">Red-green test</a> – for older children who know numbers.</li><li><a href="/color-tests/blue-yellow-test">Blue-yellow test</a> – screens for the rarer tritan type.</li><li><a href="/color-tests/hue-arrangement-test">Hue arrangement test</a> – put colored chips in order; works for older kids and teens.</li><li><a href="/color-tools/color-blindness-simulator">Color blindness simulator</a> – see a photo the way your child might see it.</li><li><a href="/color-tools/color-picker">Color picker</a> – helps older kids name colors in pictures.</li></ul>`,
+    faq: [['What is the best color blind test for kids?', 'For children who cannot read numbers yet, a shape-based test like ours works best: dotted plates hide a circle, square, triangle or star. An eye doctor can confirm the result with clinical tests designed for children.'], ['At what age can a child take a color blind test?', 'Usually from about age 4, once they can reliably name shapes. A large study reported by the American Academy of Ophthalmology found successful color vision testing can start at age 4.'], ['Can a 3-year-old be tested for color blindness?', 'It is difficult because most 3-year-olds cannot follow the instructions reliably. Watch for signs, then try a shape test around age 4 or ask a pediatric eye doctor.'], ['Is an online color blind test accurate for children?', 'It is a useful screening tool when the screen and lighting are set up well, but it is not a diagnosis. Young children get tired and distracted, so confirm any concern with a pediatric eye doctor.'], ['Are girls ever color blind?', 'Yes, but it is much less common: about 1 in 200 girls compared with about 1 in 12 boys of Northern European ancestry.'], ['Should I tell my child\'s school?', 'Yes. Teachers can use labels and patterns instead of color alone, which helps your child keep up with color-coded work.']],
+    sources: ['aaoKids', 'aaposScreen', 'medlineCvd', 'cbaEdu', 'cba'],
+    related: ['/color-tests/color-blind-test-for-kids', '/blog/color-blindness-at-school', '/color-blind-glasses/best-color-blind-glasses-for-kids', '/blog/color-blindness-in-children'],
+  },
   {
     url: '/blog/red-green-color-blindness', hub: 'blog', kind: 'article', icon: 'redgreen', nav: 'Red-Green Color Blindness',
     h1: 'Red-Green Color Blindness: Types, Signs and How to Test',
@@ -223,7 +267,7 @@ ${CONFUSE_TABLE}
 <ul><li>Uses unusual colors in drawings (purple skies, brown grass) or avoids coloring tasks.</li><li>Struggles with color-coded instructions or games, or copies a neighbour's color choices.</li><li>Finds certain pens, chalk or highlighters hard to read.</li><li>Confuses colors consistently, for example purple and blue, or green and brown.</li><li>Has a color blind brother, maternal grandfather or uncle.</li></ul>
 <p>See also <a href="/blog/color-blindness-in-children">color blindness in children</a> for younger ages.</p>
 <h2>Screening</h2>
-<p>Our <a href="/color-tests/color-blind-test-for-kids">color blind test for kids</a> uses shapes instead of numbers, so pre-readers can take it with an adult. Older children can take the main ${T}. A screening result is a reason to book an eye exam and tell the school – not a diagnosis.</p>
+<p>Our <a href="/blog/color-blind-test-for-kids">color blind test for kids</a> uses shapes instead of numbers, so pre-readers can take it with an adult. Older children can take the main ${T}. A screening result is a reason to book an eye exam and tell the school – not a diagnosis.</p>
 <h2>Classroom adjustments that help everyone</h2>
 <ul><li><strong>Never rely on color alone</strong>: add labels, patterns, symbols or numbers to worksheets, charts and displays.</li><li><strong>Name the color and the position</strong>: "the red circle at the top left".</li><li><strong>Use strong contrast</strong>: black or dark blue marker on white boards; white or yellow chalk on dark boards. Avoid red and green markers for key information.</li><li><strong>Mark in a color the child can see</strong>, or use ticks and symbols with a consistent meaning.</li><li><strong>Label colored pencils and paints</strong> with their color names.</li><li><strong>Check printed and on-screen materials</strong> with a simulator such as our <a href="/color-tools/color-blindness-simulator">color blindness simulator</a> or the <a href="/color-tools/color-blind-palette-checker">palette checker</a>.</li></ul>
 <h2>Exams and assessments</h2>
@@ -307,7 +351,9 @@ export const DEEP = {
 <h2>Glasses for blue-yellow deficiency</h2>
 <p>Most color blind glasses target red-green deficiency. Pilestone offers Lens E options for blue-yellow deficiency in its multi-style listing; availability varies by style.</p>
 {{product:pilestone-styles}}`,
-  '/blog/color-blindness-in-children': `<h2>Talking to your child about it</h2>
+  '/blog/color-blindness-in-children': `<h2>Testing your child</h2>
+<p>Our <a href="/blog/color-blind-test-for-kids">color blind test for kids</a> guide includes a free shape-based test for children who cannot read numbers yet, plus step-by-step instructions for parents.</p>
+<h2>Talking to your child about it</h2>
 <ul><li>Keep it matter-of-fact: it is common, it is not their fault, and it does not affect intelligence.</li><li>Give them a simple phrase for asking for help with colors.</li><li>Label crayons, pens and clothes so they can be independent.</li></ul>
 <h2>Kids' color blind glasses</h2>
 <p>Some children enjoy trying color blind glasses outdoors. They do not cure color blindness and do not work for everyone, so choose a seller with a return policy.</p>

@@ -88,7 +88,7 @@ ${how}${caveat}`,
 <ul><li>Outdoor lenses are sunglasses; they are not meant for classrooms.</li><li>Tell teachers about your child's color vision – glasses or not, color-coded worksheets can be a problem. See <a href="/blog/color-blindness-in-children">color blindness in children</a>.</li><li>Keep expectations realistic: glasses help some kids enjoy color more, but they are not a cure.</li></ul>
 ${how}${caveat}`,
     faq: [['What age can kids wear color blind glasses?', 'The EnChroma Skypark listing says it is designed for children 8+ and teens. Check each product\'s sizing.']],
-    related: ['/blog/color-blindness-in-children', '/color-tests/color-blind-test-for-kids', '/blog/how-common-is-color-blindness'],
+    related: ['/blog/color-blind-test-for-kids', '/blog/color-blindness-in-children', '/color-tests/color-blind-test-for-kids', '/blog/how-common-is-color-blindness'],
   },
   {
     url: '/color-blind-glasses/best-outdoor-and-indoor-color-blind-glasses', hub: 'glasses', kind: 'guide', icon: 'screen', nav: 'Best Outdoor & Indoor',
