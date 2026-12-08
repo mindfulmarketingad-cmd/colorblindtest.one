@@ -36,7 +36,13 @@ const schema = [
 ];
 ---
 <Base title="Color Blind Test – Free Online Color Blindness Test" description="Take our free color blind test online: original Ishihara-style plates screen for red-green and blue-yellow color blindness in about 2 minutes. Instant results." schema={schema} scripts={['/js/cvtest.mjs']}>
-  <section class="hero">
+  <link slot="head" rel="preload" as="image" type="image/avif" imagesrcset="/images/hero/eye-640.avif 640w, /images/hero/eye-960.avif 960w, /images/hero/eye-1440.avif 1440w, /images/hero/eye-2000.avif 2000w" imagesizes="100vw" fetchpriority="high" />
+  <section class="hero hero-photo">
+    <picture class="hero-bg">
+      <source type="image/avif" srcset="/images/hero/eye-640.avif 640w, /images/hero/eye-960.avif 960w, /images/hero/eye-1440.avif 1440w, /images/hero/eye-2000.avif 2000w" sizes="100vw" />
+      <source type="image/webp" srcset="/images/hero/eye-640.webp 640w, /images/hero/eye-960.webp 960w, /images/hero/eye-1440.webp 1440w, /images/hero/eye-2000.webp 2000w" sizes="100vw" />
+      <img src="/images/hero/eye-960.webp" alt="" width="2000" height="1334" fetchpriority="high" decoding="async" />
+    </picture>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="eyebrow">Free · No sign-up · About 2 minutes</p>
@@ -50,10 +56,11 @@ const schema = [
           <li><span set:html={icon('check', 18)} /> 100% free</li><li><span set:html={icon('check', 18)} /> No sign-up</li><li><span set:html={icon('check', 18)} /> Works on any device</li><li><span set:html={icon('check', 18)} /> Results in ~2 minutes</li>
         </ul>
       </div>
-      <div class="hero-art" aria-hidden="true">
+      <div class="hero-art hero-art-off" aria-hidden="true">
         <svg viewBox="0 0 200 200" class="hero-plate"><circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="2"/>{Array.from({ length: 140 }, (_, i) => { const a = i * 2.39996, r = 6 + Math.sqrt(i) * 7.4; const x = 100 + r * Math.cos(a), y = 100 + r * Math.sin(a); return r < 92 ? <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={(2.4 + (i % 5) * 0.9).toFixed(1)} fill={Math.abs(x - 104) < 9 && y > 55 && y < 150 || (y > 52 && y < 66 && x > 82 && x < 113) ? '#000' : '#c8c8c8'} /> : null; })}</svg>
       </div>
     </div>
+    <p class="hero-credit">Photo: <a href="https://unsplash.com/photos/close-up-photo-of-human-eye-Uo87K3AkF-4" rel="noopener">Joel Staveley</a> on <a href="https://unsplash.com/" rel="noopener">Unsplash</a></p>
   </section>
 
   <section class="how" aria-labelledby="how-h">
