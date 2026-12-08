@@ -76,7 +76,7 @@ ${DISCLAIM}`,
   };
 });
 const index = {
-  url: BASE, hub: 'tests', set: 'kids', setIndex: true, extra: true, kind: 'setpage', icon: 'kids', nav: 'Kids Tests by Age',
+  url: BASE, hub: 'tests', set: 'kids', setIndex: true, extra: true, kind: 'setpage', icon: 'kids', nav: 'Kids Tests by Age', scripts: ['/js/cvtest.mjs'],
   h1: 'Color Blind Tests for Kids, by Age (3–10)',
   title: 'Color Blind Test for Kids by Age – Ages 3 to 10',
   description: 'Free shape-based color blind tests for children aged 3 to 10, with age-by-age guidance for parents on how to test, what to look for and when to see an eye doctor.',
@@ -84,6 +84,7 @@ const index = {
   intro: 'Choose your child\'s age for a version of our shape plate test with guidance written for that stage – from playful pointing at 3 to full tests at 10.',
   body: `<ul class="set-grid">${members.map((m) => `<li><a href="${m.url}">Color blind test for ${m.nav.replace('Ages ', '')}-year-olds</a></li>`).join('')}</ul>
 <h2>Why test by age?</h2><p>Children develop the skills a test needs – naming colors, recognizing shapes and numbers, concentrating – at different ages. The CDC lists "names a few colors of items" as a 4-year milestone, and the Multi-Ethnic Pediatric Eye Disease Study found color vision testing could be done successfully from about age 4. Our age pages explain what is realistic at each stage.</p>
+<h2>Try the shape test now</h2><div class="test-mount ps" data-cvtest data-preset="kids"></div>
 <h2>Which version should you use?</h2><p>Younger children (3–5) do best with very short sessions and shapes they can point to; the pages for these ages focus on naming shapes and keeping attention. Children of 6–8 can usually trace or describe shapes and follow simple instructions. From about 9–10, many children can manage the standard number plates in our main test as well as the shape version.</p>
 <h2>When to see an eye doctor</h2><p>An online screening cannot diagnose colour blindness. If any version suggests a colour vision difference, if your child regularly mixes up colours they otherwise know, or if colour blindness runs in the family (especially on the mother's side, since the common types are inherited on the X chromosome), ask an optometrist or ophthalmologist for a proper colour vision test. Early awareness helps teachers adapt colour-coded work.</p>
 <p>All versions use the same shape plates as our <a href="/color-tests/color-blind-test-for-kids">color blind test for kids</a>. Older children can also take the main ${T}.</p>${DISCLAIM}`,
