@@ -300,3 +300,44 @@ input[type=range] { width: 160px; accent-color: #000; min-height: 44px; }
 .t-you { display: inline-block; background: var(--ink); color: #fff; border-radius: 99px; padding: 0 10px; font-size: 1rem; margin-left: 6px; }
 .linkbtn { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; min-height: 0; }
 .eye-note { border-left: 6px solid var(--ink); background: var(--soft); padding: 14px 18px; margin: 28px 0; border-radius: 0 10px 10px 0; }
+
+/* Brand accent: dark orange #C2410C (5.2:1 vs white – WCAG AA for text, both ways) */
+:root { --accent: #c2410c; --accent-dark: #9a3412; --accent-soft: #fff3ec; --accent-light: #fdba74; }
+a { color: var(--accent); }
+.logo, .card a, .btn { color: var(--ink); }
+.crumbs a { text-decoration-color: currentColor; }
+a:hover { color: var(--accent-dark); }
+.nav-toggle nav a:not(.btn), .crumbs a { color: var(--ink); }
+.btn-primary, .btn-primary:hover, .nav-cta { color: #fff; }
+.btn-primary { background: var(--accent); border-color: var(--accent); }
+.btn-primary:hover, .btn-primary:focus-visible { background: var(--accent-dark); border-color: var(--accent-dark); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent-dark); background: var(--accent-soft); }
+:focus-visible { outline-color: var(--accent); }
+.site-header { border-bottom-color: var(--accent); }
+.eyebrow { color: var(--accent); }
+.site-footer { border-top: 6px solid var(--accent); }
+.site-footer a:hover { color: var(--accent-light); }
+.step-n { color: var(--accent-light); }
+.step-ico { border-color: var(--accent-light); }
+.how .btn-primary, .how .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.how .btn-primary:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.card a:hover { box-shadow: 4px 4px 0 var(--accent); }
+.card-more { color: var(--accent); }
+.card-ico { box-shadow: inset 0 -6px 0 var(--accent); }
+.t-dots li.cur { background: var(--accent); border-color: var(--accent); color: #fff; outline-color: var(--accent); }
+.t-bar span, .t-timer span { background: var(--accent); }
+.t-tips { border-left: 5px solid var(--accent); }
+.t-meaning li.is-you { border-color: var(--accent); background: var(--accent-soft); }
+.t-you { background: var(--accent); }
+.eye-note { border-left-color: var(--accent); }
+.toc { border-left: 5px solid var(--accent); }
+input[type=radio], input[type=checkbox], input[type=range] { accent-color: var(--accent); }
+.nav-toggle li a:not(.btn):hover { color: var(--accent-dark); }
+
+.t-axis meter { accent-color: var(--accent); }
+.t-axis meter::-webkit-meter-optimum-value { background: var(--accent); }
+.t-axis meter::-moz-meter-bar { background: var(--accent); }
+@media (min-width: 900px) {
+  .nav-toggle:not([open]) > nav { display: block; }
+  .nav-toggle::details-content { content-visibility: visible; }
+}

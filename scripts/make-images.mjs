@@ -26,6 +26,7 @@ function art(slug, iconName, w = 1200, h = 630) {
   const s = 9; // icon scale (24 -> 216px)
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">
   <rect width="${w}" height="${h}" fill="#000"/>
+  <rect width="${w}" height="14" fill="#c2410c"/>
   <g stroke="#222" stroke-width="1">${Array.from({ length: 12 }, (_, i) => `<line x1="0" y1="${i * 56}" x2="${w}" y2="${i * 56}"/>`).join('')}</g>
   <circle cx="${w * 0.25}" cy="${cy}" r="170" fill="none" stroke="#fff" stroke-width="3"/>
   <g transform="translate(${w * 0.25 - 12 * s} ${cy - 12 * s}) scale(${s})" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${(iconPaths[iconName] || iconPaths.tests).replace(/fill="currentColor"/g, 'fill="#fff"')}</g>
