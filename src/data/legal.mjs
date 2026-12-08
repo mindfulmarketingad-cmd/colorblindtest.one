@@ -1,4 +1,5 @@
 import { SITE } from '../config.mjs';
+import { authorityPages } from './authority.mjs';
 const E = `<a href="mailto:${SITE.email}">${SITE.email}</a>`;
 const upd = '<p class="small muted">Last updated: December 7, 2026</p>';
 
@@ -87,4 +88,5 @@ export const legalPages = [
 <h2>Known limitations</h2><p>By their nature, color vision tests depend on color and are not accessible to people who are blind. Some canvas-based tools are harder to use with a screen reader; text results are provided where possible.</p>
 <h2>Feedback</h2><p>If you meet a barrier, email ${E}. We aim to respond within five business days. Designers can also use our <a href="/color-tools/contrast-checker">contrast checker</a>.</p>`,
   },
+  ...authorityPages,
 ];

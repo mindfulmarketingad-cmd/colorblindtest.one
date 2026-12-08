@@ -28,7 +28,7 @@ const ldBreadcrumb = breadcrumbs?.length
   ? { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.url, SITE.url).href })) }
   : null;
 const graph = [
-  { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/`, logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 }, email: SITE.email, address: { '@type': 'PostalAddress', addressLocality: 'Alpharetta', addressRegion: 'GA', addressCountry: 'US' } },
+  { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/`, founder: { '@type': 'Person', '@id': `${SITE.url}/author/david-f#person`, name: SITE.publisher, url: `${SITE.url}/author/david-f` }, logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 }, email: SITE.email, address: { '@type': 'PostalAddress', addressLocality: 'Alpharetta', addressRegion: 'GA', addressCountry: 'US' } },
   { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, alternateName: 'Color Blind Test', inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#organization` } },
   ...(ldBreadcrumb ? [ldBreadcrumb] : []),
   ...schema,

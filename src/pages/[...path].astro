@@ -32,7 +32,7 @@ const toc = isArticle || p.toc ? [...body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>
 const kids = isHub ? childrenOf(p.hub) : [];
 const core = kids.filter((k) => !k.extra), extras = kids.filter((k) => k.extra);
 const related = (p.related || []).map(getPage).filter(Boolean);
-const schema = [pageSchema(p, image), faqSchema(p.faq)].filter(Boolean);
+const schema = [pageSchema(p, image), faqSchema(p.faq), p.schemaExtra].filter(Boolean);
 ---
 <Base title={p.title} description={p.description} breadcrumbs={crumbs} schema={schema} scripts={p.scripts} type={isArticle ? 'article' : 'website'} published={isArticle ? '2026-12-07' : undefined} modified={isArticle ? '2026-12-07' : undefined} image={image}>
   <article class={`page page-${p.kind}`}>
@@ -40,7 +40,8 @@ const schema = [pageSchema(p, image), faqSchema(p.faq)].filter(Boolean);
       <p class="eyebrow">{hub ? hub.name : 'ColorBlindTest.one'}</p>
       <h1>{p.h1}</h1>
       {p.intro && <p class="lede">{p.intro}</p>}
-      {(isArticle || isSet) && <p class="byline small">By David F. · {isSet ? 'Last reviewed' : 'Updated'} December 7, 2026{p.sources ? ' · Sources cited below' : ''}</p>}
+      {(isArticle || isSet) && <p class="byline small">By <a href="/author/david-f">David F.</a> · Last reviewed December 7, 2026{p.sources ? ' · Sources cited below' : ''} · <a href="/editorial-policy">Editorial policy</a></p>}
+      {(p.kind === 'test' || p.kind === 'tool') && <p class="byline small">Built by <a href="/author/david-f">David F.</a> · Last reviewed December 7, 2026 · <a href="/methodology">How our tests work</a></p>}
     </header>
     {interactive && <section class="wrap widget" aria-label={p.nav || p.h1} set:html={p.widget} />}
     {!interactive && (

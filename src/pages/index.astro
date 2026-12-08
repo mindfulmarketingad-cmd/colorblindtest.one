@@ -27,12 +27,20 @@ const faq = [
   ['How common is color blindness?', 'About 1 in 12 men and 1 in 200 women have color vision deficiency, according to the National Eye Institute and Colour Blind Awareness. More in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.'],
   ['Can color blindness be cured?', 'Inherited color blindness has no cure today, but most people adapt, and aids such as special glasses and color apps can help. See <a href="/blog/is-color-blindness-curable">is color blindness curable?</a>'],
   ['Do color blind glasses work?', 'They can make some colors easier to tell apart, mainly for mild to moderate red-green deficiency, but they do not restore normal color vision. Compare options on our <a href="/color-blind-glasses">Color Blind Glasses hub</a>.'],
+  ['What is the Ishihara test, and is this the same?', 'The Ishihara test is the classic printed plate test for red-green color blindness. Our test works on the same principle, with numbers hidden in colored dots, but uses original plates generated on screen and adds blue-yellow plates. Read <a href="/blog/ishihara-test-explained">the Ishihara test explained</a> or try our <a href="/color-tests/ishihara-test">Ishihara-style test</a>.'],
+  ['Is a colour blind test different from a color blind test?', 'No – “colour” is the British and Commonwealth spelling. The colour blind test on this page is the same screening used worldwide, and the results apply wherever you live.'],
+  ['What does it mean if I cannot see the number?', 'Missing several plates in a row, especially the easier ones, can point to a color vision deficiency. Missing one subtle plate is common. Check your screen settings and try again, then see an eye care professional if the result repeats.'],
+  ['How do doctors test for color blindness?', 'Eye doctors usually start with plate tests like Ishihara and may add arrangement tests (such as the Farnsworth D-15) or an anomaloscope to confirm the type and severity, according to <a href="https://medlineplus.gov/ency/article/003387.htm">MedlinePlus</a>.'],
+  ['Can you become color blind later in life?', 'Yes. Most color blindness is inherited, but the National Eye Institute notes it can also be caused by eye diseases, some medicines and injury. A new change in color vision is a reason to see an eye doctor promptly.'],
+  ['Is there a color blind test for kids?', 'Yes. Young children who cannot read numbers can use our <a href="/color-tests/color-blind-test-for-kids">shape-based color blind test for kids</a>, or pick a version for their age in our <a href="/color-tests/kids">kids tests by age</a>.'],
+  ['How does this color blind test work?', 'Each plate uses colors that differ for only one cone type, with random dot sizes and brightness. Read the full details, scoring rules and research in <a href="/methodology">how our tests work</a>.'],
   ['Can I take the test on my phone?', 'Yes. The test works on phones, tablets and computers. Use the largest screen you have and turn brightness up.'],
   ['Is my data saved?', 'No. The test runs in your browser and your answers are not sent to our servers. See our <a href="/privacy-policy">privacy policy</a>.'],
 ];
 const schema = [
   { '@type': 'WebApplication', name: 'Color Blind Test', url: `${SITE.url}/`, description: 'Free online color blindness test with original Ishihara-style plates.', applicationCategory: 'HealthApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, image: `${SITE.url}/images/home.webp` },
   faqSchema(faq),
+  { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Color Blind Test', item: `${SITE.url}/` }] },
 ];
 ---
 <Base title="Color Blind Test – Free Online Color Blindness Test" description="Take our free color blind test online: original Ishihara-style plates screen for red-green and blue-yellow color blindness in about 2 minutes. Instant results." schema={schema} scripts={['/js/cvtest.mjs']}>
@@ -47,7 +55,7 @@ const schema = [
       <div class="hero-copy">
         <p class="eyebrow">Free · No sign-up · About 2 minutes</p>
         <h1>Color Blind Test – Free Online Color Blindness Test</h1>
-        <p class="lede">Find out how you see color. Read the numbers hidden in our original dotted plates and get an instant estimate of your color vision type and severity.</p>
+        <p class="lede">Take our free color blind test to find out how you see color. Read the numbers hidden in our original dotted plates and get an instant estimate of your color vision type and severity.</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#test">Start Test</a>
           <a class="btn btn-outline btn-lg" href="/color-tests">View Other Tests</a>
@@ -122,7 +130,8 @@ const schema = [
 
   <section class="wrap prose home-about">
     <h2>About this color blind test</h2>
-    <p>Our color blind test uses original pseudo-isochromatic plates generated in your browser. Each plate hides a number among dots whose colors differ only for one type of cone cell, so a figure that is obvious with typical color vision can disappear with protan (red-weak), deutan (green-weak) or tritan (blue-weak) vision. Plates come in four difficulty levels to estimate severity.</p>
+    <p>Our color blind test uses original pseudo-isochromatic plates generated in your browser. Each plate hides a number among dots whose colors differ only for one type of cone cell, so a figure that is obvious with typical color vision can disappear with protan (red-weak), deutan (green-weak) or tritan (blue-weak) vision. Plates come in four difficulty levels to estimate severity. The full method, scoring rules and research are on our <a href="/methodology">how our tests work</a> page.</p>
+    <p>Whether you call it a color blind test, a colour blind test or a color vision test, the aim is the same: a quick, free screening you can take on any device before talking to an eye care professional. Explore more ways to check your vision in our <a href="/color-tests/pairs">color pair tests</a>, <a href="/color-tests/kids">kids tests by age</a>, and guides to <a href="/blog/jobs">color blindness and jobs</a> and <a href="/blog/driving">driving rules</a>.</p>
     <p>Color vision deficiency is common: the National Eye Institute says about 1 in 12 men have it, and many don't know. If your result suggests a deficiency, read <a href="/blog/types-of-color-blindness">types of color blindness</a>, see your type with the <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>, and compare <a href="/color-blind-glasses/best-color-blind-glasses">color blind glasses</a>.</p>
     <p class="note"><strong>Screening only, not a medical diagnosis.</strong> Always see an eye care professional for a clinical color vision exam. <a href="/medical-disclaimer">Medical disclaimer</a>.</p>
   </section>
