@@ -4,7 +4,7 @@ const MOTIF = {
   reaction: 'a stopwatch', cambridge: 'a dotted ring with a gap like the letter C', personality: 'an artist\'s palette', redgreen: 'two overlapping circles',
   blueyellow: 'a half-filled circle', kids: 'a star shape', jobs: 'a briefcase', hue15: 'an arc of color chips', picker: 'an eyedropper',
   simulator: 'an eye', mixer: 'two overlapping paint drops', wheel: 'a color wheel', screen: 'a computer monitor', contrast: 'a half black, half white circle',
-  palette: 'swatch strips', hex: 'a hash symbol', blog: 'a document', glasses: 'a pair of glasses', tests: 'a dotted circle', tools: 'a wrench',
+  palette: 'swatch strips', hex: 'a hash symbol', blog: 'a document', glasses: 'a pair of glasses', tests: 'a dotted circle', tools: 'a wrench', check: 'a check mark',
 };
 export function altFor(p) {
   const m = MOTIF[p.icon] || 'abstract dots';

@@ -49,7 +49,7 @@ ${local}`,
       ['Is my image uploaded?', 'No. The image is processed on your device and never leaves your browser.'],
       ['Is this exactly what color blind people see?', 'No simulation is exact; color perception varies. It is a good guide for design and for understanding common confusions.'],
     ],
-    related: ['/blog/protanopia-vs-deuteranopia', '/color-blind-glasses/best-color-blind-glasses', '/color-tests/ishihara-test'],
+    related: ['/blog/red-green-color-blindness', '/color-blind-glasses/best-color-blind-glasses', '/color-tests/ishihara-test'],
   },
   {
     url: '/color-tools/color-mixer', hub: 'tools', kind: 'tool', icon: 'mixer', nav: 'Color Mixer',

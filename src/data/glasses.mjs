@@ -64,10 +64,10 @@ ${caveat}`,
 <h2>For strong or severe red-green</h2>
 {{product:pilestone-tp025}}
 <h2>What to expect</h2>
-<p>Expect some colors to look more saturated and some pairs easier to separate, not "normal" color vision. Many people notice the most difference outdoors in bright light. Learn about the evidence in <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a> and the differences between types in <a href="/blog/protanopia-vs-deuteranopia">protanopia vs deuteranopia</a>.</p>
+<p>Expect some colors to look more saturated and some pairs easier to separate, not "normal" color vision. Many people notice the most difference outdoors in bright light. Learn about the evidence in <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a> and the differences between types in <a href="/blog/red-green-color-blindness">protanopia vs deuteranopia</a>.</p>
 ${how}${caveat}`,
     faq: [['Do glasses work for deuteranopia?', 'Results are usually weaker for dichromats (missing a cone type) than for anomalous trichromats, but some people still notice a difference.']],
-    related: ['/blog/protanopia-vs-deuteranopia', '/color-tests/red-green-test', '/color-tools/color-blindness-simulator'],
+    related: ['/blog/red-green-color-blindness', '/color-tests/red-green-test', '/color-tools/color-blindness-simulator'],
   },
   {
     url: '/color-blind-glasses/best-color-blind-glasses-for-kids', hub: 'glasses', kind: 'guide', icon: 'kids', nav: 'Best for Kids',
@@ -141,7 +141,7 @@ ${how}${caveat}`,
 <p>If you know you are deutan or protan and want type-specific lenses with a long trial period, EnChroma is the safer bet. If you want to spend less, have blue-yellow deficiency, or want a clip-on, Pilestone's range is wider. Pilestone's own listing says there is a 10–15% chance its glasses will not work for a given person even with the recommended lens – a reminder that results are individual. Take our ${T} first and read <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a></p>
 ${how}${caveat}`,
     faq: [['Are Pilestone glasses as good as EnChroma?', 'They use different lens designs and prices. Some users prefer one, some the other; a return window lets you find out.']],
-    related: ['/blog/do-color-blind-glasses-work', '/color-tests/red-green-test', '/blog/protanopia-vs-deuteranopia'],
+    related: ['/blog/do-color-blind-glasses-work', '/color-tests/red-green-test', '/blog/red-green-color-blindness'],
   },
   {
     url: '/color-blind-glasses/color-blind-glasses-over-prescription-glasses', hub: 'glasses', kind: 'guide', icon: 'glasses', nav: 'Over Prescription Glasses',

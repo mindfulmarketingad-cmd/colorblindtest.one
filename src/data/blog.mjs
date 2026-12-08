@@ -1,5 +1,7 @@
+import { newPosts, DEEP, EXTRA_SOURCES } from './blog-extra.mjs';
 const T = '<a href="/">color blind test</a>';
 export const SOURCES = {
+  ...EXTRA_SOURCES,
   nei: ['National Eye Institute – Color Blindness', 'https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness'],
   aao: ['American Academy of Ophthalmology – What Is Color Blindness?', 'https://www.aao.org/eye-health/diseases/what-is-color-blindness'],
   cba: ['Colour Blind Awareness – About Colour Blindness', 'https://www.colourblindawareness.org/colour-blindness/'],
@@ -31,7 +33,7 @@ const hueSvg = `<svg viewBox="0 0 600 160" role="img" aria-labelledby="hue-t"><t
 <text x="10" y="100" font-size="13" font-weight="700">Order with crossings</text>${[0, 1, 9, 3, 8, 2, 7, 4, 10, 5, 6, 11].map((v, i) => `<rect x="${130 + i * 38}" y="82" width="30" height="30" rx="4" fill="hsl(0,0%,${15 + v * 6}%)"/>`).join('')}
 <text x="130" y="145" font-size="12" fill="#444">Grey stands in for hue here. Large jumps back and forth across the hue circle form the pattern clinicians read.</text></svg>`;
 
-export const blogPages = [
+const basePages = [
   {
     url: '/blog', hub: 'blog', kind: 'hub', icon: 'blog', nav: 'Blog',
     h1: 'Color Blindness Blog: Guides, Facts and Research',
@@ -59,7 +61,7 @@ export const blogPages = [
 <li><strong>Tritan (blue-weak):</strong> the short-wavelength "blue" cones are missing or faulty. Blues and greens, and yellows and pinks, are confused. Inherited tritan defects are rare.</li>
 <li><strong>Monochromacy:</strong> little or no color vision. Achromatopsia, seen in about 1 in 33,000 people according to Colour Blind Awareness, often comes with light sensitivity and reduced sharpness. Blue cone monochromacy is another rare form.</li>
 </ul>
-<p>Protan and deutan together are called <em>red-green color blindness</em>. See our detailed guide to <a href="/blog/types-of-color-blindness">types of color blindness</a> and <a href="/blog/protanopia-vs-deuteranopia">protanopia vs deuteranopia</a>.</p>
+<p>Protan and deutan together are called <em>red-green color blindness</em>. See our detailed guide to <a href="/blog/types-of-color-blindness">types of color blindness</a> and <a href="/blog/red-green-color-blindness">protanopia vs deuteranopia</a>.</p>
 
 <h2 id="causes-and-prevalence">Causes and how common it is</h2>
 <p>Most color blindness is inherited. The genes for the red and green cone pigments sit on the X chromosome, which is why it is far more common in men: Colour Blind Awareness and NEI both cite about <strong>1 in 12 men (8%)</strong> and <strong>1 in 200 women (0.5%)</strong>. The American Academy of Ophthalmology (AAO) says it is usually passed from mother to son. Rates are higher in populations of Northern European ancestry.</p>
@@ -145,7 +147,7 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
 <tr><td>Deuteranomaly</td><td>Green (M) cones shifted</td><td>about 5%</td></tr><tr><td>Deuteranopia</td><td>Green cones missing</td><td>about 1%</td></tr>
 <tr><td>Protanomaly</td><td>Red (L) cones shifted</td><td>about 1%</td></tr><tr><td>Protanopia</td><td>Red cones missing</td><td>about 1%</td></tr></tbody></table>
 <p class="small">*Approximate breakdown of the ~8% of men with inherited CVD, from Colour Blind Awareness.</p>
-<p>Red-green color blind people do not simply swap red and green. Colour Blind Awareness points out that any colors with a red or green component can be confused – for example blue and purple, or pink and grey. Compare the two in <a href="/blog/protanopia-vs-deuteranopia">protanopia vs deuteranopia</a>.</p>
+<p>Red-green color blind people do not simply swap red and green. Colour Blind Awareness points out that any colors with a red or green component can be confused – for example blue and purple, or pink and grey. Compare the two in <a href="/blog/red-green-color-blindness">protanopia vs deuteranopia</a>.</p>
 <h2>Blue-yellow types</h2>
 <p>Tritanomaly (shifted S cones) and tritanopia (missing S cones) affect blue-yellow discrimination. Inherited tritan defects are very rare; acquired blue-yellow loss is more common with age and eye disease. Read <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia: blue-yellow color blindness</a>.</p>
 <h2>Monochromacy</h2>
@@ -155,30 +157,6 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
     faq: [['What is the most common type of color blindness?', 'Deuteranomaly (green-weak), affecting about 5% of men according to Colour Blind Awareness.'], ['Is there a type where you see no color?', 'Yes, achromatopsia, but it is very rare – about 1 in 33,000 people.']],
     sources: ['cbaTypes', 'cba', 'aao', 'nei'],
     related: ['/color-tests/ishihara-test', '/color-tools/color-blindness-simulator', '/color-blind-glasses/best-color-blind-glasses'],
-  },
-  {
-    url: '/blog/protanopia-vs-deuteranopia', hub: 'blog', kind: 'article', icon: 'redgreen', nav: 'Protanopia vs Deuteranopia',
-    h1: 'Protanopia vs Deuteranopia: What Is the Difference?',
-    title: 'Protanopia vs Deuteranopia – Differences, Symptoms and Tests',
-    description: 'Protanopia vs deuteranopia (and protanomaly vs deuteranomaly): which cones are affected, which colors get confused, how common each is, and how to tell them apart.',
-    intro: 'Both are forms of red-green color blindness, and they share many confusions. But there are telling differences.',
-    body: `<h2>The core difference</h2>
-<p><strong>Protanopia</strong> means the long-wavelength (red) cones are missing; <strong>deuteranopia</strong> means the medium-wavelength (green) cones are missing. The milder versions are protanomaly and deuteranomaly, where those cones are present but shifted.</p>
-<h2>Typical confusions</h2>
-<p>Colour Blind Awareness lists characteristic confusions for each:</p>
-<table class="tbl"><thead><tr><th>Protanopes tend to confuse</th><th>Deuteranopes tend to confuse</th></tr></thead><tbody>
-<tr><td>Black with many shades of red</td><td>Mid-reds with mid-greens</td></tr>
-<tr><td>Dark brown with dark green, orange and red</td><td>Blue-greens with grey and mid-pinks</td></tr>
-<tr><td>Some blues with reds, purples and dark pinks</td><td>Bright greens with yellows</td></tr>
-<tr><td>Mid-greens with some oranges</td><td>Pale pinks with light grey or white; light blues with lilac</td></tr></tbody></table>
-<p>The quickest everyday clue: reds look <em>dark</em> to protans, because the cones most sensitive to long wavelengths are missing. A red traffic light or a red laser pointer can look dim.</p>
-<h2>How common?</h2>
-<p>Among men, Colour Blind Awareness estimates about 1% each for protanopia, deuteranopia and protanomaly, and about 5% for deuteranomaly. Deutan types together are therefore the most common.</p>
-<h2>Why the difference matters</h2>
-<p>Some <a href="/color-blind-glasses/best-glasses-for-red-green-color-blindness">color blind glasses</a> come in separate protan and deutan lenses, and certain jobs care about severity. To tell which you have, take the <a href="/color-tests/red-green-test">red-green test</a> or the main ${T}, and compare your type in the <a href="/color-tools/color-blindness-simulator">simulator</a>.</p>`,
-    faq: [['Which is worse, protanopia or deuteranopia?', 'Neither is simply "worse". Protans also lose brightness in reds, which can matter for signal lights; deutans are more common.']],
-    sources: ['cbaTypes', 'nei'],
-    related: ['/color-tests/red-green-test', '/color-blind-glasses/best-glasses-for-red-green-color-blindness', '/color-tools/color-blindness-simulator'],
   },
   {
     url: '/blog/how-common-is-color-blindness', hub: 'blog', kind: 'article', icon: 'tests', nav: 'How Common Is Color Blindness?',
@@ -347,7 +325,7 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
 <h2>Check your vision</h2>
 <p>Take our ${T}. If you are a carrier, consider testing your children with the <a href="/color-tests/color-blind-test-for-kids">kids test</a>.</p>`,
     faq: [['Can a woman be color blind if her father is not?', 'Yes, if both parents pass on an altered gene – for example a carrier mother and a color blind father – or through acquired causes.']],
-    sources: ['cba', 'aao', 'nei'],
+    sources: ['cba', 'aao', 'nei', 'jordan'],
     related: ['/blog/how-common-is-color-blindness', '/color-tests/ishihara-test', '/color-blind-glasses'],
   },
   {
@@ -367,7 +345,7 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
 <h2>5. Charts and maps</h2>
 <ul><li>Label lines directly instead of using a color legend.</li><li>Use different markers and dash styles.</li><li>For heat maps, use a sequential palette that changes in lightness.</li></ul>`,
     faq: [['What colors are safest for color blind users?', 'Combinations that differ in lightness, such as dark blue with light orange. Always pair color with another cue.']],
-    sources: ['wcag', 'machado', 'cbaTypes', 'nei'],
+    sources: ['wcag', 'machado', 'cbaTypes', 'nei', 'okabe'],
     related: ['/color-tools/color-blind-palette-checker', '/color-tools/contrast-checker', '/color-tools/color-blindness-simulator'],
   },
   {
@@ -390,3 +368,9 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
     related: ['/color-blind-glasses', '/color-tools/color-picker', '/color-tests/ishihara-test'],
   },
 ];
+
+// Merge: cornerstone first, then posts in a reader-friendly order; deep-dive sections appended before the end.
+const order = ['/blog', '/blog/how-does-an-online-color-blind-test-work', '/blog/types-of-color-blindness', '/blog/red-green-color-blindness', '/blog/deuteranopia', '/blog/protanopia', '/blog/tritanopia-blue-yellow-color-blindness', '/blog/achromatopsia', '/blog/what-causes-color-blindness', '/blog/can-women-be-color-blind', '/blog/color-blindness-in-children', '/blog/how-common-is-color-blindness', '/blog/do-color-blind-glasses-work', '/blog/color-blindness-and-driving', '/blog/color-blindness-and-jobs', '/blog/color-blindness-and-gaming', '/blog/living-with-color-blindness', '/blog/ishihara-test-explained', '/blog/is-color-blindness-curable', '/blog/color-blindness-at-school', '/blog/designing-for-color-blindness'];
+const all = [...basePages, ...newPosts].map((p) => (DEEP[p.url] ? { ...p, body: p.body + '\n' + DEEP[p.url] } : p));
+export const blogPages = order.map((u) => { const p = all.find((x) => x.url === u); if (!p) throw new Error('missing ' + u); return p; });
+if (blogPages.length !== all.length) throw new Error('blog order mismatch');

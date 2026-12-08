@@ -150,10 +150,10 @@ ${disclaimer}`,
     body: `<h2>Who should take this test</h2>
 <p>Take it if the main ${T} said "red-green, type unclear", or if you already know you are red-green color blind and want to know whether you are protan or deutan. That matters when choosing <a href="/color-blind-glasses/best-glasses-for-red-green-color-blindness">color blind glasses</a>, because some lenses come in separate protan and deutan versions.</p>
 <h2>Protan vs deutan in brief</h2>
-<p>About 8% of men and 0.5% of women have red-green color vision deficiency, according to Colour Blind Awareness. Of affected men, roughly 5 in 8 are deuteranomalous (green-weak). Protans (red-weak) also see reds as darker. Read the full comparison: <a href="/blog/protanopia-vs-deuteranopia">protanopia vs deuteranopia</a>.</p>
+<p>About 8% of men and 0.5% of women have red-green color vision deficiency, according to Colour Blind Awareness. Of affected men, roughly 5 in 8 are deuteranomalous (green-weak). Protans (red-weak) also see reds as darker. Read the full comparison: <a href="/blog/red-green-color-blindness">protanopia vs deuteranopia</a>.</p>
 ${disclaimer}`,
     faq: [['Can I be both protan and deutan?', 'Inherited red-green deficiency is normally one or the other. If results are mixed, screen conditions are often the reason; see an eye care professional.']],
-    related: ['/blog/protanopia-vs-deuteranopia', '/color-blind-glasses/enchroma-vs-pilestone', '/color-tools/color-blindness-simulator'],
+    related: ['/blog/red-green-color-blindness', '/color-blind-glasses/enchroma-vs-pilestone', '/color-tools/color-blindness-simulator'],
   },
   {
     url: '/color-tests/blue-yellow-test', hub: 'tests', kind: 'test', icon: 'blueyellow', nav: 'Blue-Yellow (Tritan) Test', extra: true,

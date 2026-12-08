@@ -19,13 +19,17 @@ if (hub && !isHub) crumbs.push({ name: hub.name, url: hub.url });
 crumbs.push({ name: p.nav || p.h1, url: p.url });
 const image = imageFor(p.url);
 const interactive = p.kind === 'test' || p.kind === 'tool';
-const body = renderBody(p.body);
-const toc = p.toc ? [...body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => [m[1], m[2]]) : [];
+const isArticle = p.kind === 'article' || p.kind === 'guide';
+const slugify = (t) => t.replace(/<[^>]+>/g, '').toLowerCase().replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+let src = p.body || '';
+if (src.includes('{{product:') && !src.includes('{{disclosure}}')) src = src.replace('{{product:', '{{disclosure}}{{product:');
+let body = renderBody(src);
+if (isArticle) body = body.replace(/<h2>(.*?)<\/h2>/g, (_, t) => `<h2 id="${slugify(t)}">${t}</h2>`);
+const toc = isArticle || p.toc ? [...body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => [m[1], m[2]]) : [];
 const kids = isHub ? childrenOf(p.hub) : [];
 const core = kids.filter((k) => !k.extra), extras = kids.filter((k) => k.extra);
 const related = (p.related || []).map(getPage).filter(Boolean);
 const schema = [pageSchema(p, image), faqSchema(p.faq)].filter(Boolean);
-const isArticle = p.kind === 'article' || p.kind === 'guide';
 ---
 <Base title={p.title} description={p.description} breadcrumbs={crumbs} schema={schema} scripts={p.scripts} type={isArticle ? 'article' : 'website'} published={isArticle ? '2026-12-07' : undefined} modified={isArticle ? '2026-12-07' : undefined} image={image}>
   <article class={`page page-${p.kind}`}>
@@ -46,6 +50,7 @@ const isArticle = p.kind === 'article' || p.kind === 'guide';
         )}
         {interactive && <figure class="feat-img"><img src={image} alt={altFor(p)} width="1200" height="630" loading="lazy" decoding="async" /></figure>}
         <Fragment set:html={body} />
+        {isArticle && <aside class="eye-note" aria-label="Medical note"><p><strong>See an eye doctor for a diagnosis.</strong> Online color blind tests and articles are for screening and information only. An optometrist or ophthalmologist can confirm color vision deficiency with clinical tests (such as Ishihara plates under standard lighting or an anomaloscope) and check for eye conditions – especially if your color vision has changed recently or differs between your eyes. Read our <a href="/medical-disclaimer">medical disclaimer</a>.</p></aside>}
         {p.sources && (
           <section class="sources"><h2>Sources</h2><ol>{p.sources.map((k) => SOURCES[k]).map(([t, u]) => <li><a href={u} rel="noopener" target="_blank">{t}</a></li>)}</ol></section>
         )}

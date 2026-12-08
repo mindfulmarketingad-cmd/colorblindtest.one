@@ -19,11 +19,20 @@ const TYPE_TEXT = {
 };
 const LINKS = {
   normal: [['/blog/how-common-is-color-blindness', 'How common is color blindness?'], ['/color-tests/hue-arrangement-test', 'Try the hue arrangement test'], ['/color-tools/color-blindness-simulator', 'See how color blind people see']],
-  protan: [['/blog/protanopia-vs-deuteranopia', 'Protanopia vs deuteranopia'], ['/color-blind-glasses/best-glasses-for-red-green-color-blindness', 'Best glasses for red-green color blindness'], ['/color-blind-glasses/best-color-blind-glasses', 'Best color blind glasses'], ['/color-tests/red-green-test', 'Take the red-green test']],
-  deutan: [['/blog/protanopia-vs-deuteranopia', 'Protanopia vs deuteranopia'], ['/color-blind-glasses/best-glasses-for-red-green-color-blindness', 'Best glasses for red-green color blindness'], ['/color-blind-glasses/best-color-blind-glasses', 'Best color blind glasses'], ['/color-tests/red-green-test', 'Take the red-green test']],
-  redgreen: [['/color-tests/red-green-test', 'Take the red-green test'], ['/blog/types-of-color-blindness', 'Types of color blindness'], ['/color-blind-glasses/best-glasses-for-red-green-color-blindness', 'Best glasses for red-green color blindness']],
+  protan: [['/blog/protanopia', 'Protanopia and protanomaly explained'], ['/color-blind-glasses/best-glasses-for-red-green-color-blindness', 'Best glasses for red-green color blindness'], ['/color-blind-glasses/best-color-blind-glasses', 'Best color blind glasses'], ['/color-tests/red-green-test', 'Take the red-green test']],
+  deutan: [['/blog/deuteranopia', 'Deuteranopia and deuteranomaly explained'], ['/color-blind-glasses/best-glasses-for-red-green-color-blindness', 'Best glasses for red-green color blindness'], ['/color-blind-glasses/best-color-blind-glasses', 'Best color blind glasses'], ['/color-tests/red-green-test', 'Take the red-green test']],
+  redgreen: [['/color-tests/red-green-test', 'Take the red-green test'], ['/blog/red-green-color-blindness', 'Red-green color blindness explained'], ['/blog/types-of-color-blindness', 'Types of color blindness'], ['/color-blind-glasses/best-glasses-for-red-green-color-blindness', 'Best glasses for red-green color blindness']],
   tritan: [['/blog/tritanopia-blue-yellow-color-blindness', 'Tritanopia: blue-yellow color blindness'], ['/color-tests/blue-yellow-test', 'Take the blue-yellow test'], ['/color-blind-glasses/best-color-blind-glasses', 'Color blind glasses (incl. blue-yellow lenses)']],
 };
+
+const MEANING = [
+  ['normal', 'No deficiency detected', 'You read the plates like most people with typical color vision.'],
+  ['protan', 'Protan (red-weak)', 'Red cones are shifted or missing. Reds look darker; red, green, brown and orange are easy to mix up.'],
+  ['deutan', 'Deutan (green-weak)', 'Green cones are shifted or missing. The most common type, about 6 in 100 men.'],
+  ['redgreen', 'Red-green, type unclear', 'Both red-weak and green-weak plates were missed. The red-green test can narrow it down.'],
+  ['tritan', 'Tritan (blue-yellow)', 'Blue cones are affected. Rare when inherited; worth an eye exam because it can also be acquired.'],
+];
+const SEVERITY = 'Severity: <strong>mild</strong> means you missed only the hardest plates, <strong>moderate</strong> means mid-level plates too, and <strong>strong</strong> means even the easiest plates on that axis. Online severity is a rough estimate.';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -37,14 +46,20 @@ function mount(root) {
   function intro() {
     root.innerHTML = `
       <div class="t-card">
-        <h2 class="t-h">${kids ? 'Before you start (grown-ups)' : 'Before you start'}</h2>
-        <ul class="t-list">
-          <li>Turn screen brightness up to at least 75% and view in a well-lit room.</li>
-          <li>Switch off night mode, blue-light filters, True Tone and any color filters.</li>
-          <li>Sit about an arm's length (around 50–70 cm) from the screen and wear your usual glasses.</li>
-          <li>${kids ? 'Let the child answer on their own, without hints.' : 'Answer with your first impression. If you cannot see anything, tap “Nothing”; if you are unsure, tap “Not sure” rather than guessing.'}</li>
-        </ul>
+        <h2 class="t-h">${kids ? 'Ready? (grown-ups, read the tips first)' : 'Free color blind test · about 2 minutes'}</h2>
         <form class="t-settings" aria-label="Test settings">
+          <button class="btn btn-primary t-start" type="submit">Start the test</button>
+          <p class="t-free">No sign-up · ${PRESETS[preset].length} plates · instant results</p>
+          <div class="t-tips" role="note" aria-label="Quick tips for an accurate result">
+            <p class="t-tips-h">For an accurate result</p>
+            <ul class="t-list">
+              <li><strong>Brightness up</strong> – at least 75%, in a well-lit room (daylight or white light, no colored bulbs).</li>
+              <li><strong>Filters off</strong> – night mode, Night Shift, True Tone, blue-light and color filters.</li>
+              <li><strong>Arm's length</strong> – about 50–70 cm from the screen, wearing your usual glasses (not tinted ones).</li>
+              <li>${kids ? 'Let the child answer on their own, without hints.' : 'Go with your first impression. Tap “Nothing” if you see no number and “Not sure” rather than guessing.'}</li>
+            </ul>
+          </div>
+          <details class="t-opts"><summary>Test options (optional)</summary>
           <fieldset><legend>Answer with</legend>
             <label><input type="radio" name="mode" value="number" ${mode === 'number' ? 'checked' : ''}> Numbers</label>
             <label><input type="radio" name="mode" value="symbol" ${mode === 'symbol' ? 'checked' : ''}> Shapes</label>
@@ -52,7 +67,7 @@ function mount(root) {
           <fieldset><legend>Time per plate</legend>
             ${[3, 5, 7, 0].map((s) => `<label><input type="radio" name="limit" value="${s}" ${limit === s ? 'checked' : ''}> ${s ? s + ' s' : 'No limit'}</label>`).join('')}
           </fieldset>
-          <button class="btn btn-primary t-start" type="submit">Start the test</button>
+          </details>
         </form>
         <p class="t-note">Screening only, not a medical diagnosis. Nothing you answer leaves your device.</p>
       </div>`;
@@ -144,13 +159,31 @@ function mount(root) {
         ${s.control ? '' : '<p class="t-warn">You missed the first (demonstration) plate, which almost everyone can read. Check your screen settings and lighting, then retake the test.</p>'}
         <div class="t-axes">${bar('Red-weak (protan) plates', 'L')}${bar('Green-weak (deutan) plates', 'M')}${bar('Blue-weak (tritan) plates', 'S')}</div>
         <div class="t-disclaimer"><strong>Screening only, not a medical diagnosis.</strong> Online tests depend on your screen and lighting. See an eye care professional (optometrist or ophthalmologist) for a clinical color vision exam, especially if your color vision has changed.</div>
+        <div class="t-actions">
+          <button class="btn btn-primary t-again" type="button">Retake the test</button>
+          <button class="btn btn-outline t-share" type="button">Share my result</button>
+        </div>
+        <p class="t-shared small" aria-live="polite"></p>
+        <h3>What each result means</h3>
+        <ul class="t-meaning">${MEANING.map(([k, h, d]) => `<li class="${k === s.type ? 'is-you' : ''}"><strong>${h}</strong>${k === s.type ? ' <span class="t-you">your result</span>' : ''}<br>${d}</li>`).join('')}</ul>
+        <p class="small">${SEVERITY}</p>
         <h3>Next steps</h3>
         <p class="small">Learn how these tests work in our guide: <a href="/blog/how-does-an-online-color-blind-test-work">How does an online color blind test work?</a> · <a href="/color-tests">See all color tests</a> · <a href="/color-blind-glasses">Color blind glasses</a></p>
         <ul class="t-links">${LINKS[s.type].map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>
         <details class="t-review"><summary>Review your answers</summary><ol>${results.map((r) => `<li>${r.correct ? '✓' : '✗'} Shown: ${esc(SHAPE_LABEL[r.answer] || r.answer)} · You said: ${esc(r.given === 'unsure' ? 'Not sure' : SHAPE_LABEL[r.given] || r.given)}</li>`).join('')}</ol></details>
-        <button class="btn btn-primary t-again" type="button">Retake the test</button>
+        <p class="small">If you were not sure about your setup, adjust brightness and lighting and <button type="button" class="linkbtn t-again2">take the test again</button> – it uses fresh, randomly generated plates each time.</p>
       </div>`;
-    root.querySelector('.t-again').addEventListener('click', intro);
+    root.querySelector('.t-again').addEventListener('click', () => { intro(); root.scrollIntoView({ block: 'start' }); });
+    root.querySelector('.t-again2').addEventListener('click', () => { intro(); root.scrollIntoView({ block: 'start' }); });
+    root.querySelector('.t-share').addEventListener('click', async () => {
+      const msg = `My free color blind test result: ${title}${s.type === 'normal' ? '' : ` (${s.severity})`}. Try it in 2 minutes, no sign-up:`;
+      const url = 'https://colorblindtest.one/';
+      const out = root.querySelector('.t-shared');
+      try {
+        if (navigator.share) { await navigator.share({ title: 'Color Blind Test result', text: msg, url }); return; }
+        await navigator.clipboard.writeText(`${msg} ${url}`); out.textContent = 'Copied to your clipboard – paste it anywhere to share.';
+      } catch (e) { if (e && e.name === 'AbortError') return; out.textContent = `${msg} ${url}`; }
+    });
     const res = root.querySelector('.t-result'); res.focus({ preventScroll: true }); res.scrollIntoView({ block: 'start' });
     try { window.gtag && window.gtag('event', 'cvtest_complete', { result_type: s.type, severity: s.severity }); } catch {}
   }
