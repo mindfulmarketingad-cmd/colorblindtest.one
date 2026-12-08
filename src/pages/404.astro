@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { HUBS } from '../config.mjs';
+---
+<Base title="Page not found – ColorBlindTest.one" description="This page could not be found." noindex>
+  <div class="wrap prose page-head"><h1>Page not found</h1><p>Sorry, that page does not exist. Try the <a href="/">color blind test</a> or one of our hubs:</p>
+  <ul>{HUBS.map((h) => <li><a href={h.url}>{h.name}</a></li>)}</ul></div>
+</Base>

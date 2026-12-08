@@ -1,0 +1,24 @@
+---
+import { HUBS, SITE } from '../config.mjs';
+import { childrenOf, LEGAL_LINKS } from '../lib/site.mjs';
+---
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div class="foot-brand">
+      <a class="logo logo-inv" href="/"><span class="logo-mark" aria-hidden="true"></span><span>ColorBlindTest<span class="logo-tld">.one</span></span></a>
+      <p>A free online <a href="/">color blind test</a>, plus guides, tests and tools for color vision deficiency. Screening only, not a medical diagnosis.</p>
+      <p class="small">As an Amazon Associate we earn from qualifying purchases.</p>
+    </div>
+    {HUBS.map((h) => (
+      <div>
+        <h2 class="foot-h"><a href={h.url}>{h.name}</a></h2>
+        <ul>{childrenOf(h.key).slice(0, 6).map((p) => <li><a href={p.url}>{p.nav || p.h1}</a></li>)}</ul>
+      </div>
+    ))}
+    <div>
+      <h2 class="foot-h">Site</h2>
+      <ul>{LEGAL_LINKS.map(([u, n]) => <li><a href={u}>{n}</a></li>)}<li><a href="/sitemap">Sitemap</a></li></ul>
+    </div>
+  </div>
+  <div class="wrap foot-base small">© 2026 {SITE.name} · Published by {SITE.publisher}, {SITE.location}</div>
+</footer>

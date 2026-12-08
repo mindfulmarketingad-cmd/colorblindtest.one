@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import Cards from '../components/Cards.astro';
+import Faq from '../components/Faq.astro';
+import { childrenOf, getPage } from '../lib/site.mjs';
+import { faqSchema } from '../lib/schema.mjs';
+import { icon } from '../lib/icons.mjs';
+import { SITE } from '../config.mjs';
+
+const tests = childrenOf('tests'), tools = childrenOf('tools');
+const coreTests = tests.filter((t) => !t.extra), moreTests = tests.filter((t) => t.extra);
+const coreTools = tools.filter((t) => !t.extra), moreTools = tools.filter((t) => t.extra);
+const cornerstone = getPage('/blog/how-does-an-online-color-blind-test-work');
+const posts = childrenOf('blog').filter((p) => !p.cornerstone).slice(0, 6);
+const guides = childrenOf('glasses').slice(0, 3);
+const steps = [
+  ['step1', 'Pick a test', 'Start with the classic plate test below, or choose from our other color tests.'],
+  ['step2', 'Answer what you see', 'Tap the number or shape you see in each dotted plate – or “Nothing”.'],
+  ['step3', 'Get instant results', 'See your likely type (normal, protan, deutan or a tritan hint) and severity.'],
+  ['step4', 'Explore tools and glasses', 'Learn about your type, try the simulator, and compare color blind glasses.'],
+];
+const faq = [
+  ['What is a color blind test?', 'A color blind test checks how well you tell colors apart. Most use dotted plates with hidden numbers that people with color vision deficiency find hard to see. Ours is free and takes about 2 minutes. See all <a href="/color-tests">color tests</a>.'],
+  ['How accurate is an online color blind test?', 'It is a reliable screening tool when you use full brightness and turn off night mode and blue-light filters, but it is not a diagnosis. Confirm any result with an eye care professional. Learn more in <a href="/blog/how-does-an-online-color-blind-test-work">how online color blind tests work</a>.'],
+  ['What types of color blindness can this test detect?', 'It screens for red-green types (protan and deutan) and includes blue-yellow (tritan) plates. Read about the <a href="/blog/types-of-color-blindness">types of color blindness</a>.'],
+  ['How common is color blindness?', 'About 1 in 12 men and 1 in 200 women have color vision deficiency, according to the National Eye Institute and Colour Blind Awareness. More in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.'],
+  ['Can color blindness be cured?', 'Inherited color blindness has no cure today, but most people adapt, and aids such as special glasses and color apps can help. See <a href="/blog/is-color-blindness-curable">is color blindness curable?</a>'],
+  ['Do color blind glasses work?', 'They can make some colors easier to tell apart, mainly for mild to moderate red-green deficiency, but they do not restore normal color vision. Compare options on our <a href="/color-blind-glasses">Color Blind Glasses hub</a>.'],
+  ['Can I take the test on my phone?', 'Yes. The test works on phones, tablets and computers. Use the largest screen you have and turn brightness up.'],
+  ['Is my data saved?', 'No. The test runs in your browser and your answers are not sent to our servers. See our <a href="/privacy-policy">privacy policy</a>.'],
+];
+const schema = [
+  { '@type': 'WebApplication', name: 'Color Blind Test', url: `${SITE.url}/`, description: 'Free online color blindness test with original Ishihara-style plates.', applicationCategory: 'HealthApplication', operatingSystem: 'Any (web browser)', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, image: `${SITE.url}/images/home.webp` },
+  faqSchema(faq),
+];
+---
+<Base title="Color Blind Test – Free Online Color Blindness Test" description="Take our free color blind test online: original Ishihara-style plates screen for red-green and blue-yellow color blindness in about 2 minutes. Instant results." schema={schema} scripts={['/js/cvtest.mjs']}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Free · No sign-up · About 2 minutes</p>
+        <h1>Color Blind Test – Free Online Color Blindness Test</h1>
+        <p class="lede">Find out how you see color. Read the numbers hidden in our original dotted plates and get an instant estimate of your color vision type and severity.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#test">Start Test</a>
+          <a class="btn btn-outline btn-lg" href="/color-tests">View Other Tests</a>
+        </div>
+        <ul class="badges">
+          <li><span set:html={icon('check', 18)} /> 100% free</li><li><span set:html={icon('check', 18)} /> No sign-up</li><li><span set:html={icon('check', 18)} /> Works on any device</li><li><span set:html={icon('check', 18)} /> Results in ~2 minutes</li>
+        </ul>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="hero-plate"><circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width="2"/>{Array.from({ length: 140 }, (_, i) => { const a = i * 2.39996, r = 6 + Math.sqrt(i) * 7.4; const x = 100 + r * Math.cos(a), y = 100 + r * Math.sin(a); return r < 92 ? <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={(2.4 + (i % 5) * 0.9).toFixed(1)} fill={Math.abs(x - 104) < 9 && y > 55 && y < 150 || (y > 52 && y < 66 && x > 82 && x < 113) ? '#000' : '#c8c8c8'} /> : null; })}</svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How it works</h2>
+      <p class="sub">It's free, needs no sign-up, works on any phone, tablet or computer, and takes about 2 minutes.</p>
+      <ol class="steps">
+        {steps.map(([ic, t, d], i) => <li><span class="step-n">{i + 1}</span><span class="step-ico" set:html={icon(ic, 28)} /><h3>{t}</h3><p>{d}</p></li>)}
+      </ol>
+      <p class="center"><a class="btn btn-primary btn-lg" href="#test">Start Test</a></p>
+    </div>
+  </section>
+
+  <section class="test-section" aria-labelledby="test-h">
+    <div class="wrap">
+      <h2 id="test-h">Take the color blind test</h2>
+      <div class="test-mount" id="test" data-cvtest data-preset="full"></div>
+    </div>
+  </section>
+
+  <section class="wrap grid-section" aria-labelledby="tests-h">
+    <div class="sec-head"><h2 id="tests-h">Color Tests</h2><a href="/color-tests">All color tests</a></div>
+    <Cards pages={coreTests} variant="icon" />
+    <h3 class="more-h">More tests</h3>
+    <Cards pages={moreTests} variant="icon" headingLevel="h3" />
+  </section>
+
+  <section class="wrap grid-section" aria-labelledby="tools-h">
+    <div class="sec-head"><h2 id="tools-h">Color Tools</h2><a href="/color-tools">All color tools</a></div>
+    <Cards pages={coreTools} variant="icon" />
+    <h3 class="more-h">More tools</h3>
+    <Cards pages={moreTools} variant="icon" headingLevel="h3" />
+  </section>
+
+  <section class="wrap feature" aria-labelledby="guide-h">
+    <img src="/images/blog--how-does-an-online-color-blind-test-work.webp" alt="Black-and-white illustration of a dotted test plate for the guide How Does an Online Color Blind Test Work?" width="1200" height="630" loading="lazy" decoding="async" />
+    <div>
+      <p class="eyebrow">Our complete guide</p>
+      <h2 id="guide-h"><a href={cornerstone.url}>{cornerstone.h1}</a></h2>
+      <p>{cornerstone.description}</p>
+      <a class="btn btn-outline" href={cornerstone.url}>Read the guide</a>
+    </div>
+  </section>
+
+  <section class="wrap grid-section" aria-labelledby="blog-h">
+    <div class="sec-head"><h2 id="blog-h">From the blog</h2><a href="/blog">All articles</a></div>
+    <Cards pages={posts} variant="image" />
+  </section>
+
+  <section class="wrap grid-section" aria-labelledby="glasses-h">
+    <div class="sec-head"><h2 id="glasses-h">Color blind glasses</h2><a href="/color-blind-glasses">All guides</a></div>
+    <Cards pages={guides} variant="image" />
+  </section>
+
+  <section class="wrap prose home-about">
+    <h2>About this color blind test</h2>
+    <p>Our color blind test uses original pseudo-isochromatic plates generated in your browser. Each plate hides a number among dots whose colors differ only for one type of cone cell, so a figure that is obvious with typical color vision can disappear with protan (red-weak), deutan (green-weak) or tritan (blue-weak) vision. Plates come in four difficulty levels to estimate severity.</p>
+    <p>Color vision deficiency is common: the National Eye Institute says about 1 in 12 men have it, and many don't know. If your result suggests a deficiency, read <a href="/blog/types-of-color-blindness">types of color blindness</a>, see your type with the <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>, and compare <a href="/color-blind-glasses/best-color-blind-glasses">color blind glasses</a>.</p>
+    <p class="note"><strong>Screening only, not a medical diagnosis.</strong> Always see an eye care professional for a clinical color vision exam. <a href="/medical-disclaimer">Medical disclaimer</a>.</p>
+  </section>
+
+  <div class="wrap"><Faq items={faq} heading="Color blind test FAQ" /></div>
+</Base>

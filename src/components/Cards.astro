@@ -1,0 +1,22 @@
+---
+import { icon } from '../lib/icons.mjs';
+import { cardFor } from '../lib/site.mjs';
+interface Props { pages: any[]; variant?: 'icon' | 'image'; headingLevel?: 'h2' | 'h3' }
+const { pages, variant = 'image', headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+const cards = pages.map(cardFor);
+---
+<ul class={`cards cards-${variant}`}>
+  {cards.map((c) => (
+    <li class="card">
+      <a href={c.url}>
+        {variant === 'image'
+          ? <img src={c.image} alt="" width="600" height="315" loading="lazy" decoding="async" />
+          : <span class="card-ico" set:html={icon(c.icon, 30)} />}
+        <H class="card-t">{c.title}</H>
+        <p class="card-p">{c.text}</p>
+        <span class="card-more">{variant === 'icon' ? 'Open' : 'Read'} <span set:html={icon('arrow', 16)} /></span>
+      </a>
+    </li>
+  ))}
+</ul>

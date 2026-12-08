@@ -1,0 +1,92 @@
+---
+import '@fontsource/david-libre/latin-400.css';
+import '@fontsource/david-libre/latin-500.css';
+import '@fontsource/david-libre/latin-700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE } from '../config.mjs';
+
+interface Props {
+  title: string;
+  description: string;
+  type?: 'website' | 'article';
+  published?: string;
+  modified?: string;
+  breadcrumbs?: { name: string; url: string }[];
+  schema?: object[];
+  noindex?: boolean;
+  scripts?: string[];
+  image?: string;
+}
+const { title, description, type = 'website', published, modified, breadcrumbs, schema = [], noindex = false, scripts = [], image = '/images/home.webp' } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = path === '/' ? `${SITE.url}/` : `${SITE.url}${path}`;
+const ogImage = `${SITE.url}${image}`;
+const ldBreadcrumb = breadcrumbs?.length
+  ? { '@type': 'BreadcrumbList', itemListElement: breadcrumbs.map((b, i) => ({ '@type': 'ListItem', position: i + 1, name: b.name, item: new URL(b.url, SITE.url).href })) }
+  : null;
+const graph = [
+  { '@type': 'Organization', '@id': `${SITE.url}/#organization`, name: SITE.name, url: `${SITE.url}/`, logo: { '@type': 'ImageObject', url: `${SITE.url}/icon-512.png`, width: 512, height: 512 }, email: SITE.email, address: { '@type': 'PostalAddress', addressLocality: 'Alpharetta', addressRegion: 'GA', addressCountry: 'US' } },
+  { '@type': 'WebSite', '@id': `${SITE.url}/#website`, url: `${SITE.url}/`, name: SITE.name, alternateName: 'Color Blind Test', inLanguage: 'en-US', publisher: { '@id': `${SITE.url}/#organization` } },
+  ...(ldBreadcrumb ? [ldBreadcrumb] : []),
+  ...schema,
+];
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+const isProd = import.meta.env.PROD;
+const showAds = isProd && !noindex;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+    <meta name="theme-color" content="#000000" />
+    <meta name="google-adsense-account" content={SITE.adsenseClient} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content={SITE.locale} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    {published && <meta property="article:published_time" content={published} />}
+    {modified && <meta property="article:modified_time" content={modified} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={ld} />
+    {isProd && SITE.gaId && <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaId}`}></script>}
+    {isProd && SITE.gaId && <script is:inline define:vars={{ gaId: SITE.gaId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', gaId);
+    </script>}
+    {showAds && <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.adsenseClient}`} crossorigin="anonymous"></script>}
+    {scripts.map((s) => <script type="module" src={s}></script>)}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    {breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} /> : null}
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

@@ -1,0 +1,18 @@
+---
+import { HUBS } from '../config.mjs';
+const path = Astro.url.pathname;
+---
+<header class="site-header">
+  <div class="wrap hdr">
+    <a class="logo" href="/" aria-label="ColorBlindTest.one home"><span class="logo-mark" aria-hidden="true"></span><span>ColorBlindTest<span class="logo-tld">.one</span></span></a>
+    <details class="nav-toggle">
+      <summary aria-label="Menu"><span></span><span></span><span></span></summary>
+      <nav aria-label="Main">
+        <ul>
+          {HUBS.map((h) => <li><a href={h.url} aria-current={path === h.url || path.startsWith(h.url + '/') ? 'page' : undefined}>{h.name}</a></li>)}
+          <li><a class="btn btn-primary nav-cta" href="/#test">Take the Test</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>

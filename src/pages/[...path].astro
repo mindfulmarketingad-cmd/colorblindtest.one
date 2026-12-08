@@ -1,0 +1,70 @@
+---
+import Base from '../layouts/Base.astro';
+import Cards from '../components/Cards.astro';
+import Faq from '../components/Faq.astro';
+import { PAGES, getPage, hubOf, childrenOf, renderBody, imageFor } from '../lib/site.mjs';
+import { SOURCES } from '../data/blog.mjs';
+import { faqSchema, pageSchema } from '../lib/schema.mjs';
+import { altFor } from '../lib/alt.mjs';
+import { icon } from '../lib/icons.mjs';
+
+export function getStaticPaths() {
+  return PAGES.map((p) => ({ params: { path: p.url.slice(1) }, props: { url: p.url } }));
+}
+const p = getPage(Astro.props.url);
+const hub = p.hub ? hubOf(p.hub) : null;
+const isHub = p.kind === 'hub';
+const crumbs = [{ name: 'Home', url: '/' }];
+if (hub && !isHub) crumbs.push({ name: hub.name, url: hub.url });
+crumbs.push({ name: p.nav || p.h1, url: p.url });
+const image = imageFor(p.url);
+const interactive = p.kind === 'test' || p.kind === 'tool';
+const body = renderBody(p.body);
+const toc = p.toc ? [...body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => [m[1], m[2]]) : [];
+const kids = isHub ? childrenOf(p.hub) : [];
+const core = kids.filter((k) => !k.extra), extras = kids.filter((k) => k.extra);
+const related = (p.related || []).map(getPage).filter(Boolean);
+const schema = [pageSchema(p, image), faqSchema(p.faq)].filter(Boolean);
+const isArticle = p.kind === 'article' || p.kind === 'guide';
+---
+<Base title={p.title} description={p.description} breadcrumbs={crumbs} schema={schema} scripts={p.scripts} type={isArticle ? 'article' : 'website'} published={isArticle ? '2026-12-07' : undefined} modified={isArticle ? '2026-12-07' : undefined} image={image}>
+  <article class={`page page-${p.kind}`}>
+    <header class="wrap page-head">
+      <p class="eyebrow">{hub ? hub.name : 'ColorBlindTest.one'}</p>
+      <h1>{p.h1}</h1>
+      {p.intro && <p class="lede">{p.intro}</p>}
+      {isArticle && <p class="byline small">By David F. · Updated December 7, 2026{p.sources ? ' · Sources cited below' : ''}</p>}
+    </header>
+    {interactive && <section class="wrap widget" aria-label={p.nav || p.h1} set:html={p.widget} />}
+    {!interactive && (
+      <figure class="wrap hero-img"><img src={image} alt={altFor(p)} width="1200" height="630" fetchpriority="high" decoding="async" sizes="(max-width: 1100px) 100vw, 1100px" /></figure>
+    )}
+    <div class="wrap content-grid">
+      <div class="prose">
+        {toc.length > 0 && (
+          <nav class="toc" aria-label="Table of contents"><p class="toc-h">In this guide</p><ol>{toc.map(([id, t]) => <li><a href={`#${id}`}>{t}</a></li>)}</ol></nav>
+        )}
+        {interactive && <figure class="feat-img"><img src={image} alt={altFor(p)} width="1200" height="630" loading="lazy" decoding="async" /></figure>}
+        <Fragment set:html={body} />
+        {p.sources && (
+          <section class="sources"><h2>Sources</h2><ol>{p.sources.map((k) => SOURCES[k]).map(([t, u]) => <li><a href={u} rel="noopener" target="_blank">{t}</a></li>)}</ol></section>
+        )}
+      </div>
+    </div>
+    {isHub && (
+      <section class="wrap hub-list" aria-labelledby="hub-h">
+        <h2 id="hub-h">{p.hub === 'tests' ? 'All color tests' : p.hub === 'tools' ? 'All color tools' : p.hub === 'blog' ? 'All articles' : 'All buying guides'}</h2>
+        <Cards pages={core} variant={p.hub === 'tests' || p.hub === 'tools' ? 'icon' : 'image'} />
+        {extras.length > 0 && <><h2>More {p.hub === 'tests' ? 'tests' : 'tools'}</h2><Cards pages={extras} variant="icon" /></>}
+      </section>
+    )}
+    <div class="wrap"><Faq items={p.faq} /></div>
+    {!isHub && hub && (
+      <section class="wrap related" aria-labelledby="rel-h">
+        <h2 id="rel-h">Related pages</h2>
+        <Cards pages={related} variant="image" />
+        <p class="back"><a class="btn btn-outline" href={hub.url}><span set:html={icon(hub.icon, 18)} /> Back to {hub.name}</a> <a class="btn btn-primary" href="/#test">Take the color blind test</a></p>
+      </section>
+    )}
+  </article>
+</Base>

@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import { HUBS } from '../config.mjs';
+import { childrenOf, LEGAL_LINKS } from '../lib/site.mjs';
+---
+<Base title="Sitemap – ColorBlindTest.one" description="Every page on ColorBlindTest.one: color tests, color tools, blog articles, color blind glasses guides and site information." breadcrumbs={[{ name: 'Home', url: '/' }, { name: 'Sitemap', url: '/sitemap' }]}>
+  <div class="wrap prose page-head">
+    <h1>Sitemap</h1>
+    <p><a href="/">Color blind test (home)</a></p>
+    {HUBS.map((h) => (<><h2><a href={h.url}>{h.name}</a></h2><ul class="link-cols">{childrenOf(h.key).map((p) => <li><a href={p.url}>{p.nav || p.h1}</a></li>)}</ul></>))}
+    <h2>Site information</h2>
+    <ul class="link-cols">{LEGAL_LINKS.map(([u, n]) => <li><a href={u}>{n}</a></li>)}<li><a href="/sitemap.xml">XML sitemap</a></li></ul>
+  </div>
+</Base>

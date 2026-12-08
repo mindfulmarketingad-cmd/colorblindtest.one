@@ -1,0 +1,392 @@
+const T = '<a href="/">color blind test</a>';
+export const SOURCES = {
+  nei: ['National Eye Institute – Color Blindness', 'https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness'],
+  aao: ['American Academy of Ophthalmology – What Is Color Blindness?', 'https://www.aao.org/eye-health/diseases/what-is-color-blindness'],
+  cba: ['Colour Blind Awareness – About Colour Blindness', 'https://www.colourblindawareness.org/colour-blindness/'],
+  cbaTypes: ['Colour Blind Awareness – Types of Colour Blindness', 'https://www.colourblindawareness.org/colour-blindness/types-of-colour-blindness/'],
+  fmcsa: ['eCFR – 49 CFR 391.41 Physical qualifications for drivers', 'https://www.ecfr.gov/current/title-49/subtitle-B/chapter-III/subchapter-B/part-391/subpart-E/section-391.41'],
+  faa: ['eCFR – 14 CFR Part 67 Medical Standards and Certification', 'https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-67'],
+  gomez: ['Gómez-Robledo et al. (2018), "Do EnChroma glasses improve color vision for colorblind subjects?", Optics Express', 'https://doi.org/10.1364/OE.26.028693'],
+  werner: ['Werner, Marsh-Armstrong & Knoblauch (2020), "Adaptive changes in color vision from long-term filter usage in anomalous but not normal trichromacy", Current Biology', 'https://doi.org/10.1016/j.cub.2020.05.054'],
+  machado: ['Machado, Oliveira & Fernandes (2009), "A Physiologically-based Model for Simulation of Color Vision Deficiency", IEEE TVCG', 'https://doi.org/10.1109/TVCG.2009.113'],
+  wcag: ['W3C – Web Content Accessibility Guidelines (WCAG) 2.2', 'https://www.w3.org/TR/WCAG22/'],
+  mancuso: ['Mancuso et al. (2009), "Gene therapy for red–green colour blindness in adult primates", Nature', 'https://doi.org/10.1038/nature08401'],
+  cct: ['Regan, Reffin & Mollon (1994), "Luminance noise and the rapid determination of discrimination ellipses in colour deficiency", Vision Research', 'https://doi.org/10.1016/0042-6989(94)90063-9'],
+};
+
+const fig = (svg, cap) => `<figure class="diagram">${svg}<figcaption>${cap}</figcaption></figure>`;
+const coneSvg = `<svg viewBox="0 0 600 260" role="img" aria-labelledby="cone-t"><title id="cone-t">Diagram: approximate sensitivity curves of the S, M and L cones across visible wavelengths, peaking near 420, 530 and 560 nanometres</title>
+<rect width="600" height="260" fill="#fff"/><line x1="50" y1="220" x2="580" y2="220" stroke="#000"/><line x1="50" y1="20" x2="50" y2="220" stroke="#000"/>
+${[400, 450, 500, 550, 600, 650, 700].map((w) => `<text x="${50 + (w - 380) * 1.6}" y="240" font-size="13" text-anchor="middle" fill="#000">${w}</text>`).join('')}
+<text x="315" y="257" font-size="12" text-anchor="middle" fill="#444">wavelength (nm)</text>
+${[[420, 'S', '6 4'], [530, 'M', '2 3'], [560, 'L', '']].map(([p, n, d]) => { const pts = []; for (let w = 380; w <= 700; w += 5) { const s = n === 'S' ? 32 : 48; pts.push(`${50 + (w - 380) * 1.6},${220 - 190 * Math.exp(-(((w - p) / s) ** 2))}`); } return `<polyline fill="none" stroke="#000" stroke-width="2.5" ${d ? `stroke-dasharray="${d}"` : ''} points="${pts.join(' ')}"/><text x="${50 + (p - 380) * 1.6}" y="22" font-size="15" font-weight="700" text-anchor="middle">${n}</text>`; }).join('')}
+</svg>`;
+const plateSvg = `<svg viewBox="0 0 600 240" role="img" aria-labelledby="plate-t"><title id="plate-t">Diagram: a pseudo-isochromatic plate. Dots inside the hidden figure differ from background dots only along one cone axis, while dot brightness is randomized.</title><rect width="600" height="240" fill="#fff"/>
+<circle cx="120" cy="120" r="100" fill="none" stroke="#000" stroke-width="2"/>${Array.from({ length: 70 }, (_, i) => { const a = i * 2.4, r = 10 + (i * 1.27) % 85; const x = 120 + r * Math.cos(a), y = 120 + r * Math.sin(a); const inFig = Math.abs(x - 120) < 14 || (Math.abs(y - 75) < 12 && x > 100 && x < 140); return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(4 + (i % 4)).toFixed(1)}" fill="${inFig ? '#000' : '#bbb'}"/>`; }).join('')}
+<text x="250" y="70" font-size="15" font-weight="700">Figure dots (black here)</text><text x="250" y="92" font-size="13">differ only in what one cone type sees</text>
+<text x="250" y="132" font-size="15" font-weight="700">Background dots (grey here)</text><text x="250" y="154" font-size="13">same color for a person missing that cone</text>
+<text x="250" y="194" font-size="13" fill="#444">Random dot sizes and brightness hide outlines and shading cues.</text></svg>`;
+const hueSvg = `<svg viewBox="0 0 600 160" role="img" aria-labelledby="hue-t"><title id="hue-t">Diagram: a hue arrangement test. A correct row steps smoothly; a color blind arrangement shows crossings between distant caps.</title><rect width="600" height="160" fill="#fff"/>
+<text x="10" y="30" font-size="13" font-weight="700">Correct order</text>${Array.from({ length: 12 }, (_, i) => `<rect x="${130 + i * 38}" y="12" width="30" height="30" rx="4" fill="hsl(0,0%,${15 + i * 6}%)"/>`).join('')}
+<text x="10" y="100" font-size="13" font-weight="700">Order with crossings</text>${[0, 1, 9, 3, 8, 2, 7, 4, 10, 5, 6, 11].map((v, i) => `<rect x="${130 + i * 38}" y="82" width="30" height="30" rx="4" fill="hsl(0,0%,${15 + v * 6}%)"/>`).join('')}
+<text x="130" y="145" font-size="12" fill="#444">Grey stands in for hue here. Large jumps back and forth across the hue circle form the pattern clinicians read.</text></svg>`;
+
+export const blogPages = [
+  {
+    url: '/blog', hub: 'blog', kind: 'hub', icon: 'blog', nav: 'Blog',
+    h1: 'Color Blindness Blog: Guides, Facts and Research',
+    title: 'Color Blindness Blog – Types, Causes, Tests, Glasses and Everyday Life',
+    description: 'Clear, sourced articles on color blindness: types, causes, how common it is, how tests work, glasses, driving, jobs, kids and accessible design.',
+    intro: 'Plain-English guides to color vision deficiency, sourced from the National Eye Institute, the American Academy of Ophthalmology, Colour Blind Awareness and peer-reviewed research.',
+    body: `<h2>Start here</h2>
+<p>New to color blindness? Read our cornerstone guide, <a href="/blog/how-does-an-online-color-blind-test-work">How Does an Online Color Blind Test Work?</a>, then take the free ${T}. Our articles cite their sources and are written to inform, not to diagnose.</p>`,
+    faq: [['Is this medical advice?', 'No. Our articles are general information. See an eye care professional for diagnosis and advice. Read our <a href="/medical-disclaimer">medical disclaimer</a>.']],
+  },
+  {
+    url: '/blog/how-does-an-online-color-blind-test-work', hub: 'blog', kind: 'article', icon: 'ishihara', cornerstone: true, nav: 'How Does an Online Color Blind Test Work?',
+    h1: 'How Does an Online Color Blind Test Work?',
+    title: 'How Does an Online Color Blind Test Work? The Complete Guide',
+    description: 'How online color blind tests work: cone cells, types of color blindness, Ishihara plates, D-100 hue, lantern and Cambridge tests, screen limits and next steps.',
+    card: 'Our complete guide to color vision, test methods and reading your results.',
+    intro: 'Online color blind tests use clever color science to reveal differences in how your eyes respond to light. This guide explains the biology, the test methods, their limits, and what to do with your result.',
+    toc: true,
+    body: `<h2 id="what-is-color-blindness">What is color blindness?</h2>
+<p>Color blindness – more precisely, <strong>color vision deficiency (CVD)</strong> – means you see colors differently from most people. The National Eye Institute (NEI) explains that it most often makes it hard to tell certain colors apart, that it usually runs in families, and that most people with it have no problems with everyday activities. Very few color blind people see only in grey.</p>
+<h3>The main types</h3>
+<ul>
+<li><strong>Protan (red-weak):</strong> the long-wavelength "red" cones are missing (protanopia) or shifted (protanomaly). Reds look darker and are confused with greens, browns and oranges.</li>
+<li><strong>Deutan (green-weak):</strong> the medium-wavelength "green" cones are missing (deuteranopia) or shifted (deuteranomaly). This is the most common type.</li>
+<li><strong>Tritan (blue-weak):</strong> the short-wavelength "blue" cones are missing or faulty. Blues and greens, and yellows and pinks, are confused. Inherited tritan defects are rare.</li>
+<li><strong>Monochromacy:</strong> little or no color vision. Achromatopsia, seen in about 1 in 33,000 people according to Colour Blind Awareness, often comes with light sensitivity and reduced sharpness. Blue cone monochromacy is another rare form.</li>
+</ul>
+<p>Protan and deutan together are called <em>red-green color blindness</em>. See our detailed guide to <a href="/blog/types-of-color-blindness">types of color blindness</a> and <a href="/blog/protanopia-vs-deuteranopia">protanopia vs deuteranopia</a>.</p>
+
+<h2 id="causes-and-prevalence">Causes and how common it is</h2>
+<p>Most color blindness is inherited. The genes for the red and green cone pigments sit on the X chromosome, which is why it is far more common in men: Colour Blind Awareness and NEI both cite about <strong>1 in 12 men (8%)</strong> and <strong>1 in 200 women (0.5%)</strong>. The American Academy of Ophthalmology (AAO) says it is usually passed from mother to son. Rates are higher in populations of Northern European ancestry.</p>
+<p>Color vision can also be <strong>acquired</strong> through eye disease (such as glaucoma, macular degeneration or cataracts), diabetes, multiple sclerosis, injury, or medicines such as hydroxychloroquine, according to AAO and NEI. Acquired changes often affect each eye differently and can get worse, so a new change in color vision deserves an eye exam. More in <a href="/blog/what-causes-color-blindness">what causes color blindness</a> and <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
+
+<h2 id="how-cone-cells-work">How cone cells create color</h2>
+<p>Your retina has two kinds of light-sensing cells. <strong>Rods</strong> handle dim light and do not see color. <strong>Cones</strong> work in brighter light and come in three types, each most sensitive to a different part of the spectrum: short (S, peak near 420 nm), medium (M, near 530 nm) and long (L, near 560 nm) wavelengths. Your brain compares the signals from the three types to work out color.</p>
+${fig(coneSvg, 'Approximate cone sensitivity curves (illustrative). The M and L curves overlap heavily, which is why red-green differences depend on small signal differences.')}
+<p>Because the M and L curves overlap so much, a small shift in one pigment – the cause of anomalous trichromacy – shrinks the difference the brain relies on to separate reds from greens. If one cone type is missing entirely (dichromacy), whole sets of colors become indistinguishable. Those sets lie along <strong>confusion lines</strong>, and that is the key to how tests work.</p>
+
+<h2 id="how-online-tests-work">How online color blind tests work</h2>
+<h3 id="ishihara-plates">1. Pseudo-isochromatic plates (Ishihara-style)</h3>
+<p>A pseudo-isochromatic plate is a circle of dots. Dots forming a number or shape differ in color from the background dots, but the two sets lie on the same confusion line for one kind of color blindness – so to that person they look alike, and the figure vanishes. Dot sizes and brightness vary randomly so you cannot find the figure by its outline or shading. Dr. Shinobu Ishihara published the best-known set in 1917.</p>
+${fig(plateSvg, 'How a pseudo-isochromatic plate hides a figure.')}
+<p>Our <a href="/color-tests/ishihara-test">Ishihara test</a> and the main ${T} on our homepage draw original plates in code. We start from a base color, convert it to cone responses, and push the figure and background apart along a single cone axis: L for protan plates, M for deutan plates and S for tritan plates. Smaller pushes make harder plates, which is how severity is estimated. The <a href="/color-tests/red-green-test">red-green</a>, <a href="/color-tests/blue-yellow-test">blue-yellow</a> and <a href="/color-tests/color-blind-test-for-kids">kids</a> versions use the same engine.</p>
+
+<h3 id="hue-arrangement">2. Hue arrangement tests (Farnsworth D-100 and D-15)</h3>
+<p>Hue tests ask you to put colored caps in order. The Farnsworth-Munsell 100 Hue test (85 caps, developed by Dean Farnsworth in the 1940s) grades fine discrimination; the 15-cap D-15 separates moderate-to-severe deficiency. Because the caps share the same lightness, the only clue is hue, and errors cluster where your confusion lines cut across the hue circle.</p>
+${fig(hueSvg, 'Correct order vs an order with crossings.')}
+<p>Try our <a href="/color-tests/farnsworth-d100-hue-test">Farnsworth D-100 hue test</a> (48 chips) or the quick <a href="/color-tests/hue-arrangement-test">15-chip hue arrangement test</a>.</p>
+
+<h3 id="lantern-tests">3. Lantern tests</h3>
+<p>Lantern tests such as the Farnsworth Lantern (FALANT), built for the U.S. Navy, show small red, green and white lights in pairs. They ask a practical question: can you recognize signal lights? Many people with mild deficiency pass. Our <a href="/color-tests/farnsworth-lantern-test">lantern test</a> lets you practice, and the <a href="/color-tests/color-vision-test-for-jobs">jobs and driving</a> page explains where such tests are used.</p>
+
+<h3 id="cambridge-test">4. The Cambridge Colour Test</h3>
+<p>The Cambridge Colour Test (Regan, Reffin and Mollon, 1994) shows a dotted Landolt C – a ring with a gap – hidden by random brightness noise. A computer adjusts the color difference after each answer to measure your threshold along the protan, deutan and tritan axes. Our <a href="/color-tests/cambridge-color-test">Cambridge-style test</a> uses the same staircase idea and can flag blue-yellow problems that classic plates miss.</p>
+
+<h3 id="other-tests">Other tests you may meet</h3>
+<p>Eye clinics may also use an <strong>anomaloscope</strong>, which asks you to match a yellow light by mixing red and green light; it is considered the reference for classifying red-green defects. We also offer a <a href="/color-tests/reaction-time-test">reaction time test</a> and a just-for-fun <a href="/color-tests/color-personality-test">color personality test</a>. See them all on the <a href="/color-tests">Color Tests hub</a>.</p>
+
+<h2 id="limitations">Screen and lighting limitations</h2>
+<p>Clinical tests use printed plates or calibrated displays under standard daylight. Your phone or laptop is different, so:</p>
+<ul>
+<li><strong>Screens vary.</strong> Different panels, color profiles and brightness levels change how plates look.</li>
+<li><strong>Filters change colors.</strong> Night mode, blue-light filters, True Tone and "reading mode" shift colors toward yellow. Turn them off.</li>
+<li><strong>Lighting matters.</strong> Glare and colored room light reduce contrast. Use a well-lit room and screen brightness of 75% or more.</li>
+<li><strong>Viewing angle.</strong> Some screens shift color when viewed off-axis. Look straight on, about an arm's length away.</li>
+</ul>
+<p>Our <a href="/color-tools/colors-screen">colors screen</a> tool can help you spot an unwanted tint before you start.</p>
+
+<h2 id="reading-results">How to read your results</h2>
+<ul>
+<li><strong>Normal:</strong> you read the plates as people with typical vision usually do. If you still notice color trouble, get checked.</li>
+<li><strong>Protan or deutan:</strong> you missed plates designed for red-weak or green-weak vision. Severity (mild, moderate, strong) reflects which difficulty levels you missed.</li>
+<li><strong>Red-green, type unclear:</strong> take the <a href="/color-tests/red-green-test">red-green test</a> for more protan and deutan plates.</li>
+<li><strong>Tritan hint:</strong> blue-yellow problems are rare when inherited and can be acquired, so see an eye doctor.</li>
+<li><strong>Missed the demonstration plate:</strong> almost everyone can read it, so check your screen and retake.</li>
+</ul>
+<p>To see what your type means visually, upload a photo to the <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>.</p>
+
+<h2 id="screening-not-diagnosis">Online tests are screening, not diagnosis</h2>
+<p>No online test can diagnose color blindness. Only an eye care professional – an optometrist or ophthalmologist – can confirm the type and severity and rule out other conditions. NEI notes that an eye doctor can usually tell with a simple test. Book an exam if your result is abnormal, if your color vision has changed, if one eye sees colors differently from the other, or if you need certification for a job.</p>
+
+<h2 id="what-next">What to do next</h2>
+<ol>
+<li><strong>Confirm with an eye care professional.</strong> Bring your online result as a starting point.</li>
+<li><strong>Learn your type.</strong> Read <a href="/blog/types-of-color-blindness">types of color blindness</a>.</li>
+<li><strong>Consider glasses, with realistic expectations.</strong> Color blind glasses help some people, especially with mild to moderate red-green deficiency. Start at the <a href="/color-blind-glasses">Color Blind Glasses hub</a>, or jump to <a href="/color-blind-glasses/best-glasses-for-red-green-color-blindness">glasses for red-green color blindness</a>, and read <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a></li>
+<li><strong>Use tools.</strong> The <a href="/color-tools/color-picker">color picker</a> names colors from a photo; the simulator helps family and colleagues understand what you see.</li>
+<li><strong>Know your rights at work and school.</strong> See <a href="/blog/color-blindness-and-jobs">color blindness and jobs</a> and <a href="/blog/color-blindness-in-children">color blindness in children</a>.</li>
+</ol>
+<p class="cta-inline"><a class="btn btn-primary" href="/#test">Start the color blind test</a> <a class="btn btn-outline" href="/color-tests">View other tests</a></p>`,
+    faq: [
+      ['Are online color blind tests accurate?', 'They are reliable screening tools when you use good screen settings, but they cannot diagnose. Confirm any result with an eye care professional.'],
+      ['How long does an online color blind test take?', 'Our main <a href="/">color blind test</a> takes about 2 minutes. Hue tests take longer.'],
+      ['Can an online test tell protan from deutan?', 'Yes, roughly: plates that target each cone type reveal which you miss more. The <a href="/color-tests/red-green-test">red-green test</a> adds extra plates for this.'],
+      ['Why can\'t the Ishihara test detect blue-yellow color blindness?', 'The original plates were designed only along red-green confusion lines. Tests like our <a href="/color-tests/cambridge-color-test">Cambridge-style test</a> include a tritan axis.'],
+      ['Should I buy color blind glasses after an online test?', 'Confirm your type first, and choose a product with a return window. Start with our <a href="/color-blind-glasses">glasses guides</a>.'],
+    ],
+    sources: ['nei', 'aao', 'cba', 'cbaTypes', 'cct', 'machado'],
+    related: ['/color-tests/ishihara-test', '/color-tools/color-blindness-simulator', '/color-blind-glasses'],
+  },
+  {
+    url: '/blog/types-of-color-blindness', hub: 'blog', kind: 'article', icon: 'tests', nav: 'Types of Color Blindness',
+    h1: 'Types of Color Blindness: Protan, Deutan, Tritan and More',
+    title: 'Types of Color Blindness Explained (Protan, Deutan, Tritan, Achromatopsia)',
+    description: 'Every type of color blindness explained: protanomaly, protanopia, deuteranomaly, deuteranopia, tritan types and monochromacy, with how common each is.',
+    intro: 'Color blindness is not one condition. It depends on which cone type is affected and whether it is shifted or missing.',
+    body: `<h2>Trichromacy, anomalous trichromacy and dichromacy</h2>
+<p>People with typical color vision are <strong>trichromats</strong>: all three cone types work. <strong>Anomalous trichromats</strong> have all three, but one is shifted in sensitivity, so color differences shrink. Colour Blind Awareness notes the effect ranges from almost normal to almost total loss of that cone's contribution. <strong>Dichromats</strong> have only two working cone types, so one part of the spectrum cannot be separated at all.</p>
+<h2>Red-green types</h2>
+<table class="tbl"><thead><tr><th>Type</th><th>What is affected</th><th>Share of men*</th></tr></thead><tbody>
+<tr><td>Deuteranomaly</td><td>Green (M) cones shifted</td><td>about 5%</td></tr><tr><td>Deuteranopia</td><td>Green cones missing</td><td>about 1%</td></tr>
+<tr><td>Protanomaly</td><td>Red (L) cones shifted</td><td>about 1%</td></tr><tr><td>Protanopia</td><td>Red cones missing</td><td>about 1%</td></tr></tbody></table>
+<p class="small">*Approximate breakdown of the ~8% of men with inherited CVD, from Colour Blind Awareness.</p>
+<p>Red-green color blind people do not simply swap red and green. Colour Blind Awareness points out that any colors with a red or green component can be confused – for example blue and purple, or pink and grey. Compare the two in <a href="/blog/protanopia-vs-deuteranopia">protanopia vs deuteranopia</a>.</p>
+<h2>Blue-yellow types</h2>
+<p>Tritanomaly (shifted S cones) and tritanopia (missing S cones) affect blue-yellow discrimination. Inherited tritan defects are very rare; acquired blue-yellow loss is more common with age and eye disease. Read <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia: blue-yellow color blindness</a>.</p>
+<h2>Monochromacy</h2>
+<p>Achromatopsia (rod monochromacy) means seeing in greyscale; AAO notes it often comes with nystagmus, light sensitivity and poor vision. Blue cone monochromacy is another rare form. Colour Blind Awareness warns that people are sometimes wrongly told they are "totally" color blind when they actually have severe red-green deficiency.</p>
+<h2>Find your type</h2>
+<p>Take our free ${T}, then see your type with the <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>.</p>`,
+    faq: [['What is the most common type of color blindness?', 'Deuteranomaly (green-weak), affecting about 5% of men according to Colour Blind Awareness.'], ['Is there a type where you see no color?', 'Yes, achromatopsia, but it is very rare – about 1 in 33,000 people.']],
+    sources: ['cbaTypes', 'cba', 'aao', 'nei'],
+    related: ['/color-tests/ishihara-test', '/color-tools/color-blindness-simulator', '/color-blind-glasses/best-color-blind-glasses'],
+  },
+  {
+    url: '/blog/protanopia-vs-deuteranopia', hub: 'blog', kind: 'article', icon: 'redgreen', nav: 'Protanopia vs Deuteranopia',
+    h1: 'Protanopia vs Deuteranopia: What Is the Difference?',
+    title: 'Protanopia vs Deuteranopia – Differences, Symptoms and Tests',
+    description: 'Protanopia vs deuteranopia (and protanomaly vs deuteranomaly): which cones are affected, which colors get confused, how common each is, and how to tell them apart.',
+    intro: 'Both are forms of red-green color blindness, and they share many confusions. But there are telling differences.',
+    body: `<h2>The core difference</h2>
+<p><strong>Protanopia</strong> means the long-wavelength (red) cones are missing; <strong>deuteranopia</strong> means the medium-wavelength (green) cones are missing. The milder versions are protanomaly and deuteranomaly, where those cones are present but shifted.</p>
+<h2>Typical confusions</h2>
+<p>Colour Blind Awareness lists characteristic confusions for each:</p>
+<table class="tbl"><thead><tr><th>Protanopes tend to confuse</th><th>Deuteranopes tend to confuse</th></tr></thead><tbody>
+<tr><td>Black with many shades of red</td><td>Mid-reds with mid-greens</td></tr>
+<tr><td>Dark brown with dark green, orange and red</td><td>Blue-greens with grey and mid-pinks</td></tr>
+<tr><td>Some blues with reds, purples and dark pinks</td><td>Bright greens with yellows</td></tr>
+<tr><td>Mid-greens with some oranges</td><td>Pale pinks with light grey or white; light blues with lilac</td></tr></tbody></table>
+<p>The quickest everyday clue: reds look <em>dark</em> to protans, because the cones most sensitive to long wavelengths are missing. A red traffic light or a red laser pointer can look dim.</p>
+<h2>How common?</h2>
+<p>Among men, Colour Blind Awareness estimates about 1% each for protanopia, deuteranopia and protanomaly, and about 5% for deuteranomaly. Deutan types together are therefore the most common.</p>
+<h2>Why the difference matters</h2>
+<p>Some <a href="/color-blind-glasses/best-glasses-for-red-green-color-blindness">color blind glasses</a> come in separate protan and deutan lenses, and certain jobs care about severity. To tell which you have, take the <a href="/color-tests/red-green-test">red-green test</a> or the main ${T}, and compare your type in the <a href="/color-tools/color-blindness-simulator">simulator</a>.</p>`,
+    faq: [['Which is worse, protanopia or deuteranopia?', 'Neither is simply "worse". Protans also lose brightness in reds, which can matter for signal lights; deutans are more common.']],
+    sources: ['cbaTypes', 'nei'],
+    related: ['/color-tests/red-green-test', '/color-blind-glasses/best-glasses-for-red-green-color-blindness', '/color-tools/color-blindness-simulator'],
+  },
+  {
+    url: '/blog/how-common-is-color-blindness', hub: 'blog', kind: 'article', icon: 'tests', nav: 'How Common Is Color Blindness?',
+    h1: 'How Common Is Color Blindness? Statistics Explained',
+    title: 'How Common Is Color Blindness? Statistics by Sex, Type and Region',
+    description: 'Color blindness statistics from NEI, AAO and Colour Blind Awareness: about 1 in 12 men and 1 in 200 women, breakdown by type, and regional differences.',
+    intro: 'Color blindness is much more common than most people think – there is probably a color blind person in every classroom.',
+    body: `<h2>The headline numbers</h2>
+<ul><li><strong>About 1 in 12 men (8%)</strong> and <strong>1 in 200 women (0.5%)</strong> have color vision deficiency (Colour Blind Awareness; NEI also cites 1 in 12 men).</li><li>The AAO estimates that about one in ten males has some form of color deficiency.</li><li>Colour Blind Awareness estimates about <strong>300 million</strong> color blind people worldwide.</li></ul>
+<h2>By type</h2>
+<p>Of the roughly 8% of men with inherited color blindness, Colour Blind Awareness breaks it down as about 5% deuteranomalous, 1% deuteranopes, 1% protanopes and 1% protanomalous. Tritan defects and total color blindness are much rarer, perhaps 1 in 30,000–50,000 people.</p>
+<h2>By region</h2>
+<p>Rates are higher where more people have Northern European ancestry – Colour Blind Awareness cites about 10–11% of men in Scandinavia – and lower in sub-Saharan Africa. NEI lists being white as a risk factor.</p>
+<h2>Acquired color vision loss</h2>
+<p>Colour Blind Awareness suggests up to 3% of the population could have an acquired deficiency, partly because age-related changes are common in people over 65.</p>
+<h2>Why so many people don't know</h2>
+<p>NEI notes symptoms are often so mild that many people never realize. Colour Blind Awareness estimates about 40% of color blind pupils leave school unaware. That is why a quick ${T} is worth two minutes. For the biology behind the male/female gap, see <a href="/blog/can-women-be-color-blind">can women be color blind?</a></p>`,
+    faq: [['Why are men more likely to be color blind?', 'The red and green cone genes are on the X chromosome. Men have one X, so one faulty copy causes color blindness; women usually have a working copy on their second X.']],
+    sources: ['cba', 'cbaTypes', 'nei', 'aao'],
+    related: ['/color-tests/ishihara-test', '/blog/can-women-be-color-blind', '/color-blind-glasses'],
+  },
+  {
+    url: '/blog/what-causes-color-blindness', hub: 'blog', kind: 'article', icon: 'tests', nav: 'What Causes Color Blindness?',
+    h1: 'What Causes Color Blindness? Genetics, Disease and Medicines',
+    title: 'What Causes Color Blindness? Inherited and Acquired Causes',
+    description: 'What causes color blindness: X-linked genes, cone pigment changes, eye and brain conditions, diabetes, MS, aging and medicines such as hydroxychloroquine.',
+    intro: 'Most color blindness is inherited, but it can also develop later in life. The cause changes what you should do about it.',
+    body: `<h2>Inherited color blindness</h2>
+<p>NEI and AAO agree that most people with color blindness are born with it. Red-green color blindness comes from changes in the genes for the red (L) and green (M) cone pigments, which sit next to each other on the X chromosome. Men have one X chromosome, so a single altered copy is enough; women need altered copies on both. That is why it is usually passed from mother to son (AAO). Inherited color blindness affects both eyes equally and stays stable through life.</p>
+<p>Tritan (blue-yellow) defects involve the blue cone pigment gene, which is not on the X chromosome, so they affect men and women at similar rates – but they are rare.</p>
+<h2>Acquired color blindness</h2>
+<p>Color vision can change because of:</p>
+<ul><li><strong>Eye disease:</strong> glaucoma, macular degeneration, cataracts, retinal detachment (AAO, NEI).</li><li><strong>Other health conditions:</strong> diabetes, multiple sclerosis, Alzheimer's and Parkinson's disease, chronic alcoholism, leukemia and sickle cell anemia (AAO, NEI).</li><li><strong>Injury:</strong> damage to the retina, optic nerve or brain, including laser injuries and some tumors (NEI).</li><li><strong>Medicines:</strong> hydroxychloroquine (Plaquenil) is a known example (AAO).</li><li><strong>Aging:</strong> often because of cataracts (NEI).</li></ul>
+<p>AAO notes acquired defects often affect the eyes differently and can worsen, and that anyone who notices a significant change in color perception should see an ophthalmologist.</p>
+<h2>Can it be fixed?</h2>
+<p>There is no cure for inherited color blindness, though gene therapy research is promising (see <a href="/blog/is-color-blindness-curable">is color blindness curable?</a>). Acquired forms may improve if the cause is treated. Screen yourself with our ${T}.</p>`,
+    faq: [['Can color blindness skip a generation?', 'Red-green color blindness often appears to: a color blind man passes the gene to all his daughters, who are usually carriers, and each of their sons has a 50% chance of being color blind.']],
+    sources: ['nei', 'aao', 'cba'],
+    related: ['/color-tests/ishihara-test', '/blog/types-of-color-blindness', '/color-tools/color-blindness-simulator'],
+  },
+  {
+    url: '/blog/do-color-blind-glasses-work', hub: 'blog', kind: 'article', icon: 'glasses', nav: 'Do Color Blind Glasses Work?',
+    h1: 'Do Color Blind Glasses Work? What the Research Says',
+    title: 'Do Color Blind Glasses Work? Evidence, Limits and Who They Help',
+    description: 'Do color blind glasses work? How notch-filter lenses work, what studies found, who benefits most, and why they do not cure color blindness.',
+    intro: 'Viral videos show people seeing color "for the first time". The science is more nuanced.',
+    body: `<h2>How they work</h2>
+<p>Most color blind glasses use notch filters that block narrow bands of light where the red and green cone responses overlap. That increases the difference between the two signals, which can make some colors look more saturated and easier to separate. NEI describes special glasses and contacts as working "by increasing the contrast between colors".</p>
+<h2>What the research says</h2>
+<ul><li>A 2018 study in <em>Optics Express</em> (Gómez-Robledo and colleagues) tested EnChroma glasses with standard clinical color vision tests and found they did not make wearers perform like people with normal color vision on those tests.</li><li>A 2020 study in <em>Current Biology</em> (Werner, Marsh-Armstrong and Knoblauch) found that anomalous trichromats who wore notch-filter glasses for some days showed changes in their color perception even when tested without the glasses, suggesting the visual system can adapt.</li></ul>
+<p>Put simply: glasses do not restore normal color vision or help you pass clinical tests, but many people – especially with mild to moderate red-green deficiency – report that colors look richer and some pairs are easier to tell apart.</p>
+<h2>Who they help most</h2>
+<p>Anomalous trichromats (protanomaly, deuteranomaly) usually benefit more than dichromats. EnChroma's Amazon listings say its glasses are designed for anomalous trichromacy, which it estimates is four out of five cases. Pilestone's listing warns there is a 10–15% chance its glasses will not work for a given person.</p>
+<h2>Limits</h2>
+<ul><li>Not a cure; effects end when you take them off (apart from possible adaptation).</li><li>Generally not accepted for occupational color vision tests.</li><li>Outdoor lenses are as dark as sunglasses – not for night driving.</li></ul>
+<h2>If you want to try them</h2>
+<p>Confirm your type with our ${T}, then compare options in <a href="/color-blind-glasses/best-color-blind-glasses">best color blind glasses</a> and <a href="/color-blind-glasses/enchroma-vs-pilestone">EnChroma vs Pilestone</a>. Choose a product with a return window.</p>`,
+    faq: [['Can color blind glasses help me pass a color vision test?', 'They are not designed for that and are usually not permitted. The 2018 Optics Express study found they did not normalize clinical test results.']],
+    sources: ['nei', 'gomez', 'werner'],
+    related: ['/color-blind-glasses/best-color-blind-glasses', '/color-blind-glasses/enchroma-vs-pilestone', '/color-tests/ishihara-test'],
+  },
+  {
+    url: '/blog/color-blindness-and-driving', hub: 'blog', kind: 'article', icon: 'lantern', nav: 'Color Blindness and Driving',
+    h1: 'Color Blindness and Driving: Can Color Blind People Drive?',
+    title: 'Color Blindness and Driving – Rules, Traffic Lights and Safety Tips',
+    description: 'Can color blind people drive? Standard and commercial licence rules, how color blind drivers read traffic lights, and practical safety tips.',
+    intro: 'Most color blind people drive every day. Here is how they manage traffic lights, and where the rules get stricter.',
+    body: `<h2>Standard driver's licences</h2>
+<p>In the United States, licensing is set by each state, and many states do not require normal color vision for a standard licence. Check with your state's licensing authority for current rules.</p>
+<h2>Commercial drivers</h2>
+<p>For interstate commercial motor vehicle drivers, federal rules (49 CFR 391.41(b)(10)) require the ability to recognize the colors of traffic signals and devices showing standard red, green and amber. Our <a href="/color-tests/color-vision-test-for-jobs">color vision test for jobs and driving</a> summarizes this and other standards.</p>
+<h2>How color blind drivers read signals</h2>
+<ul><li><strong>Position:</strong> in vertical signals red is on top and green on the bottom; in horizontal ones red is usually on the left.</li><li><strong>Brightness:</strong> protans may see red lights as dim, so they rely on position.</li><li><strong>Signal design:</strong> signal greens are often blue-tinted, which helps red-green color blind drivers separate them.</li></ul>
+<h2>Safety tips</h2>
+<ul><li>Take extra care with single flashing lights and brake lights in bright sun.</li><li>Do not wear dark outdoor color blind glasses at night.</li><li>Know your type: take our ${T} and the <a href="/color-tests/farnsworth-lantern-test">lantern test</a>.</li></ul>`,
+    faq: [['Can I get a CDL if I am color blind?', 'You must be able to recognize red, green and amber traffic signal colors under federal rules. A medical examiner decides; mild deficiency may still meet the standard.']],
+    sources: ['fmcsa', 'nei'],
+    related: ['/color-tests/farnsworth-lantern-test', '/color-tests/color-vision-test-for-jobs', '/color-blind-glasses/best-outdoor-and-indoor-color-blind-glasses'],
+  },
+  {
+    url: '/blog/color-blindness-and-jobs', hub: 'blog', kind: 'article', icon: 'jobs', nav: 'Color Blindness and Jobs',
+    h1: 'Color Blindness and Jobs: Careers, Restrictions and Accommodations',
+    title: 'Color Blindness and Jobs – Which Careers Test Color Vision?',
+    description: 'Which jobs test color vision (pilots, electricians, military, transport), what the rules say, and how color blind people succeed at work.',
+    intro: 'Color blindness rarely stops anyone working, but a few careers test color vision. Know before you apply.',
+    body: `<h2>Jobs that often check color vision</h2>
+<ul><li><strong>Aviation:</strong> FAA medical standards (14 CFR Part 67) require the ability to perceive the colors needed to perform airman duties safely; alternative testing is available.</li><li><strong>Commercial driving:</strong> must recognize red, green and amber traffic signals (49 CFR 391.41).</li><li><strong>Electrical and electronics work:</strong> color-coded wiring and components.</li><li><strong>Military, police, fire and maritime roles:</strong> often screen with plates or lanterns; standards vary.</li><li><strong>Some lab, print and design roles:</strong> color matching may be part of the job.</li></ul>
+<h2>Accommodations</h2>
+<p>NEI notes that adults with color vision deficiency may need accommodations for color-dependent jobs. Practical examples include labels and patterns alongside color, color-identification apps, and accessible software themes. Our <a href="/color-tools/color-picker">color picker</a> names colors from a photo.</p>
+<h2>Plan ahead</h2>
+<p>If a career interests you, ask which test is used and what counts as a pass. Practice with our ${T}, the <a href="/color-tests/farnsworth-lantern-test">lantern test</a> and the <a href="/color-tests/cambridge-color-test">Cambridge-style test</a>, then get an official exam. Remember that color blind glasses are generally not accepted for occupational tests (<a href="/blog/do-color-blind-glasses-work">why</a>).</p>`,
+    faq: [['Can a color blind person become a pilot?', 'Often yes, depending on severity and on passing the FAA\'s color vision requirements, which allow alternative tests. An aviation medical examiner can advise.']],
+    sources: ['faa', 'fmcsa', 'nei'],
+    related: ['/color-tests/color-vision-test-for-jobs', '/color-tests/farnsworth-lantern-test', '/color-tools/color-picker'],
+  },
+  {
+    url: '/blog/ishihara-test-explained', hub: 'blog', kind: 'article', icon: 'ishihara', nav: 'The Ishihara Test Explained',
+    h1: 'The Ishihara Test Explained: History, Plates and Scoring',
+    title: 'Ishihara Test Explained – How the Color Blind Plates Work',
+    description: 'How the Ishihara color blindness test works: its 1917 origin, plate types, why numbers vanish for color blind people, scoring, and its limits.',
+    intro: 'The Ishihara plates are the most recognizable eye test after the letter chart. Here is how they work and what they can and cannot tell you.',
+    body: `<h2>A brief history</h2>
+<p>Dr. Shinobu Ishihara, a Japanese ophthalmologist, published his plates in 1917. Versions with 14, 24 and 38 plates are used today in clinics, schools and workplace screening.</p>
+<h2>Plate types</h2>
+<ul><li><strong>Demonstration plate:</strong> readable by everyone; checks that you understand the task.</li><li><strong>Transformation plates:</strong> people with typical vision see one number, color blind people see a different one.</li><li><strong>Vanishing plates:</strong> the number disappears for color blind people.</li><li><strong>Hidden-digit plates:</strong> a number visible mainly to color blind people.</li><li><strong>Classification plates:</strong> help separate protan from deutan.</li></ul>
+<h2>Why the numbers vanish</h2>
+<p>The figure and background dots are chosen so that, for a person missing one cone type, they fall on the same confusion line and look identical. Random dot sizes and lightness stop you finding the figure by outline or brightness. Our guide <a href="/blog/how-does-an-online-color-blind-test-work">how does an online color blind test work?</a> explains the color science with diagrams.</p>
+<h2>Limits</h2>
+<p>The Ishihara test screens for red-green deficiency only. Colour Blind Awareness stresses it cannot diagnose blue-yellow or greyscale vision, and that people diagnosed only with Ishihara plates should seek a second opinion if told they are "totally" color blind.</p>
+<h2>Try it</h2>
+<p>Our <a href="/color-tests/ishihara-test">Ishihara test</a> uses original plates and adds tritan plates. Or take the main ${T} on our homepage.</p>`,
+    faq: [['Can you cheat the Ishihara test?', 'Not reliably, and there is no point: the goal is to understand your vision so you can adapt or get support.']],
+    sources: ['cbaTypes', 'aao', 'nei'],
+    related: ['/color-tests/ishihara-test', '/color-blind-glasses/best-glasses-for-red-green-color-blindness', '/color-tools/color-blindness-simulator'],
+  },
+  {
+    url: '/blog/tritanopia-blue-yellow-color-blindness', hub: 'blog', kind: 'article', icon: 'blueyellow', nav: 'Tritanopia (Blue-Yellow)',
+    h1: 'Tritanopia: Blue-Yellow Color Blindness Explained',
+    title: 'Tritanopia & Tritanomaly – Blue-Yellow Color Blindness Explained',
+    description: 'Tritanopia and tritanomaly explained: what blue-yellow color blindness is, which colors get confused, how rare it is, acquired causes and tests.',
+    intro: 'Blue-yellow color blindness affects the short-wavelength cones. It is rare when inherited, but acquired blue-yellow loss is more common.',
+    body: `<h2>What it is</h2>
+<p>Tritanomaly means the blue (S) cones are shifted; tritanopia means they are missing. NEI describes this type as making blue and yellow look the same.</p>
+<h2>Common confusions</h2>
+<p>Colour Blind Awareness lists light blues with greys, dark purples with black, mid-greens with blues, and oranges with reds. People with reduced blue sensitivity also find it hard to separate blue from yellow, violet from red, and blue from green.</p>
+<h2>How rare is it?</h2>
+<p>Colour Blind Awareness estimates tritan defects and achromatopsia together at perhaps 1 in 30,000–50,000 people. Because the S-cone gene is not on the X chromosome, men and women are affected about equally.</p>
+<h2>Acquired blue-yellow loss</h2>
+<p>Blue-yellow changes can come with aging, cataracts and other eye or health conditions. If you notice a new problem with blues and yellows, see an eye doctor.</p>
+<h2>Testing</h2>
+<p>Classic Ishihara plates cannot detect tritan defects. Try our <a href="/color-tests/blue-yellow-test">blue-yellow test</a> and the <a href="/color-tests/cambridge-color-test">Cambridge-style test</a>, or start with the main ${T}. Some brands offer lenses for blue-yellow deficiency – see <a href="/color-blind-glasses/enchroma-vs-pilestone">EnChroma vs Pilestone</a>.</p>`,
+    faq: [['Is tritanopia the same as blue color blindness?', 'Yes, broadly: it is the absence of working blue (S) cones. Tritanomaly is the milder form.']],
+    sources: ['cbaTypes', 'nei', 'aao'],
+    related: ['/color-tests/blue-yellow-test', '/color-tests/cambridge-color-test', '/color-blind-glasses/enchroma-vs-pilestone'],
+  },
+  {
+    url: '/blog/color-blindness-in-children', hub: 'blog', kind: 'article', icon: 'kids', nav: 'Color Blindness in Children',
+    h1: 'Color Blindness in Children: Signs, Testing and School Tips',
+    title: 'Color Blindness in Children – Signs, When to Test and School Tips',
+    description: 'Signs of color blindness in kids, when to get them tested, how to support them at school, and kid-friendly tests and glasses.',
+    intro: 'Many color blind children are not identified until well into school. Here is what to watch for and how to help.',
+    body: `<h2>Signs to look for</h2>
+<ul><li>Trouble learning or naming colors, especially reds, greens, browns and purples.</li><li>Unusual color choices in drawings (for example purple leaves).</li><li>Difficulty with color-coded worksheets, maps or games.</li><li>Frustration or hiding the problem – NEI notes kids may try to hide it.</li></ul>
+<h2>When to test</h2>
+<p>NEI recommends testing if there is a family history of color vision deficiency or a child seems to have trouble learning colors. Ask your child's eye doctor, or check whether testing is offered at school. At home, try our <a href="/color-tests/color-blind-test-for-kids">shape-based color blind test for kids</a>.</p>
+<h2>Support at school</h2>
+<p>NEI notes children may need help with some classroom activities. Colour Blind Awareness estimates about 40% of color blind pupils leave school unaware of their condition, so tell teachers. Helpful steps: label colored materials, use patterns as well as colors, avoid red pen on green boards, and choose high-contrast resources (our <a href="/color-tools/contrast-checker">contrast checker</a> can help).</p>
+<h2>Glasses for kids?</h2>
+<p>Some children enjoy color blind glasses outdoors; they are not a cure. See <a href="/color-blind-glasses/best-color-blind-glasses-for-kids">best color blind glasses for kids</a>. Adults can take the full ${T}.</p>`,
+    faq: [['At what age can color blindness be detected?', 'Once a child can name shapes or numbers reliably, simple tests are possible; eye care professionals have methods for younger children.']],
+    sources: ['nei', 'cba'],
+    related: ['/color-tests/color-blind-test-for-kids', '/color-blind-glasses/best-color-blind-glasses-for-kids', '/color-tools/contrast-checker'],
+  },
+  {
+    url: '/blog/can-women-be-color-blind', hub: 'blog', kind: 'article', icon: 'tests', nav: 'Can Women Be Color Blind?',
+    h1: 'Can Women Be Color Blind? Genetics Explained',
+    title: 'Can Women Be Color Blind? Why It Is Rarer in Women',
+    description: 'Yes, women can be color blind – about 1 in 200. Why red-green color blindness is X-linked, what carriers are, and how blue-yellow differs.',
+    intro: 'Yes – about 1 in 200 women are color blind. Here is why it is so much rarer than in men.',
+    body: `<h2>The X chromosome explains it</h2>
+<p>The genes for the red and green cone pigments sit on the X chromosome. Men have one X; women have two. A man with one altered copy is color blind. A woman usually needs altered copies on both X chromosomes, which is much less likely. That is why Colour Blind Awareness reports about 8% of men but 0.5% of women with red-green deficiency, and why AAO says it is usually passed from mother to son.</p>
+<h2>Carriers</h2>
+<p>A woman with one altered copy is a carrier. She usually has typical color vision, but each of her sons has a 50% chance of being color blind and each daughter a 50% chance of being a carrier. A color blind father passes the gene to all of his daughters (making them carriers or, if their mother also passes it on, color blind) and to none of his sons.</p>
+<h2>Blue-yellow is different</h2>
+<p>Tritan defects involve a gene that is not on the X chromosome, so they affect women and men about equally – though they are rare. Acquired color vision loss also affects both sexes.</p>
+<h2>Check your vision</h2>
+<p>Take our ${T}. If you are a carrier, consider testing your children with the <a href="/color-tests/color-blind-test-for-kids">kids test</a>.</p>`,
+    faq: [['Can a woman be color blind if her father is not?', 'Yes, if both parents pass on an altered gene – for example a carrier mother and a color blind father – or through acquired causes.']],
+    sources: ['cba', 'aao', 'nei'],
+    related: ['/blog/how-common-is-color-blindness', '/color-tests/ishihara-test', '/color-blind-glasses'],
+  },
+  {
+    url: '/blog/designing-for-color-blindness', hub: 'blog', kind: 'article', icon: 'palette', nav: 'Designing for Color Blindness',
+    h1: 'Designing for Color Blindness: Accessible Color in Practice',
+    title: 'Designing for Color Blindness – Accessible Charts, UI and Print',
+    description: 'How to design for color blind users: never rely on color alone, use contrast and lightness, choose safe palettes, and test with simulators.',
+    intro: 'With about 1 in 12 men color blind, accessible color is not an edge case. These principles make charts, apps and print work for everyone.',
+    body: `<h2>1. Never rely on color alone</h2>
+<p>WCAG 2.2 success criterion 1.4.1 says color must not be the only visual means of conveying information. Add text labels, icons, patterns or position. A red/green "status dot" should also say "Error" or "OK".</p>
+<h2>2. Use lightness contrast</h2>
+<p>Color blind users still see lightness well. Palettes that step in lightness as well as hue survive every type of color blindness. Check text with our <a href="/color-tools/contrast-checker">contrast checker</a> (4.5:1 for normal text under WCAG AA).</p>
+<h2>3. Pick robust hue pairs</h2>
+<p>Blue and orange work well for red-green color blind viewers; red/green, green/brown and blue/purple pairs are risky (Colour Blind Awareness lists these among common confusions). Build palettes on the <a href="/color-tools/color-wheel">color wheel</a>, then check them in the <a href="/color-tools/color-blind-palette-checker">palette checker</a>.</p>
+<h2>4. Test with simulation</h2>
+<p>Run screenshots through the <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>, which uses the Machado, Oliveira and Fernandes (2009) model. Better still, ask color blind users for feedback – and invite your team to take the ${T}.</p>
+<h2>5. Charts and maps</h2>
+<ul><li>Label lines directly instead of using a color legend.</li><li>Use different markers and dash styles.</li><li>For heat maps, use a sequential palette that changes in lightness.</li></ul>`,
+    faq: [['What colors are safest for color blind users?', 'Combinations that differ in lightness, such as dark blue with light orange. Always pair color with another cue.']],
+    sources: ['wcag', 'machado', 'cbaTypes', 'nei'],
+    related: ['/color-tools/color-blind-palette-checker', '/color-tools/contrast-checker', '/color-tools/color-blindness-simulator'],
+  },
+  {
+    url: '/blog/is-color-blindness-curable', hub: 'blog', kind: 'article', icon: 'simulator', nav: 'Is Color Blindness Curable?',
+    h1: 'Is Color Blindness Curable? Treatments and Research',
+    title: 'Is Color Blindness Curable? Treatments, Aids and Gene Therapy',
+    description: 'Is there a cure for color blindness? What NEI and AAO say about treatment, aids like glasses and apps, acquired causes, and gene therapy research.',
+    intro: 'There is no cure for inherited color blindness today, but there are useful aids – and active research.',
+    body: `<h2>Inherited color blindness</h2>
+<p>AAO states there is no treatment for congenital color blindness and that it usually does not cause significant disability. NEI says there is no cure for inherited color vision deficiency, but most people adjust to it.</p>
+<h2>Aids that help</h2>
+<ul><li><strong>Glasses and contact lenses</strong> that increase contrast between colors (NEI). See <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a> and our <a href="/color-blind-glasses">glasses guides</a>.</li><li><strong>Apps</strong> that identify colors in photos (NEI) – try our <a href="/color-tools/color-picker">color picker</a>.</li><li><strong>Accessible design</strong> at work and school.</li></ul>
+<h2>Acquired color blindness</h2>
+<p>If color vision loss comes from another condition or a medicine, treating the cause or adjusting the medicine may help (NEI, AAO).</p>
+<h2>Gene therapy research</h2>
+<p>In 2009, researchers reported in <em>Nature</em> (Mancuso and colleagues) that gene therapy gave adult squirrel monkeys born with red-green color blindness the ability to distinguish red and green. NEI notes gene therapies are promising for a severe type of color vision deficiency. These are research results, not available treatments.</p>
+<p>Know where you stand: take our ${T}.</p>`,
+    faq: [['Will color blindness get worse?', 'Inherited color blindness stays stable for life (AAO). Acquired forms can change, so report any change to an eye doctor.']],
+    sources: ['aao', 'nei', 'mancuso'],
+    related: ['/color-blind-glasses', '/color-tools/color-picker', '/color-tests/ishihara-test'],
+  },
+];
