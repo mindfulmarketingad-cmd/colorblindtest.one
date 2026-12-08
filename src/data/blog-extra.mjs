@@ -282,6 +282,34 @@ ${CONFUSE_TABLE}
     sources: ['cbaEdu', 'cba', 'medlineCvd'],
     related: ['/color-tests/color-blind-test-for-kids', '/color-blind-glasses/best-color-blind-glasses-for-kids', '/color-tools/color-blindness-simulator', '/blog/color-blindness-in-children'],
   },
+  {
+    url: '/blog/color-vision-tests-at-the-eye-doctor', hub: 'blog', kind: 'article', icon: 'ishihara', nav: 'Color Vision Tests at the Eye Doctor',
+    h1: 'Color Vision Tests at the Eye Doctor: What to Expect',
+    title: 'Color Vision Tests at the Eye Doctor – Ishihara, HRR, D-15, Anomaloscope',
+    description: 'What happens in a clinical color blind test: Ishihara and HRR plates, the Farnsworth D-15 and 100-Hue, the Cambridge Colour Test and the anomaloscope – and how they differ from online tests.',
+    card: 'The clinical tests eye doctors use, and what each one shows.',
+    intro: 'An online color blind test is a good first step, but a diagnosis comes from an eye care professional. Here is what the main clinical color vision tests involve, what each can and cannot tell you, and how to prepare.',
+    body: `<h2>Why more than one test?</h2>
+<p>There are several types of color vision deficiency and no single test measures everything. Cleveland Clinic notes that most people need more than one test to pin down the type and severity. A typical visit starts with a quick plate test and adds others only if the first one suggests a problem.</p>
+<h2>Plate tests</h2>
+<p><strong>Ishihara.</strong> The most common screening test for adults: you name the number hidden in each plate of colored dots. Clinics use editions of different lengths. It is designed for red-green deficiency and does not test blue-yellow (tritan) vision. Read more in <a href="/blog/ishihara-test-explained">the Ishihara test explained</a>.</p>
+<p><strong>Richmond HRR (Hardy-Rand-Rittler).</strong> Plates with simple symbols – circles, crosses and triangles – that you locate on the plate. Unlike Ishihara it covers both red-green and blue-yellow deficiency and grades severity from mild to strong.</p>
+<p><strong>Children's plate tests.</strong> Tests such as Color Vision Testing Made Easy use shapes and pictures instead of numbers, so children who cannot read numbers yet can be screened. Our <a href="/color-tests/color-blind-test-for-kids">shape-based kids test</a> works the same way.</p>
+<h2>Arrangement (ordering) tests</h2>
+<p><strong>Farnsworth D-15.</strong> You place 15 colored caps in order of hue. People with a color vision deficiency make characteristic crossings across the color circle, which reveal the type. It may miss very mild deficiencies, so it is often used to separate milder from more severe cases – some occupations use it this way. Try our version: the <a href="/color-tests/hue-arrangement-test">hue arrangement test</a>.</p>
+<p><strong>Farnsworth-Munsell 100-Hue.</strong> A longer version with 85 caps in four trays. It measures how finely you can tell hues apart, not just whether you have a deficiency. See our <a href="/color-tests/farnsworth-d100-hue-test">100-hue style test</a>.</p>
+<h2>Computer tests</h2>
+<p>The <strong>Cambridge Colour Test</strong> shows a "C" shape in dots with random brightness; you report which way the gap faces. It adapts to your answers to measure thresholds for red-green and blue-yellow discrimination, and its luminance-noise idea is also used in our own plates (see <a href="/methodology">how our tests work</a>). Some occupations also use computerised tests designed for their own standards.</p>
+<h2>The anomaloscope</h2>
+<p>An anomaloscope shows a split circle. You adjust a mixture of red and green light in one half until it matches a yellow in the other half. People with red-green deficiency accept matches that look wrong to everyone else, and the settings show whether the deficiency is protan or deutan and how strong it is. It is considered the most accurate test for red-green deficiency but is expensive and mostly found in specialist clinics and research.</p>
+<h2>How to prepare</h2>
+<ul><li>Bring your usual glasses or contact lenses, but not tinted or color-correcting glasses.</li><li>Tell the examiner about any online test you took and any colors you find hard to tell apart.</li><li>Mention new symptoms, medicines or eye conditions: color vision that changes later in life can have medical causes (NEI).</li><li>Answer honestly – there are no "good" or "bad" answers, and guessing makes the result less useful.</li></ul>
+<h2>Online test vs clinical test</h2>
+<p>Online tests depend on your screen and lighting, so they cannot be calibrated the way printed plates under standard light or an anomaloscope can. They are best used to decide whether a clinical test is worth booking. Start with our free ${T}, then take the result to your eye doctor.</p>`,
+    faq: [['Which color blind test do eye doctors use?', 'Usually a plate test such as Ishihara or HRR first, then arrangement tests like the D-15 or an anomaloscope if more detail is needed.'], ['Does the Ishihara test detect blue-yellow color blindness?', 'No. It is designed for red-green deficiency. The HRR and arrangement tests also cover blue-yellow (tritan) defects.'], ['How long does a color vision test take?', 'A plate test takes a few minutes. Arrangement tests and anomaloscope testing take longer.'], ['Can I fail a color vision test?', 'There are no good or bad answers. The test simply describes how you see color; some jobs set their own pass standards.']],
+    sources: [['Cleveland Clinic – Color Blind Test (Color Vision Test)', 'https://my.clevelandclinic.org/health/diagnostics/color-blind-test'], ['MedlinePlus – Color vision test', 'https://medlineplus.gov/ency/article/003387.htm'], ['Fanlo Zarazaga, Gutiérrez Vásquez & Pueyo Royo (2019), "Review of the main colour vision clinical assessment tests", Arch Soc Esp Oftalmol', 'https://pubmed.ncbi.nlm.nih.gov/30361001/'], 'cct', 'nei'],
+    related: ['/blog/ishihara-test-explained', '/blog/how-does-an-online-color-blind-test-work', '/color-tests/hue-arrangement-test', '/methodology'],
+  },
 ];
 
 // Extra in-depth sections appended to existing posts (keyed by URL).

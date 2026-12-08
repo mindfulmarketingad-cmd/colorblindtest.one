@@ -3,6 +3,8 @@ import '@fontsource/david-libre/latin-400.css';
 import '@fontsource/david-libre/latin-500.css';
 import '@fontsource/david-libre/latin-700.css';
 import '../styles/global.css';
+import font400 from '@fontsource/david-libre/files/david-libre-latin-400-normal.woff2?url';
+import font700 from '@fontsource/david-libre/files/david-libre-latin-700-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
@@ -42,6 +44,8 @@ const isProd = import.meta.env.PROD;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" href={font400} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={font700} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
