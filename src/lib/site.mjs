@@ -6,12 +6,14 @@ import { testPages } from '../data/tests.mjs';
 import { toolPages } from '../data/tools.mjs';
 import { legalPages } from '../data/legal.mjs';
 import { icon } from './icons.mjs';
+import { setPages } from '../data/sets/index.mjs';
 
-export const PAGES = [...testPages, ...toolPages, ...glassesPages, ...blogPages, ...legalPages];
+export const PAGES = [...testPages, ...toolPages, ...glassesPages, ...blogPages, ...legalPages, ...setPages];
 export const byUrl = new Map(PAGES.map((p) => [p.url, p]));
 export const getPage = (url) => byUrl.get(url);
 export const hubOf = (key) => HUBS.find((h) => h.key === key);
-export const childrenOf = (key) => PAGES.filter((p) => p.hub === key && p.kind !== 'hub');
+export const childrenOf = (key) => PAGES.filter((p) => p.hub === key && p.kind !== 'hub' && (!p.set || p.setIndex));
+export const setMembers = (set) => PAGES.filter((p) => p.set === set && !p.setIndex);
 export const LEGAL_LINKS = legalPages.map((p) => [p.url, p.nav || p.h1]);
 export const slugOf = (url) => (url === '/' ? 'home' : url.replace(/^\//, '').replace(/\//g, '--'));
 export const imageFor = (url) => `/images/${slugOf(url)}.webp`;

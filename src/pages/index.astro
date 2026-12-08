@@ -8,10 +8,11 @@ import { icon } from '../lib/icons.mjs';
 import { SITE } from '../config.mjs';
 
 const tests = childrenOf('tests'), tools = childrenOf('tools');
-const coreTests = tests.filter((t) => !t.extra), moreTests = tests.filter((t) => t.extra);
-const coreTools = tools.filter((t) => !t.extra), moreTools = tools.filter((t) => t.extra);
+const coreTests = tests.filter((t) => !t.extra), moreTests = tests.filter((t) => t.extra && !t.set);
+const coreTools = tools.filter((t) => !t.extra), moreTools = tools.filter((t) => t.extra && !t.set);
 const cornerstone = getPage('/blog/how-does-an-online-color-blind-test-work');
-const posts = childrenOf('blog').filter((p) => !p.cornerstone).slice(0, 6);
+const explore = ['/color-tests/pairs', '/color-tests/kids', '/color-tools/colors', '/color-tools/games', '/blog/jobs', '/blog/driving'].map(getPage);
+const posts = childrenOf('blog').filter((p) => !p.cornerstone && !p.set).slice(0, 6);
 const guides = childrenOf('glasses').slice(0, 3);
 const steps = [
   ['step1', 'Pick a test', 'Start with the classic plate test below, or choose from our other color tests.'],
@@ -85,6 +86,11 @@ const schema = [
     <Cards pages={coreTools} variant="icon" />
     <h3 class="more-h">More tools</h3>
     <Cards pages={moreTools} variant="icon" headingLevel="h3" />
+  </section>
+
+  <section class="wrap grid-section" aria-labelledby="explore-h">
+    <div class="sec-head"><h2 id="explore-h">Explore</h2><a href="/sitemap">All pages</a></div>
+    <Cards pages={explore} variant="icon" />
   </section>
 
   <section class="wrap feature" aria-labelledby="guide-h">

@@ -1,0 +1,452 @@
+[
+{
+"abbr": "AL",
+"name": "Alabama",
+"agency": "Alabama Law Enforcement Agency (ALEA) Driver License Division",
+"url": "https://www.alea.gov/dps/driver-license",
+"acuity": "20/60 in better-seeing eye",
+"field": "110° horizontally using both eyes",
+"notes": "Vision testing is not required for license renewals. Bioptic telescopes not allowed."
+},
+{
+"abbr": "AK",
+"name": "Alaska",
+"agency": "Alaska Division of Motor Vehicles",
+"url": "https://dmv.alaska.gov/home/",
+"acuity": "20/40 in each eye or with both eyes together",
+"field": "N/A",
+"notes": ""
+},
+{
+"abbr": "AZ",
+"name": "Arizona",
+"agency": "Arizona MVD (ADOT)",
+"url": "https://azdot.gov/mvd",
+"acuity": "20/70 using both eyes or 20/50 using 1 eye",
+"field": "70° temporal and 35° nasal in at least 1 eye",
+"notes": "If BCVA is between 20/40 and 20/50 in the better seeing eye or if BCVA is between 20/40 and 20/70 using both eyes, then the driver passes with daylight driving restriction."
+},
+{
+"abbr": "AR",
+"name": "Arkansas",
+"agency": "Arkansas DFA Office of Driver Services",
+"url": "https://www.dfa.arkansas.gov/motor-vehicle",
+"acuity": "20/70 using both eyes",
+"field": "140° horizontally with 2 functional eyes, or 105° horizontally with 1 functional eye",
+"notes": ""
+},
+{
+"abbr": "CA",
+"name": "California",
+"agency": "California DMV",
+"url": "https://www.dmv.ca.gov/portal/",
+"acuity": "20/40 using both eyes or 20/40 in 1 eye and 20/70 in other eye",
+"field": "20° in both eyes",
+"notes": ""
+},
+{
+"abbr": "CO",
+"name": "Colorado",
+"agency": "Colorado Division of Motor Vehicles",
+"url": "https://dmv.colorado.gov/",
+"acuity": "20/40 in 1 eye or both eyes",
+"field": "N/A",
+"notes": ""
+},
+{
+"abbr": "CT",
+"name": "Connecticut",
+"agency": "Connecticut DMV",
+"url": "https://portal.ct.gov/DMV?language=en_US",
+"acuity": "20/40 using both eyes or 20/40 in at least 1 eye",
+"field": "140º of uninterrupted horizontal field using both eyes, however, if driver is blind in 1 eye, then the other eye must have a horizontal field of 100º",
+"notes": ""
+},
+{
+"abbr": "DE",
+"name": "Delaware",
+"agency": "Delaware Division of Motor Vehicles",
+"url": "https://www.dmv.de.gov/",
+"acuity": "20/50 in at least 1 eye",
+"field": "N/A",
+"notes": "If BCVA is between 20/40 and 20/50 in the better seeing eye, then the driver passes with daylight driving restriction."
+},
+{
+"abbr": "FL",
+"name": "Florida",
+"agency": "Florida Department of Highway Safety and Motor Vehicles (FLHSMV)",
+"url": "https://www.flhsmv.gov/",
+"acuity": "20/40 using either eye or both eyes",
+"field": "130º of uninterrupted horizontal field using both eyes",
+"notes": "Driver may pass with restrictions if BCVA is 20/70 in 1 eye only if the other eye is at least 20/200."
+},
+{
+"abbr": "GA",
+"name": "Georgia",
+"agency": "Georgia Department of Driver Services (DDS)",
+"url": "https://dds.georgia.gov/",
+"acuity": "20/60 in at least 1 eye",
+"field": "140º horizontally using both eyes",
+"notes": ""
+},
+{
+"abbr": "HI",
+"name": "Hawaii",
+"agency": "Hawaii Department of Transportation and the county driver licensing offices",
+"url": "https://hidot.hawaii.gov/driverslicense/",
+"acuity": "20/40 in the better seeing eye",
+"field": "70º in each eye",
+"notes": ""
+},
+{
+"abbr": "ID",
+"name": "Idaho",
+"agency": "Idaho Transportation Department DMV",
+"url": "https://itd.idaho.gov/itddmv/",
+"acuity": "20/40 in at least 1 eye",
+"field": "N/A",
+"notes": ""
+},
+{
+"abbr": "IL",
+"name": "Illinois",
+"agency": "Illinois Secretary of State",
+"url": "https://www.ilsos.gov/departments/vehicles/home.html",
+"acuity": "20/70 using both eyes",
+"field": "140º using both eyes, outside mirrors required on both sides of the vehicle if one eye has 70º temporally and 35º nasally",
+"notes": "Outside mirrors required on both sides of vehicle if BCVA is 20/40 in only one eye, daylight driving only if BCVA is 20/41 to 20/70 in both eyes, Outside mirrors required on both sides of vehicle AND daylight driving only if BCVA is 20/41 to 20/70 in only one eye. Bioptic telescopes are allowed if BCVA with telescopes is 20/40—telescopic licenses allow daylight driving only for the first year. Night driving can be requested after 1 year of accident-free driving with telescopes."
+},
+{
+"abbr": "IN",
+"name": "Indiana",
+"agency": "Indiana Bureau of Motor Vehicles (BMV)",
+"url": "https://www.in.gov/bmv/",
+"acuity": "20/50 in each eye",
+"field": "N/A",
+"notes": "Outside mirrors are required if BCVA in one eye is at least 20/40 and BCVA in the other eye is less than 20/50. Outside mirrors and daylight driving only if BCVA is 20/50 in one eye and less than 20/70 in the other eye or if BCVA is at least 20/70 in each eye."
+},
+{
+"abbr": "IA",
+"name": "Iowa",
+"agency": "Iowa DOT Motor Vehicle Division",
+"url": "https://iowadot.gov/driversvehicles",
+"acuity": "20/70 using both eyes",
+"field": "110º using both eyes or 100º in one eye",
+"notes": "If BCVA is between 20/70 and 20/40 using both eyes, then the driver passes with daylight driving restriction. If visual field is less than 140º but better than 110º using both eyes or better than 100º using 1 eye, then outside mirrors are required on both sides of vehicle."
+},
+{
+"abbr": "KS",
+"name": "Kansas",
+"agency": "Kansas Department of Revenue, Division of Vehicles",
+"url": "https://www.ksrevenue.gov/dovindex.html",
+"acuity": "20/60 in at least 1 eye",
+"field": "110º using both eyes",
+"notes": "An optometrist or ophthalmologist may suggest various restrictions or may suggest a drive test if driver does not meet BCVA or visual field requirements."
+},
+{
+"abbr": "KY",
+"name": "Kentucky",
+"agency": "Kentucky Transportation Cabinet",
+"url": "https://drive.ky.gov/Pages/index.aspx",
+"acuity": "20/60 in at least 1 eye",
+"field": "While using both eyes, 35º to the left and right side of fixation and 25º degrees above and below fixation",
+"notes": ""
+},
+{
+"abbr": "LA",
+"name": "Louisiana",
+"agency": "Louisiana Office of Motor Vehicles (OMV)",
+"url": "https://www.expresslane.org/",
+"acuity": "20/70 in each eye",
+"field": "N/A",
+"notes": "If BCVA is between 20/70 and 20/40 in either or both eyes, then the driver passes with daylight driving restriction and is required to use a left outside rearview mirror."
+},
+{
+"abbr": "ME",
+"name": "Maine",
+"agency": "Maine Bureau of Motor Vehicles (BMV)",
+"url": "https://www.maine.gov/sos/bmv/",
+"acuity": "20/100 in each eye",
+"field": "110º using either both eyes or one eye",
+"notes": "If visual fields are less than 120º using both eyes or one eye, or less than 50º to the left, or less than 50º to the right of fixation, then an Esterman and/or road test is required."
+},
+{
+"abbr": "MD",
+"name": "Maryland",
+"agency": "Maryland Motor Vehicle Administration (MVA)",
+"url": "https://mva.maryland.gov/Pages/default.aspx",
+"acuity": "20/70 in each eye or both eyes",
+"field": "110º using both eyes, with 35º lateral to midline of each side",
+"notes": "Drivers with BCVA between 20/70 and 20/100 require special handling by the MVA's Glen Burnie Headquarters."
+},
+{
+"abbr": "MA",
+"name": "Massachusetts",
+"agency": "Massachusetts Registry of Motor Vehicles (RMV)",
+"url": "https://www.mass.gov/orgs/massachusetts-registry-of-motor-vehicles",
+"acuity": "20/70 in the better eye",
+"field": "120º using both eyes",
+"notes": "If BCVA is between 20/70 and 20/50 in the better eye, then the driver passes with daylight driving restriction."
+},
+{
+"abbr": "MI",
+"name": "Michigan",
+"agency": "Michigan Secretary of State",
+"url": "https://www.michigan.gov/sos",
+"acuity": "20/70 using both eyes",
+"field": "90º using both eyes",
+"notes": "If BCVA is between 20/70 and 20/50 using both eyes or if visual fields are between 90º to 110º, then the driver passes with daylight driving restriction."
+},
+{
+"abbr": "MN",
+"name": "Minnesota",
+"agency": "Minnesota Driver and Vehicle Services (DVS)",
+"url": "https://dps.mn.gov/divisions/dvs",
+"acuity": "20/70 using one or both eyes",
+"field": "100º using one or both eyes",
+"notes": "If BCVA is 20/50 or less, driver is subject to area, daylight, and speed restrictions. If visual field is between 100º and 105º, outside rearview mirrors are required on both sides of the vehicle. Drivers with BCVA between 20/80 and up to but not including 20/100 require special handling by the Driver Evaluation Unit."
+},
+{
+"abbr": "MS",
+"name": "Mississippi",
+"agency": "Mississippi Department of Public Safety",
+"url": "https://www.mmvc.ms.gov/",
+"acuity": "20/70 using both eyes",
+"field": "170º using both eyes or 70º temporal and 35º nasal if using one eye",
+"notes": "If BCVA is between 20/70 and 20/50 using both eyes, then the driver passes with daylight driving restriction and with speed restriction."
+},
+{
+"abbr": "MO",
+"name": "Missouri",
+"agency": "Missouri Department of Revenue",
+"url": "https://dor.mo.gov/motor-vehicle/",
+"acuity": "20/40 using both eyes",
+"field": "55º in each eye or 85º using one eye",
+"notes": "Drivers with BCVA between 20/40 and 20/160 are required to see a vision specialist before reattempting to pass the test."
+},
+{
+"abbr": "MT",
+"name": "Montana",
+"agency": "Montana Motor Vehicle Division",
+"url": "https://mvdmt.gov/",
+"acuity": "20/40 in each eye or both eyes together",
+"field": "N/A",
+"notes": "If vision is worse than 20/40 in both eyes together but improvement is possible, the driver may be eligible for a license with corrective lens restrictions. Drivers with BCVA between 20/40 and 20/70 may pass with daylight driver restriction, 55 miles per hour (mph) on the interstate and 45 mph otherwise, and no driving during bad weather. If the driver’s vision in one eye is below 20/40 but the other eye is 20/40 or better, the driver passes with “left outside mirror restriction” if there are no plans to correct the poorer eye. If the driver’s vision in one eye is below 20/500 and the other is 20/40 or better, the driver passes with left outside mirror restriction."
+},
+{
+"abbr": "NE",
+"name": "Nebraska",
+"agency": "Nebraska DMV",
+"url": "https://dmv.nebraska.gov/",
+"acuity": "20/60 in each eye or in both eyes together",
+"field": "140º using both eyes",
+"notes": "The driver passes with a “right and left outside mirror” restriction if vision is 20/70 or worse in one eye and between 20/40 and 20/60 in the other eye, or if visual field is between 120º and 139º using both eyes. The driver passes with a “daylight hours only” restriction if vision is 20/60 in both eyes, or 20/60 in one eye and 20/60 or worse but not blind in the other eye."
+},
+{
+"abbr": "NV",
+"name": "Nevada",
+"agency": "Nevada DMV",
+"url": "https://dmv.nv.gov/",
+"acuity": "20/40 using both eyes",
+"field": "N/A",
+"notes": "Drivers that need glasses or contact lenses to reach 20/40 pass with a “must wear corrective eye lens” restriction."
+},
+{
+"abbr": "NH",
+"name": "New Hampshire",
+"agency": "New Hampshire DMV",
+"url": "https://www.dmv.nh.gov/",
+"acuity": "20/40 using both eyes or 20/30 with one eye",
+"field": "N/A",
+"notes": "If corrective lenses are required to reach 20/40, the driver passes with a “corrective lens required” restriction."
+},
+{
+"abbr": "NJ",
+"name": "New Jersey",
+"agency": "New Jersey Motor Vehicle Commission (MVC)",
+"url": "https://www.nj.gov/mvc/index.html",
+"acuity": "20/50 using at least one eye",
+"field": "N/A",
+"notes": "If corrective lenses are required to reach 20/50, the driver passes with a “must wear corrective lenses” restriction."
+},
+{
+"abbr": "NM",
+"name": "New Mexico",
+"agency": "New Mexico Motor Vehicle Division",
+"url": "https://www.mvd.newmexico.gov/",
+"acuity": "20/40 in the better eye",
+"field": "120º in the horizontal meridian with at least 30º in the nasal field of one eye",
+"notes": "Drivers with vision between 20/50 and 20/80 may pass but with restrictions."
+},
+{
+"abbr": "NY",
+"name": "New York",
+"agency": "New York State DMV",
+"url": "https://dmv.ny.gov/",
+"acuity": "20/70 best-corrected.The standard is 20/40 in either or both eyes, with or without correction. Between 20/40 and 20/70 requires DMV Medical Review Unit approval on form MV-80L.",
+"field": "140º horizontal, binocular, required for the Low Vision Program (below 20/40) and for telescopic lens wearers. Field expanders are not allowed.",
+"notes": "Telescopic lens wearers need 20/40 through the telescope and at least 20/100 through the carrier lens, and Low Vision Program drivers are re-evaluated every 6–12 months."
+},
+{
+"abbr": "NC",
+"name": "North Carolina",
+"agency": "North Carolina DMV",
+"url": "https://www.ncdot.gov/dmv/Pages/default.aspx",
+"acuity": "20/100 using both eyes or 20/70 if one eye is blind",
+"field": "60º using one eye or 30º on each side of the central point of fixation",
+"notes": "Drivers with vision correctable to 20/40 or better in one or both eyes pass with no restrictions. Drivers with vision correctable to 20/70 pass with restriction to driving on roads with speed limit of 45 mph or less and no driving on interstate highways. Drivers with vision correctable to 20/100 pass with “daylight hours” restriction, driving only on roads with speed limit of 45 mph or less, and no driving on interstate highways. Drivers with homonymous hemianopsia are not allowed to drive."
+},
+{
+"abbr": "ND",
+"name": "North Dakota",
+"agency": "North Dakota Department of Transportation",
+"url": "https://www.dot.nd.gov/",
+"acuity": "20/80 in better eye if 20/100 in worse eye",
+"field": "105º using both eyes",
+"notes": "Drivers with BCVA of 20/40 or less pass with an outside mirror requirement. Drivers with BCVA of 20/50 or less pass with restriction to daylight driving and a requirement of a vision recheck within the next 2 years. Drivers with BCVA of 20/70 in the better eye and between 20/80 and 20/100 in the worse eye require vision recheck within one year."
+},
+{
+"abbr": "OH",
+"name": "Ohio",
+"agency": "Ohio Bureau of Motor Vehicles (BMV)",
+"url": "https://www.bmv.ohio.gov/",
+"acuity": "Better than 20/70 using both eyes",
+"field": "70º in each eye",
+"notes": "Drivers with BCVA between 20/50 and 20/70 using both eyes or 20/200 in either eye pass with daylight driver restriction."
+},
+{
+"abbr": "OK",
+"name": "Oklahoma",
+"agency": "Service Oklahoma",
+"url": "https://oklahoma.gov/service.html",
+"acuity": "20/100 in better eye",
+"field": "70º in the horizontal meridian",
+"notes": "Drivers that pass the minimum vision requirement may be placed on restrictions including daylight driving only, speed limitations, or local driving only based on physician recommendations."
+},
+{
+"abbr": "OR",
+"name": "Oregon",
+"agency": "Oregon DMV (ODOT)",
+"url": "https://www.oregon.gov/odot/DMV/Pages/index.aspx",
+"acuity": "20/70 using both eyes or one eye",
+"field": "110º using both eyes",
+"notes": "Drivers with BCVA between 20/40 and 20/70 pass with daylight driving only restriction unless a licensed vision specialist disagrees with the restriction Drivers that require corrective lenses to reach 20/70 are required to wear the corrective lenses while driving."
+},
+{
+"abbr": "PA",
+"name": "Pennsylvania",
+"agency": "PennDOT Driver and Vehicle Services",
+"url": "https://www.dmv.pa.gov/Pages/default.aspx",
+"acuity": "20/100 using both eyes",
+"field": "120º using both eyes in the horizontal meridian",
+"notes": "Drivers with BCVA between 20/70 and 20/100 using both eyes pass with daylight driving restriction."
+},
+{
+"abbr": "RI",
+"name": "Rhode Island",
+"agency": "Rhode Island DMV",
+"url": "https://dmv.ri.gov/",
+"acuity": "20/40 using both eyes or 20/40 with one eye",
+"field": "115º using both eyes in the horizontal meridian or 40º nasally and 75º temporally using one eye",
+"notes": "Drivers with at least 20/40 vision in one eye and no vision in the other eye pass with a requirement to have a rear vision mirror on the side of the blind eye. Drivers with constant diplopia will not pass."
+},
+{
+"abbr": "SC",
+"name": "South Carolina",
+"agency": "South Carolina DMV",
+"url": "https://scdmvonline.com/",
+"acuity": "20/120 in better functioning eye",
+"field": "120º horizontal field using both eyes and 80º vertical using both eyes 70º temporally and 35º nasally using one eye",
+"notes": ""
+},
+{
+"abbr": "SD",
+"name": "South Dakota",
+"agency": "South Dakota Department of Public Safety, Driver Licensing",
+"url": "https://dps.sd.gov/driver-licensing",
+"acuity": "20/60 using both eyes",
+"field": "N/A",
+"notes": ""
+},
+{
+"abbr": "TN",
+"name": "Tennessee",
+"agency": "Tennessee Department of Safety, Driver Services",
+"url": "https://www.tn.gov/content/tn/driver-services.html",
+"acuity": "20/40 in better eye",
+"field": "N/A",
+"notes": "Drivers with BCVA of 20/60 in both eyes or either eye pass with restrictions that include area limitations. When driving with bioptic telescopes, then 150º field is required using both eyes. When driving without bioptic telescopes, there is no peripheral vision requirement."
+},
+{
+"abbr": "TX",
+"name": "Texas",
+"agency": "Texas Department of Public Safety (DPS)",
+"url": "https://www.dps.texas.gov/section/driver-license",
+"acuity": "20/50 or better in one eye",
+"field": "N/A",
+"notes": "Drivers with BCVA of 20/70 may receive restrictions including daytime driving only, 45 mph limit, or another alternative restriction based on vision specialist recommendations. There is no peripheral vision requirement."
+},
+{
+"abbr": "UT",
+"name": "Utah",
+"agency": "Utah Driver License Division",
+"url": "https://dld.utah.gov/",
+"acuity": "20/40 using both eyes",
+"field": "120º using both eyes",
+"notes": "Drivers with BCVA worse than 20/40, a statement from the vision specialist is required and should state vision problem and specific driving restrictions. Drivers older than 65 years of age are required to pass a vision test every 5 years."
+},
+{
+"abbr": "VT",
+"name": "Vermont",
+"agency": "Vermont DMV",
+"url": "https://dmv.vermont.gov/",
+"acuity": "20/40 with both eyes or one eye",
+"field": "60º temporal with both eyes or 60º temporal and nasal in one eye",
+"notes": ""
+},
+{
+"abbr": "VA",
+"name": "Virginia",
+"agency": "Virginia DMV",
+"url": "https://www.dmv.virginia.gov/#/",
+"acuity": "20/40 with both eyes or one eye",
+"field": "110º horizontal in both eyes",
+"notes": "Drivers with partial hemianopic or quadrantopic defects pass if visual field in the unaffected eye is adequate and in the unaffected eye is 30º temporally with 15º above and below the horizontal line Drivers with bitemporal hemianopsia pass if combined nasal visual field is at least 70º"
+},
+{
+"abbr": "WA",
+"name": "Washington",
+"agency": "Washington State Department of Licensing (DOL)",
+"url": "https://www.dol.wa.gov/",
+"acuity": "20/40 using both eyes",
+"field": "110º in horizontal meridian with both eyes or one eye",
+"notes": "Drivers with BCVA worse than 20/70 pass with daytime driving only restriction Drivers with BCVA worse than 20/40 require reexamination by a vision specialist"
+},
+{
+"abbr": "WV",
+"name": "West Virginia",
+"agency": "West Virginia DMV",
+"url": "https://transportation.wv.gov/dmv/Pages/default.aspx",
+"acuity": "20/60 using both eyes",
+"field": "N/A",
+"notes": "Drivers with BCVA between 20/40 and 20/60 will be reviewed on a case by case basis"
+},
+{
+"abbr": "WI",
+"name": "Wisconsin",
+"agency": "Wisconsin DMV (WisDOT)",
+"url": "https://wisconsindot.gov/Pages/online-srvcs/external/dmv.aspx",
+"acuity": "20/100 using one eye",
+"field": "20º from center in at least one eye",
+"notes": "Drivers with BCVA worse than 20/40 or visual field worse than 70º may require vision specialist recommendation, driving skills test, or restrictions (daytime driving only, outside mirrors, restricted routes, etc.)"
+},
+{
+"abbr": "WY",
+"name": "Wyoming",
+"agency": "Wyoming Department of Transportation (WYDOT)",
+"url": "https://www.dot.state.wy.us/driverservices",
+"acuity": "20/100 using both eyes",
+"field": "120º in the horizontal field using both eyes",
+"notes": "Drivers with BCVA of 20/50 or worse in one eye and 20/40 or better in the other eye pass with outside mirror restriction Drivers with progressive disease in one eye with BCVA of at least 20/40 in the diseased eye pass with outside rearview mirror restriction"
+}
+]
