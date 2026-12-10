@@ -73,7 +73,7 @@ export const newPosts = [
     intro: 'Red-green color blindness is by far the most common kind of color vision deficiency. Despite the name, it affects far more than red and green.',
     body: `<h2>What red-green color blindness is</h2>
 <p>Your retina has three types of cone cell, tuned to long (L, "red"), medium (M, "green") and short (S, "blue") wavelengths. In red-green color blindness, the L or M cones are either <strong>shifted</strong> in sensitivity (anomalous trichromacy) or <strong>missing</strong> (dichromacy). Because the L and M signals are what the brain compares to separate red from green, any change shrinks the differences between a wide band of colors.</p>
-<p>MedlinePlus Genetics describes red-green color vision deficiency as the most common form, and among people with Northern European ancestry it affects about <strong>1 in 12 men and 1 in 200 women</strong>.</p>
+<p>MedlinePlus Genetics describes red-green color vision deficiency as the most common form, and among people with Northern European ancestry it affects about <strong>1 in 12 men and 1 in 200 women</strong>. Ancestry changes the percentage — the survey spread is in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
 <h2>The four red-green types</h2>
 <table class="tbl"><thead><tr><th>Type</th><th>Group</th><th>What changes</th><th>Approx. share of men*</th></tr></thead><tbody>
 <tr><td>Deuteranomaly</td><td>Deutan</td><td>M cones shifted toward L</td><td>about 5%</td></tr>
@@ -301,7 +301,7 @@ ${CONFUSE_TABLE}
 <h2>Computer tests</h2>
 <p>The <strong>Cambridge Colour Test</strong> shows a "C" shape in dots with random brightness; you report which way the gap faces. It adapts to your answers to measure thresholds for red-green and blue-yellow discrimination, and its luminance-noise idea is also used in our own plates (see <a href="/methodology">how our tests work</a>). Some occupations also use computerised tests designed for their own standards.</p>
 <h2>The anomaloscope</h2>
-<p>An anomaloscope shows a split circle. You adjust a mixture of red and green light in one half until it matches a yellow in the other half. People with red-green deficiency accept matches that look wrong to everyone else, and the settings show whether the deficiency is protan or deutan and how strong it is. It is considered the most accurate test for red-green deficiency but is expensive and mostly found in specialist clinics and research.</p>
+<p>An anomaloscope shows a split circle. You adjust a mixture of red and green light in one half until it matches a yellow in the other half. People with red-green deficiency accept matches that look wrong to everyone else, and the settings show whether the deficiency is protan or deutan and how strong it is. It is considered the most accurate test for red-green deficiency but is expensive and mostly found in specialist clinics and research. Our <a href="/color-tests/anomaloscope-test">anomaloscope test</a> lets you practice the Rayleigh match and explains why the result on a screen is not the clinical one.</p>
 <h2>How to prepare</h2>
 <ul><li>Bring your usual glasses or contact lenses, but not tinted or color-correcting glasses.</li><li>Tell the examiner about any online test you took and any colors you find hard to tell apart.</li><li>Mention new symptoms, medicines or eye conditions: color vision that changes later in life can have medical causes (NEI).</li><li>Answer honestly – there are no "good" or "bad" answers, and guessing makes the result less useful.</li></ul>
 <h2>Online test vs clinical test</h2>
@@ -323,13 +323,12 @@ export const DEEP = {
 <h2>Inherited vs acquired</h2>
 <p>Inherited types are present from birth, affect both eyes equally and do not change. Acquired color vision loss – from eye disease, other health conditions, medicines or aging – can affect one eye more than the other and can progress, which is why any change deserves an eye exam (AAO). Read <a href="/blog/what-causes-color-blindness">what causes color blindness</a>.</p>
 <h2>Deep dives by type</h2>
-<ul><li><a href="/blog/red-green-color-blindness">Red-green color blindness</a></li><li><a href="/blog/deuteranopia">Deuteranopia and deuteranomaly</a></li><li><a href="/blog/protanopia">Protanopia and protanomaly</a></li><li><a href="/blog/tritanopia-blue-yellow-color-blindness">Tritanopia</a></li><li><a href="/blog/achromatopsia">Achromatopsia</a></li></ul>`,
-  '/blog/how-common-is-color-blindness': `<h2>What this means in everyday terms</h2>
-<ul><li>In a mixed class of 30 children, statistically at least one is likely to be color blind (Colour Blind Awareness) – see <a href="/blog/color-blindness-at-school">color blindness at school</a>.</li><li>In an office of 100 men, around 8 may have some degree of color vision deficiency.</li><li>Most will have mild deuteranomaly and may never have noticed.</li></ul>
-<h2>Why the female rate is so much lower</h2>
-<p>Because the L and M pigment genes are on the X chromosome, a woman needs altered copies on both X chromosomes to be red-green color blind. Roughly 1 in 12 women of Northern European ancestry are carriers, but only about 1 in 200 are affected (MedlinePlus, Colour Blind Awareness).</p>
-<h2>Rare types in numbers</h2>
-<p>MedlinePlus Genetics estimates achromatopsia at about 1 in 30,000 people and blue cone monochromacy at fewer than 1 in 10,000. Read <a href="/blog/achromatopsia">achromatopsia explained</a>.</p>`,
+<ul><li><a href="/blog/red-green-color-blindness">Red-green color blindness</a></li><li><a href="/blog/deuteranopia">Deuteranopia and deuteranomaly</a></li><li><a href="/blog/protanopia">Protanopia and protanomaly</a></li><li><a href="/blog/tritanopia-blue-yellow-color-blindness">Tritanopia</a></li><li><a href="/blog/achromatopsia">Achromatopsia</a></li></ul>
+<p>How often each type shows up is a separate question from what it looks like. The survey figures are in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
+<h2>Glasses and the common types</h2>
+<p>The common types are red-green. Some people with mild to moderate deuteranomaly or protanomaly try notch-filter glasses for everyday color. They do nothing for achromatopsia, they are a poor match for tritan defects unless the lens is made for blue-yellow deficiency, and they are not a cure. One outdoor listing we checked:</p>
+{{disclosure}}
+{{product:enchroma-california}}`,
   '/blog/what-causes-color-blindness': `<h2>How X-linked inheritance works</h2>
 <table class="tbl"><thead><tr><th>Parents</th><th>Sons</th><th>Daughters</th></tr></thead><tbody>
 <tr><td>Color blind father, non-carrier mother</td><td>Not affected</td><td>All carriers</td></tr>
@@ -340,7 +339,9 @@ export const DEEP = {
 <p>Tritan defects involve the OPN1SW gene on chromosome 7 and are autosomal dominant; achromatopsia is autosomal recessive and most often involves CNGA3 or CNGB3 (MedlinePlus). See <a href="/blog/achromatopsia">achromatopsia</a>.</p>
 <h2>Warning signs of acquired loss</h2>
 <ul><li>Colors look faded or different in one eye compared with the other.</li><li>A change after starting a new medicine.</li><li>Color change with blurred vision, pain, or loss of part of your vision.</li></ul>
-<p>These need prompt attention from an eye doctor.</p>`,
+<p>These need prompt attention from an eye doctor. Inherited red-green deficiency, the common kind, has no cure. Some people with mild to moderate cases try glasses for everyday color tasks; they do not repair the gene and they are not a treatment.</p>
+{{disclosure}}
+{{product:pilestone-tp012}}`,
   '/blog/do-color-blind-glasses-work': `<h2>Indoor vs outdoor lenses</h2>
 <p>Outdoor lenses are tinted like sunglasses and are designed for daylight. Indoor lenses are lighter and tuned for artificial light and screens. Using an outdoor lens indoors often makes everything too dark, and no tinted lens should be worn for night driving. Read <a href="/color-blind-glasses/best-outdoor-and-indoor-color-blind-glasses">best outdoor and indoor color blind glasses</a>.</p>
 <h2>Setting realistic expectations</h2>
@@ -359,7 +360,11 @@ export const DEEP = {
 {{product:enchroma-california}}`,
   '/blog/color-blindness-and-jobs': `<h2>Planning a career with color blindness</h2>
 <ul><li>Find out your type and severity early – take the ${T} and confirm with an eye doctor.</li><li>Check the official medical standards for the specific role and country; requirements change and vary between employers.</li><li>Ask which test is used (plates, lantern, anomaloscope, practical test). Some roles accept a practical or secondary test.</li><li>Many color-heavy jobs (design, photography) are done successfully by color blind people using tools such as our <a href="/color-tools/color-picker">color picker</a> and <a href="/color-tools/contrast-checker">contrast checker</a>.</li></ul>
-<p>Students and parents: see <a href="/blog/color-blindness-at-school">color blindness at school</a>.</p>
+<p>Students and parents: see <a href="/blog/color-blindness-at-school">color blindness at school</a>. If a standard names an anomaloscope, practice the matching task on our <a href="/color-tests/anomaloscope-test">anomaloscope test</a> before the appointment — the score on that page is not accepted by any employer.</p>
+<h2>Glasses do not change a job test</h2>
+<p>Color-correcting lenses are banned by most of the standards above. Off duty, some people with mild to moderate red-green deficiency still use them for clothes, wiring labels and maps. The listing is a budget lens described for mild to moderate red-green deficiency, not a way to pass an exam.</p>
+{{disclosure}}
+{{product:pilestone-tp012}}
 <h2>Talking to an employer</h2>
 <ul><li>Ask what the job actually requires: naming signal colors, matching paint, reading color-coded wiring or simply reading charts.</li><li>Ask whether reasonable adjustments are possible, such as labelled cables, pattern-coded charts or a colleague double-checking critical color tasks.</li><li>Keep a copy of any clinical color vision report – it is more useful than an online screening result.</li></ul>
 <h2>Plan early</h2>
@@ -373,7 +378,11 @@ export const DEEP = {
 <p>The plates are named after Japanese ophthalmologist Shinobu Ishihara, who first published them in 1917. They became one of the most widely used color vision screening tests in the world because they are quick and need no special equipment beyond good lighting.</p>
 <h2>Plate types</h2>
 <ul><li><strong>Demonstration plate</strong> – readable by almost everyone; checks that you understand the task.</li><li><strong>Transformation plates</strong> – people with typical and red-green deficient vision read different numbers.</li><li><strong>Vanishing plates</strong> – a number visible to typical vision disappears for red-green deficiency.</li><li><strong>Hidden-digit plates</strong> – a number is seen mainly by people with red-green deficiency.</li><li><strong>Classification plates</strong> – help separate protan from deutan.</li></ul>
-<p>Our own test uses the same principles with original, randomly generated plates: a demonstration plate, then protan, deutan and tritan plates at four difficulty levels.</p>`,
+<p>Our own test uses the same principles with original, randomly generated plates: a demonstration plate, then protan, deutan and tritan plates at four difficulty levels. Clinics that need a number for the red-green defect, rather than a pass or fail on plates, use an anomaloscope — see the <a href="/color-tests/anomaloscope-test">anomaloscope practice test</a> and <a href="/blog/how-common-is-color-blindness">how common each type is</a>.</p>
+<h2>If plates suggest a deficiency</h2>
+<p>The next step is an eye exam, not a purchase. Glasses do not make Ishihara plates readable in any way an examiner will accept. For everyday color, after you know your type, some people with mild to moderate red-green deficiency compare outdoor lenses.</p>
+{{disclosure}}
+{{product:pilestone-tp012}}`,
   '/blog/tritanopia-blue-yellow-color-blindness': `<h2>Living with blue-yellow deficiency</h2>
 <ul><li>Use a color identifier, such as our <a href="/color-tools/color-picker">color picker</a>, for blues, greens and purples.</li><li>Turn on tritanopia modes in games and apps – see <a href="/blog/color-blindness-and-gaming">color blindness and gaming</a>.</li><li>Because blue-yellow changes can be acquired, report any new difficulty to an eye doctor.</li></ul>
 <h2>Glasses for blue-yellow deficiency</h2>
@@ -394,14 +403,22 @@ export const DEEP = {
 <h2>What about "tetrachromat" women?</h2>
 <p>Because carriers can have one normal and one shifted L or M gene, some women may have four cone types. In a 2010 <em>Journal of Vision</em> study, Jordan and colleagues tested carriers of anomalous trichromacy and found one woman whose results were consistent with functional four-dimensional color vision. Such cases appear to be rare, and there is no reliable online test for them.</p>
 <h2>Signs worth checking</h2>
-<ul><li>A close male relative (father, brother, son) is color blind.</li><li>You have trouble with the same color pairs as red-green color blind men.</li><li>Your color vision has changed – this suggests an acquired cause and needs an eye exam.</li></ul>`,
+<ul><li>A close male relative (father, brother, son) is color blind.</li><li>You have trouble with the same color pairs as red-green color blind men.</li><li>Your color vision has changed – this suggests an acquired cause and needs an eye exam.</li></ul>
+<h2>If you are in the smaller group</h2>
+<p>Women who do have red-green deficiency have the same practical options as men. Glasses are optional, they do not cure it, and the useful lens depends on protan versus deutan. A mild-to-moderate red-green listing we checked:</p>
+{{disclosure}}
+{{product:pilestone-tp012}}`,
   '/blog/designing-for-color-blindness': `<h2>A quick accessibility checklist</h2>
 <ol><li>Every color-coded item also has a label, icon, pattern or position cue.</li><li>Text meets WCAG contrast (4.5:1 for normal text) – test with our <a href="/color-tools/contrast-checker">contrast checker</a>.</li><li>Links are underlined or otherwise distinguishable without color.</li><li>Charts use direct labels and distinct line styles.</li><li>Form errors use text and icons, not just red borders.</li><li>Palettes are checked under protan, deutan and tritan simulation with our <a href="/color-tools/color-blind-palette-checker">palette checker</a>.</li></ol>
 <p>Games have their own guidance – see <a href="/blog/color-blindness-and-gaming">color blindness and gaming</a>.</p>
 <h2>Palettes that work</h2>
 <p>Blue and orange stay distinct for most kinds of red-green color blindness, while red and green, green and brown, and blue and purple often do not. Okabe and Ito's Color Universal Design guide offers an eight-color palette (black, orange, sky blue, bluish green, yellow, blue, vermilion and reddish purple) chosen to remain distinguishable for common types of color vision deficiency. Still pair colors with labels – no palette works for everyone, and <a href="/blog/achromatopsia">achromatopsia</a> removes hue entirely.</p>
 <h2>Test before you ship</h2>
-<p>Run screenshots through our <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>, print a page in greyscale, and ask a color blind colleague to try the key task. If they can complete it, you are in good shape.</p>`,
+<p>Run screenshots through our <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>, print a page in greyscale, and ask a color blind colleague to try the key task. If they can complete it, you are in good shape. Prevalence by group, which is why this is ordinary rather than an edge case, is in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
+<h2>Glasses are not an accessibility fix</h2>
+<p>A notch-filter lens changes what one wearer sees. It does not fix a palette for everyone else, and many visitors will not own a pair. Design the screen so it works without them. If you yourself have mild to moderate red-green deficiency and want to try an indoor lens for your own monitor, that is a personal aid, separate from the checklist above.</p>
+{{disclosure}}
+{{product:enchroma-eton}}`,
   '/blog/is-color-blindness-curable': `<h2>What you can do today</h2>
 <ul><li>Know your type with the ${T}.</li><li>Use color filters and identifier apps – see <a href="/blog/living-with-color-blindness">living with color blindness</a>.</li><li>Consider glasses if your deficiency is mild to moderate red-green, with realistic expectations.</li></ul>
 {{product:pilestone-tp012}}

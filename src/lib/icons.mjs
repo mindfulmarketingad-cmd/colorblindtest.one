@@ -5,6 +5,7 @@ const P = {
   lantern: '<rect x="7" y="2.5" width="10" height="19" rx="3"/><circle cx="12" cy="8" r="2.6"/><circle cx="12" cy="16" r="2.6"/><path d="M4 8h1.5M18.5 8H20M4 16h1.5M18.5 16H20"/>',
   reaction: '<circle cx="12" cy="13.5" r="8"/><path d="M12 2.5v3M9.5 2.5h5M12 13.5l3.5-3.5M19 6l1.5-1.5"/>',
   cambridge: '<path d="M17.5 6.5A8 8 0 1 0 17.5 17.5"/><circle cx="5.5" cy="9" r=".9"/><circle cx="18.5" cy="10" r=".9"/><circle cx="18.5" cy="14" r=".9"/><circle cx="7" cy="18.5" r=".9"/>',
+  anomaloscope: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M3.5 12h4.2M16.3 12H20.5"/>',
   personality: '<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.6-.9 1.6-1.7 0-1.4-1.1-1.6-1.1-2.8 0-1 .8-1.6 1.8-1.6H17a4 4 0 0 0 4-4C21 6.5 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.2" r="1.2"/>',
   redgreen: '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/><path d="M12 7.2v9.6"/>',
   blueyellow: '<circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none" opacity=".25"/>',

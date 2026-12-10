@@ -17,3 +17,9 @@ const path = Astro.url.pathname;
     </details>
   </div>
 </header>
+<script>
+  const nav = document.querySelector('.nav-toggle');
+  nav?.addEventListener('click', (event) => {
+    if (event.target.closest('a')) nav.removeAttribute('open');
+  });
+</script>

@@ -14,6 +14,7 @@ export const SOURCES = {
   wcag: ['W3C – Web Content Accessibility Guidelines (WCAG) 2.2', 'https://www.w3.org/TR/WCAG22/'],
   mancuso: ['Mancuso et al. (2009), "Gene therapy for red–green colour blindness in adult primates", Nature', 'https://doi.org/10.1038/nature08401'],
   cct: ['Regan, Reffin & Mollon (1994), "Luminance noise and the rapid determination of discrimination ellipses in colour deficiency", Vision Research', 'https://doi.org/10.1016/0042-6989(94)90063-9'],
+  birch12: ['Birch (2012), "Worldwide prevalence of red–green color deficiency", Journal of the Optical Society of America A', 'https://doi.org/10.1364/JOSAA.29.000313'],
 };
 
 const fig = (svg, cap) => `<figure class="diagram">${svg}<figcaption>${cap}</figcaption></figure>`;
@@ -90,7 +91,7 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
 <p>The Cambridge Colour Test (Regan, Reffin and Mollon, 1994) shows a dotted Landolt C – a ring with a gap – hidden by random brightness noise. A computer adjusts the color difference after each answer to measure your threshold along the protan, deutan and tritan axes. Our <a href="/color-tests/cambridge-color-test">Cambridge-style test</a> uses the same staircase idea and can flag blue-yellow problems that classic plates miss.</p>
 
 <h3 id="other-tests">Other tests you may meet</h3>
-<p>Eye clinics may also use an <strong>anomaloscope</strong>, which asks you to match a yellow light by mixing red and green light; it is considered the reference for classifying red-green defects. We also offer a <a href="/color-tests/reaction-time-test">reaction time test</a> and a just-for-fun <a href="/color-tests/color-personality-test">color personality test</a>. See them all on the <a href="/color-tests">Color Tests hub</a>.</p>
+<p>Eye clinics may also use an <strong>anomaloscope</strong>, which asks you to match a yellow light by mixing red and green light; it is considered the reference for classifying red-green defects. Practice the task on our <a href="/color-tests/anomaloscope-test">anomaloscope test</a> — a screen cannot replace the clinical instrument. We also offer a <a href="/color-tests/reaction-time-test">reaction time test</a> and a just-for-fun <a href="/color-tests/color-personality-test">color personality test</a>. See them all on the <a href="/color-tests">Color Tests hub</a>.</p>
 
 <h2 id="limitations">Screen and lighting limitations</h2>
 <p>Clinical tests use printed plates or calibrated displays under standard daylight. Your phone or laptop is different, so:</p>
@@ -147,7 +148,7 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
 <tr><td>Deuteranomaly</td><td>Green (M) cones shifted</td><td>about 5%</td></tr><tr><td>Deuteranopia</td><td>Green cones missing</td><td>about 1%</td></tr>
 <tr><td>Protanomaly</td><td>Red (L) cones shifted</td><td>about 1%</td></tr><tr><td>Protanopia</td><td>Red cones missing</td><td>about 1%</td></tr></tbody></table>
 <p class="small">*Approximate breakdown of the ~8% of men with inherited CVD, from Colour Blind Awareness.</p>
-<p>Red-green color blind people do not simply swap red and green. Colour Blind Awareness points out that any colors with a red or green component can be confused – for example blue and purple, or pink and grey. Compare the two in <a href="/blog/red-green-color-blindness">protanopia vs deuteranopia</a>.</p>
+<p>Red-green color blind people do not simply swap red and green. Colour Blind Awareness points out that any colors with a red or green component can be confused – for example blue and purple, or pink and grey. Compare the two in <a href="/blog/red-green-color-blindness">protanopia vs deuteranopia</a>. For rates by sex and ancestry, see <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
 <h2>Blue-yellow types</h2>
 <p>Tritanomaly (shifted S cones) and tritanopia (missing S cones) affect blue-yellow discrimination. Inherited tritan defects are very rare; acquired blue-yellow loss is more common with age and eye disease. Read <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia: blue-yellow color blindness</a>.</p>
 <h2>Monochromacy</h2>
@@ -159,24 +160,79 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
     related: ['/color-tests/ishihara-test', '/color-tools/color-blindness-simulator', '/color-blind-glasses/best-color-blind-glasses'],
   },
   {
-    url: '/blog/how-common-is-color-blindness', hub: 'blog', kind: 'article', icon: 'tests', nav: 'How Common Is Color Blindness?',
-    h1: 'How Common Is Color Blindness? Statistics Explained',
-    title: 'How Common Is Color Blindness? Statistics by Sex, Type and Region',
-    description: 'Color blindness statistics from NEI, AAO and Colour Blind Awareness: about 1 in 12 men and 1 in 200 women, breakdown by type, and regional differences.',
-    intro: 'Color blindness is much more common than most people think – there is probably a color blind person in every classroom.',
-    body: `<h2>The headline numbers</h2>
-<ul><li><strong>About 1 in 12 men (8%)</strong> and <strong>1 in 200 women (0.5%)</strong> have color vision deficiency (Colour Blind Awareness; NEI also cites 1 in 12 men).</li><li>The AAO estimates that about one in ten males has some form of color deficiency.</li><li>Colour Blind Awareness estimates about <strong>300 million</strong> color blind people worldwide.</li></ul>
-<h2>By type</h2>
-<p>Of the roughly 8% of men with inherited color blindness, Colour Blind Awareness breaks it down as about 5% deuteranomalous, 1% deuteranopes, 1% protanopes and 1% protanomalous. Tritan defects and total color blindness are much rarer, perhaps 1 in 30,000–50,000 people.</p>
-<h2>By region</h2>
-<p>Rates are higher where more people have Northern European ancestry – Colour Blind Awareness cites about 10–11% of men in Scandinavia – and lower in sub-Saharan Africa. NEI lists being white as a risk factor.</p>
-<h2>Acquired color vision loss</h2>
-<p>Colour Blind Awareness suggests up to 3% of the population could have an acquired deficiency, partly because age-related changes are common in people over 65.</p>
-<h2>Why so many people don't know</h2>
-<p>NEI notes symptoms are often so mild that many people never realize. Colour Blind Awareness estimates about 40% of color blind pupils leave school unaware. That is why a quick ${T} is worth two minutes. For the biology behind the male/female gap, see <a href="/blog/can-women-be-color-blind">can women be color blind?</a></p>`,
-    faq: [['Why are men more likely to be color blind?', 'The red and green cone genes are on the X chromosome. Men have one X, so one faulty copy causes color blindness; women usually have a working copy on their second X.']],
-    sources: ['cba', 'cbaTypes', 'nei', 'aao'],
-    related: ['/color-tests/ishihara-test', '/blog/can-women-be-color-blind', '/color-blind-glasses'],
+    url: '/blog/how-common-is-color-blindness', hub: 'blog', kind: 'article', icon: 'tests', nav: 'How Common Is Color Blindness?', updated: '2026-12-10',
+    h1: 'How Common Is Color Blindness?',
+    title: 'How Common Is Color Blindness? 1 in 12 Men, 1 in 200 Women',
+    description: 'About 1 in 12 men and 1 in 200 women are color blind. See rates by type, sex and ancestry, why the figures differ, and how many people never find out.',
+    intro: 'About 1 in 12 men and about 1 in 200 women have color vision deficiency. In a mixed classroom that is usually one child, and most of the time it is a boy with a mild red-green deficiency he has not noticed.',
+    body: `<h2>The short answer</h2>
+<p>Inherited color blindness is common, uneven, and easy to miss. The figures below come from population surveys and from the summaries published by the National Eye Institute (NEI), the American Academy of Ophthalmology (AAO) and Colour Blind Awareness. They are not identical, because the surveys did not test the same people.</p>
+<ul>
+<li><strong>About 1 in 12 men (8%)</strong> and <strong>about 1 in 200 women (0.5%)</strong> — Colour Blind Awareness, for red-green deficiency. NEI also cites 1 in 12 men.</li>
+<li><strong>About 8% of men and about 0.4% of women</strong> of European Caucasian ancestry — Jennifer Birch’s 2012 review of large population surveys in the <em>Journal of the Optical Society of America A</em>. 0.4% is about 1 in 250, close to the “1 in 200” round number, not a second disease.</li>
+<li><strong>About 1 in 10 males</strong> — the AAO’s round estimate for some form of color deficiency. That is the same ballpark as 8%, stated more loosely.</li>
+<li><strong>About 300 million people worldwide</strong> — Colour Blind Awareness. Do not multiply 8% by the world population. Rates are lower in many ancestry groups, so a single percentage does not travel.</li>
+</ul>
+<p>Take those as a range, not a leaderboard. The useful fact is the shape of the numbers: several men in a hundred, a much smaller share of women, and a large majority of cases that are mild and red-green.</p>
+<h2>How common is it in men and women?</h2>
+<p>The red and green cone genes sit on the X chromosome. Men have one X chromosome, so one altered copy is enough. Women have two, and usually need altered copies on both. That is why the male rate is an order of magnitude higher, and why AAO describes red-green color blindness as usually passed from mother to son. The inheritance table, including the case of a color blind father and a carrier mother, is in <a href="/blog/can-women-be-color-blind">can women be color blind?</a> and <a href="/blog/what-causes-color-blindness">what causes color blindness</a>.</p>
+<p>A classroom sketch, using the 8% and 0.5% figures and assuming a class of 30 that is half boys: 15 × 0.08 is about 1.2 boys, and 15 × 0.005 is under 0.1 girls. So you expect about one color blind child, almost always a boy, in a class of Northern European ancestry. Colour Blind Awareness puts it the same way: there is likely a color blind child in every mixed classroom. The sketch is arithmetic from those rates, not a separate study, and it moves if the class has a different ancestry mix.</p>
+<h2>How common is each type?</h2>
+<p>Colour Blind Awareness splits the roughly 8% of men like this. The names link to a fuller page on each type.</p>
+<table class="tbl"><thead><tr><th>Type</th><th>What it is</th><th>About this share of men</th></tr></thead><tbody>
+<tr><td><a href="/blog/deuteranopia">Deuteranomaly</a></td><td>Green cones shifted. The mild form is the most common color blindness of all.</td><td>5%</td></tr>
+<tr><td><a href="/blog/deuteranopia">Deuteranopia</a></td><td>Green cones missing.</td><td>1%</td></tr>
+<tr><td><a href="/blog/protanopia">Protanomaly</a></td><td>Red cones shifted. Reds also look darker.</td><td>1%</td></tr>
+<tr><td><a href="/blog/protanopia">Protanopia</a></td><td>Red cones missing.</td><td>1%</td></tr>
+</tbody></table>
+<p class="small">Approximate shares of all men, from Colour Blind Awareness, not shares of people who are already color blind. 5% + 1% + 1% + 1% is the familiar 8%.</p>
+<p>Put another way: of men with inherited red-green deficiency, about 5 in 8 have deuteranomaly. Most “color blind” people see a lot of color. They have a smaller difference between red and green, not a black-and-white world. The comparisons are in <a href="/blog/red-green-color-blindness">red-green color blindness</a> and <a href="/blog/types-of-color-blindness">types of color blindness</a>.</p>
+<h3>The rare types</h3>
+<ul>
+<li><strong>Blue-yellow (tritan) defects</strong> are not X-linked, so they do not follow the male-female gap. Colour Blind Awareness groups tritan defects with total color blindness at perhaps 1 in 30,000 to 1 in 50,000 people. See <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia</a>.</li>
+<li><strong>Achromatopsia</strong>, in which the cones do not work and vision is much more than “missing color”, is about 1 in 30,000 people according to MedlinePlus Genetics. See <a href="/blog/achromatopsia">achromatopsia</a>.</li>
+<li><strong>Blue cone monochromacy</strong> is rarer still. MedlinePlus puts it at fewer than 1 in 10,000 people, and it mainly affects males.</li>
+</ul>
+<p>People with severe red-green deficiency are sometimes told they are “totally” color blind. Colour Blind Awareness warns that this is often wrong. Total color blindness is the rare row in the list, not the 8%.</p>
+<h2>How common is it in children?</h2>
+<p>Children have the same inherited rates as adults. What changes is whether anyone checks. MedlinePlus Genetics cites about 1 in 12 males and 1 in 200 females of Northern European ancestry. In the Multi-Ethnic Pediatric Eye Disease Study of California preschoolers, reported by the AAO, about 1 in 20 non-Hispanic white boys tested as color blind, with lower rates in other groups and in girls. The study also found that shape-based testing can work from about age 4.</p>
+<p>Colour Blind Awareness estimates that about 40% of color blind pupils leave school not knowing. Its UK work has found an even higher share still undiagnosed at the start of secondary school. A child who mixes red and green, or brown and green, and has a maternal grandfather or uncle with the same pattern, is the usual story. Our <a href="/color-tests/color-blind-test-for-kids">shape test for kids</a> and the age-by-age notes in <a href="/color-tests/kids">kids’ tests by age</a> are a home screen. The school side is in <a href="/blog/color-blindness-at-school">color blindness at school</a> and <a href="/blog/color-blindness-in-children">color blindness in children</a>.</p>
+<h2>Does the rate change by ancestry?</h2>
+<p>Yes. Birch’s 2012 review is the cleanest single summary:</p>
+<figure class="diagram"><svg viewBox="0 0 640 250" role="img" aria-labelledby="prev-t"><title id="prev-t">Bar chart of red-green color deficiency in men: about 8 percent in European Caucasians, 4 to 6.5 percent in Chinese and Japanese men, about 4 percent in African men in older surveys, and under 2 percent in indigenous American, Australian and Polynesian groups.</title>
+<rect width="640" height="250" fill="#fff"/>
+<text x="24" y="28" font-size="15" font-weight="700">Men with red-green deficiency (Birch, 2012)</text>
+${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5%'], ['African (pre-1960 surveys)', 4, 'about 4%'], ['Indigenous American, Australian, Polynesian', 2, 'under 2%']].map(([label, pct, note], i) => { const y = 52 + i * 46; const w = pct / 8 * 280; return `<text x="24" y="${y + 16}" font-size="13">${label}</text><rect x="300" y="${y}" width="${w}" height="22" fill="#000"/><text x="${308 + w}" y="${y + 16}" font-size="13">${note}</text>`; }).join('')}
+</svg><figcaption>Male prevalence summarized by Birch (2012). The Chinese and Japanese bar is drawn at the top of the 4–6.5% range. The bottom two rows are Birch’s summary of surveys from before 1960, not new measurements.</figcaption></figure>
+<ul>
+<li><strong>European Caucasian:</strong> about 8% of men and about 0.4% of women in large random surveys.</li>
+<li><strong>Chinese and Japanese:</strong> between 4% and 6.5% of men. Birch notes that the male-to-female ratio is not the same as in European data, so you should not assume “1 in 200 women” everywhere.</li>
+<li><strong>Older surveys</strong> of African men found about 4%, and surveys of indigenous American, Australian and Polynesian populations found under 2% of men. Birch treats these as the historical picture.</li>
+<li><strong>More recent surveys</strong>, Birch writes, suggest the prevalence is rising in men of African ethnicity and in places settled by incoming migrants. The paper’s explanation is founder effects and genetic drift, not natural selection, and not a claim that color blindness is suddenly spreading inside one unchanged population.</li>
+</ul>
+<p>Colour Blind Awareness adds a northern-European high end of about 10–11% of men in Scandinavia, and lower rates in sub-Saharan Africa. NEI lists white ancestry as a risk factor for the common inherited forms. Use the local figure when you have one, and say which survey it came from.</p>
+<h2>Is color blindness becoming more common?</h2>
+<p>Inside a large population that is not being changed by migration, an inherited rate stays roughly steady from one generation to the next. Birch cites that (the Hardy–Weinberg expectation) and then points at the exception: when people from a higher-prevalence group join a lower-prevalence group, later surveys of the mixed population come out higher. That is a change in who was measured, not a new mutation sweeping through. There is no good evidence of a global surge in inherited color blindness.</p>
+<p>Acquired color vision loss is a different tally. Colour Blind Awareness suggests that as many as 3% of people could have an acquired deficiency, in part because the lens yellows and other age-related eye changes are common after 65. Eye disease, diabetes, multiple sclerosis and some medicines (hydroxychloroquine is the example AAO gives) can also shift color vision, often in one eye more than the other. Those cases are not part of the “1 in 12 men” inherited figure. A new change belongs with an eye doctor, not with a prevalence chart. More causes are in <a href="/blog/what-causes-color-blindness">what causes color blindness</a>.</p>
+<h2>Why so many people never find out</h2>
+<p>NEI notes that the symptoms are often mild enough that people do not notice. Deuteranomaly, the 5% group, can look like “I am bad at naming colors” rather than a vision condition. Schools that drop color screening, and eye exams that check sharpness but not color, leave it unmeasured. The 40% of pupils who leave school unaware, on the Colour Blind Awareness estimate, are the result.</p>
+<p>Finding out is a short screen plus, if the screen is positive, a proper test. Our free ${T} and the <a href="/color-tests/ishihara-test">Ishihara-style plates</a> look for the common red-green pattern. They do not measure how common it is, and they are not a diagnosis. Clinics that need a precise red-green classification use an anomaloscope; you can practice the matching task on the <a href="/color-tests/anomaloscope-test">anomaloscope test</a>, which explains why a screen cannot give the clinical numbers.</p>
+<h2>What the numbers mean if they include you</h2>
+<p>Being in the 8% is ordinary. Most of that group adapt, which is what NEI says about inherited deficiency in general. A few careers and licences test color vision — see <a href="/blog/color-blindness-and-jobs">jobs</a> and <a href="/blog/color-blindness-and-driving">driving</a> — and everyday tasks get easier with labels, patterns and a <a href="/color-tools/color-picker">color picker</a>.</p>
+<p>Glasses are a separate, optional step for some people with mild to moderate red-green deficiency. They do not change these statistics, they do not cure color blindness, and they do not help you pass a color vision exam. One outdoor listing we checked, for everyday wear rather than for testing:</p>
+{{disclosure}}
+{{product:enchroma-california}}
+<p>Read <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a> before you buy, and compare frames on the <a href="/color-blind-glasses">glasses guides</a>.</p>`,
+    faq: [
+      ['What percentage of people are color blind?', 'Among men of European ancestry, about 8% (1 in 12). Among women in the same groups, about 0.4% to 0.5% (roughly 1 in 200 to 1 in 250). The percentage is lower in many other ancestry groups, so there is no single world percentage.'],
+      ['Why are men more likely to be color blind?', 'The common red-green types are caused by genes on the X chromosome. Men have one X, so one altered copy is enough. Women usually need altered copies on both X chromosomes.'],
+      ['What is the most common type of color blindness?', 'Deuteranomaly, a shifted green cone. Colour Blind Awareness estimates it in about 5% of men, which is most of the 8% who have any inherited color blindness.'],
+      ['How many people in the world are color blind?', 'Colour Blind Awareness estimates about 300 million. Applying 8% to the whole world overcounts, because many populations have lower rates.'],
+      ['Is color blindness more common than it used to be?', 'In a stable population the inherited rate stays roughly constant. Birch (2012) notes higher figures in later surveys where migration has mixed groups that started with different rates. That is not the same as a new worldwide increase.'],
+      ['How common is blue-yellow color blindness?', 'Much rarer than red-green. Colour Blind Awareness puts tritan defects and total color blindness together at perhaps 1 in 30,000 to 1 in 50,000 people, and it affects men and women about equally.'],
+    ],
+    sources: ['cba', 'cbaTypes', 'nei', 'aao', 'birch12', 'medlineCvd', 'aaoKids'],
+    related: ['/blog/can-women-be-color-blind', '/blog/types-of-color-blindness', '/blog/red-green-color-blindness', '/color-tests/ishihara-test'],
   },
   {
     url: '/blog/what-causes-color-blindness', hub: 'blog', kind: 'article', icon: 'tests', nav: 'What Causes Color Blindness?',
@@ -279,7 +335,7 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
     description: 'Tritanopia and tritanomaly explained: what blue-yellow color blindness is, which colors get confused, how rare it is, acquired causes and tests.',
     intro: 'Blue-yellow color blindness affects the short-wavelength cones. It is rare when inherited, but acquired blue-yellow loss is more common.',
     body: `<h2>What it is</h2>
-<p>Tritanomaly means the blue (S) cones are shifted; tritanopia means they are missing. NEI describes this type as making blue and yellow look the same.</p>
+<p>Tritanomaly means the blue (S) cones are shifted; tritanopia means they are missing. NEI describes this type as making blue and yellow look the same. It is far rarer than red-green deficiency — the numbers are in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
 <h2>Common confusions</h2>
 <p>Colour Blind Awareness lists light blues with greys, dark purples with black, mid-greens with blues, and oranges with reds. People with reduced blue sensitivity also find it hard to separate blue from yellow, violet from red, and blue from green.</p>
 <h2>How rare is it?</h2>
@@ -317,7 +373,7 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
     description: 'Yes, women can be color blind – about 1 in 200. Why red-green color blindness is X-linked, what carriers are, and how blue-yellow differs.',
     intro: 'Yes – about 1 in 200 women are color blind. Here is why it is so much rarer than in men.',
     body: `<h2>The X chromosome explains it</h2>
-<p>The genes for the red and green cone pigments sit on the X chromosome. Men have one X; women have two. A man with one altered copy is color blind. A woman usually needs altered copies on both X chromosomes, which is much less likely. That is why Colour Blind Awareness reports about 8% of men but 0.5% of women with red-green deficiency, and why AAO says it is usually passed from mother to son.</p>
+<p>The genes for the red and green cone pigments sit on the X chromosome. Men have one X; women have two. A man with one altered copy is color blind. A woman usually needs altered copies on both X chromosomes, which is much less likely. That is why Colour Blind Awareness reports about 8% of men but 0.5% of women with red-green deficiency, and why AAO says it is usually passed from mother to son. The survey figures, including Birch’s 2012 review, are collected in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
 <h2>Carriers</h2>
 <p>A woman with one altered copy is a carrier. She usually has typical color vision, but each of her sons has a 50% chance of being color blind and each daughter a 50% chance of being a carrier. A color blind father passes the gene to all of his daughters (making them carriers or, if their mother also passes it on, color blind) and to none of his sons.</p>
 <h2>Blue-yellow is different</h2>
