@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Cards from '../components/Cards.astro';
 import Faq from '../components/Faq.astro';
-import { PAGES, getPage, hubOf, childrenOf, renderBody, imageFor } from '../lib/site.mjs';
+import { PAGES, getPage, hubOf, childrenOf, renderBody, imageFor, SITE } from '../lib/site.mjs';
 import { SOURCES } from '../data/blog.mjs';
 import { faqSchema, pageSchema } from '../lib/schema.mjs';
 import { altFor } from '../lib/alt.mjs';
@@ -32,16 +32,18 @@ const toc = isArticle || p.toc ? [...body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>
 const kids = isHub ? childrenOf(p.hub) : [];
 const core = kids.filter((k) => !k.extra), extras = kids.filter((k) => k.extra);
 const related = (p.related || []).map(getPage).filter(Boolean);
+const reviewed = p.updated || SITE.updated;
+const reviewedLabel = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${reviewed}T00:00:00Z`));
 const schema = [pageSchema(p, image), faqSchema(p.faq), p.schemaExtra].filter(Boolean);
 ---
-<Base title={p.title} description={p.description} breadcrumbs={crumbs} schema={schema} scripts={p.scripts} type={isArticle ? 'article' : 'website'} published={isArticle ? '2026-12-07' : undefined} modified={isArticle ? '2026-12-07' : undefined} image={image}>
+<Base title={p.title} description={p.description} breadcrumbs={crumbs} schema={schema} scripts={p.scripts} type={isArticle ? 'article' : 'website'} published={isArticle ? '2026-12-07' : undefined} modified={isArticle ? (p.updated || SITE.updated) : undefined} image={image}>
   <article class={`page page-${p.kind}`}>
     <header class="wrap page-head">
       <p class="eyebrow">{hub ? hub.name : 'ColorBlindTest.one'}</p>
       <h1>{p.h1}</h1>
       {p.intro && <p class="lede">{p.intro}</p>}
-      {(isArticle || isSet) && <p class="byline small">By <a href="/author/david-f">David F.</a> · Last reviewed December 7, 2026{p.sources ? ' · Sources cited below' : ''} · <a href="/editorial-policy">Editorial policy</a></p>}
-      {(p.kind === 'test' || p.kind === 'tool') && <p class="byline small">Built by <a href="/author/david-f">David F.</a> · Last reviewed December 7, 2026 · <a href="/methodology">How our tests work</a></p>}
+      {(isArticle || isSet) && <p class="byline small">By <a href="/author/david-f">David F.</a> · Last reviewed {reviewedLabel}{p.sources ? ' · Sources cited below' : ''} · <a href="/editorial-policy">Editorial policy</a></p>}
+      {(p.kind === 'test' || p.kind === 'tool') && <p class="byline small">Built by <a href="/author/david-f">David F.</a> · Last reviewed {reviewedLabel} · <a href="/methodology">How our tests work</a></p>}
     </header>
     {interactive && <section class="wrap widget" aria-label={p.nav || p.h1} set:html={p.widget} />}
     {!interactive && (

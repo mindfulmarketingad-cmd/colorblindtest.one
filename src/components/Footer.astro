@@ -1,6 +1,11 @@
 ---
 import { HUBS, SITE } from '../config.mjs';
-import { childrenOf, LEGAL_LINKS } from '../lib/site.mjs';
+import { childrenOf, LEGAL_LINKS, getPage } from '../lib/site.mjs';
+const PIN = {
+  blog: ['/blog/how-common-is-color-blindness', '/blog/can-women-be-color-blind', '/blog/ishihara-test-explained', '/blog/red-green-color-blindness', '/blog/tritanopia-blue-yellow-color-blindness', '/blog/types-of-color-blindness'],
+  tests: ['/color-tests/ishihara-test', '/color-tests/anomaloscope-test', '/color-tests/farnsworth-d100-hue-test', '/color-tests/cambridge-color-test', '/color-tests/farnsworth-lantern-test', '/color-tests/color-blind-test-for-kids'],
+};
+const footLinks = (key) => (PIN[key] ? PIN[key].map(getPage) : childrenOf(key).slice(0, 6));
 ---
 <footer class="site-footer">
   <div class="wrap foot">
@@ -12,7 +17,7 @@ import { childrenOf, LEGAL_LINKS } from '../lib/site.mjs';
     {HUBS.map((h) => (
       <div>
         <h2 class="foot-h"><a href={h.url}>{h.name}</a></h2>
-        <ul>{childrenOf(h.key).slice(0, 6).map((p) => <li><a href={p.url}>{p.nav || p.h1}</a></li>)}</ul>
+        <ul>{footLinks(h.key).map((p) => <li><a href={p.url}>{p.nav || p.h1}</a></li>)}</ul>
       </div>
     ))}
     <div>

@@ -69,6 +69,10 @@ const members = A.map(([age, stage, how, signs, school, xfaq], i) => {
 <h2>At preschool or school</h2><p>${school}</p>
 <h2>What to do with the result</h2><p>If your child misses several plates, or you have noticed the signs above, book an eye exam with an optometrist or pediatric ophthalmologist. They use standardized plates under controlled light. If the result looks normal but you still have concerns, trust your instincts and ask anyway. Adults in the family can take the full ${T} too – inherited color blindness often runs through the mother's side.</p>
 <h2>After the test</h2><p>Whatever the result, keep the session short and positive. A single result on a home screen is not a diagnosis: lighting, screen settings, tiredness and simply not knowing colour names can all change answers at this age. If the result suggests a colour vision difference, or you keep noticing colour mix-ups, book an eye examination and mention it to your child's teacher so colour-coded classroom materials can be labelled too.</p>
+${age >= 8 ? `<h2>Glasses, if a doctor has confirmed it</h2>
+<p>Glasses are optional and they are not a school requirement. EnChroma’s Skypark listing is a small outdoor frame described for children 8 and older and for teens, so it can fit this age. It does not cure color blindness, and you should not buy it from a single home screening. Check the size and the return window on the listing, and read <a href="/color-blind-glasses/best-color-blind-glasses-for-kids">best color blind glasses for kids</a>.</p>
+{{disclosure}}
+{{product:enchroma-skypark}}` : ''}
 ${DISCLAIM}`,
     faq: [xfaq, ['How long does the kids test take?', 'About two to three minutes. There is no time limit per plate in the kids version.'], ['Is the result a diagnosis?', 'No. It is a screening on your screen at home. Only an eye care professional can diagnose color vision deficiency.']],
     sources: [SRC.cdc4, SRC.aao, SRC.mepeds, SRC.nei],
@@ -87,7 +91,12 @@ const index = {
 <h2>Try the shape test now</h2><div class="test-mount ps" data-cvtest data-preset="kids"></div>
 <h2>Which version should you use?</h2><p>Younger children (3–5) do best with very short sessions and shapes they can point to; the pages for these ages focus on naming shapes and keeping attention. Children of 6–8 can usually trace or describe shapes and follow simple instructions. From about 9–10, many children can manage the standard number plates in our main test as well as the shape version.</p>
 <h2>When to see an eye doctor</h2><p>An online screening cannot diagnose colour blindness. If any version suggests a colour vision difference, if your child regularly mixes up colours they otherwise know, or if colour blindness runs in the family (especially on the mother's side, since the common types are inherited on the X chromosome), ask an optometrist or ophthalmologist for a proper colour vision test. Early awareness helps teachers adapt colour-coded work.</p>
-<p>All versions use the same shape plates as our <a href="/color-tests/color-blind-test-for-kids">color blind test for kids</a>. Older children can also take the main ${T}.</p>${DISCLAIM}`,
+<p>All versions use the same shape plates as our <a href="/color-tests/color-blind-test-for-kids">color blind test for kids</a>. Older children can also take the main ${T}. How often color blindness shows up at school is in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
+<h2>Glasses for older children</h2>
+<p>Most of these pages are about screening, not shopping. If an eye doctor has confirmed red-green deficiency and your child is about 8 or older, EnChroma’s Skypark listing is a small outdoor frame described for kids 8+ and teens. Younger children are not the size that listing describes. Glasses do not cure color blindness.</p>
+{{disclosure}}
+{{product:enchroma-skypark}}
+${DISCLAIM}`,
   faq: [['What age can a child be tested for color blindness?', 'Researchers have tested children successfully from about age 4, using shape plates. Home tests at 3 are often unreliable because of attention and language.'], ['Is color blindness in children common?', 'Red-green color blindness affects far more boys than girls. In the MEPEDS study about 1 in 20 non-Hispanic white boys tested positive.'], ['Do schools test for color blindness?', 'Practices vary by country, state and school. Ask your school nurse or pediatrician.']],
   sources: [SRC.cdc4, SRC.aao, SRC.mepeds],
   related: ['/color-tests/color-blind-test-for-kids', '/', '/blog/color-blindness-in-children'],

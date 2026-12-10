@@ -10,7 +10,7 @@ export const testPages = [
     description: 'Free, interactive color vision tests: Ishihara-style plates, Farnsworth D-100 hue test, lantern test, Cambridge-style test, reaction time and more.',
     intro: 'Every test here runs in your browser, is free, and needs no sign-up. Start with the Ishihara-style test for a quick screen, then use the others to look at your color vision from different angles.',
     body: `<h2>Which test should I take?</h2>
-<p>If you only take one, take the <a href="/color-tests/ishihara-test">Ishihara test</a> or the main ${T} on our homepage. It is the fastest way to screen for red-green color blindness, the most common type. The <a href="/color-tests/farnsworth-d100-hue-test">Farnsworth D-100 hue test</a> and the <a href="/color-tests/cambridge-color-test">Cambridge color test</a> look at finer color discrimination and can hint at blue-yellow problems that plate tests miss. The <a href="/color-tests/farnsworth-lantern-test">lantern test</a> mimics the signal-light checks used for some jobs.</p>
+<p>If you only take one, take the <a href="/color-tests/ishihara-test">Ishihara test</a> or the main ${T} on our homepage. It is the fastest way to screen for red-green color blindness, the most common type. The <a href="/color-tests/farnsworth-d100-hue-test">Farnsworth D-100 hue test</a> and the <a href="/color-tests/cambridge-color-test">Cambridge color test</a> look at finer color discrimination and can hint at blue-yellow problems that plate tests miss. The <a href="/color-tests/farnsworth-lantern-test">lantern test</a> mimics the signal-light checks used for some jobs. The <a href="/color-tests/anomaloscope-test">anomaloscope practice test</a> shows the red–green matching task clinics use when they need a precise classification.</p>
 <p>Want to know how these methods work? Read our guide: <a href="/blog/how-does-an-online-color-blind-test-work">How does an online color blind test work?</a></p>
 ${disclaimer}`,
     faq: [
@@ -33,14 +33,18 @@ ${disclaimer}`,
 <p>Our plates are original: the program packs a circle with random dots, then colors the dots inside the figure and outside it so they differ only along one cone's "confusion line". A figure that varies only in what the long-wavelength (red) cones see is invisible to someone without working red cones (protan); one that varies only for the green cones targets deutans; and one that varies for the blue cones targets tritans. Plates come in four difficulty levels, which is how the test estimates severity.</p>
 <ul><li><strong>Number or shape mode</strong> – shapes work well for children or anyone who prefers not to read numbers.</li><li><strong>Time limit</strong> – 3, 5 or 7 seconds per plate, or none. Clinical plate tests usually allow about 3 seconds per plate.</li><li><strong>Nothing / Not sure</strong> – please use them instead of guessing.</li></ul>
 <h2>Reading your result</h2>
-<p>The results screen estimates a type (normal, protan, deutan or a tritan hint) and a severity (mild, moderate or strong). The real Ishihara book cannot detect blue-yellow defects, and neither can most clinicians' plate tests, which is why we add tritan plates. For a second opinion, try the <a href="/color-tests/cambridge-color-test">Cambridge color test</a> or the <a href="/color-tests/farnsworth-d100-hue-test">D-100 hue test</a>, and read <a href="/blog/ishihara-test-explained">the Ishihara test explained</a>.</p>
+<p>The results screen estimates a type (normal, protan, deutan or a tritan hint) and a severity (mild, moderate or strong). The real Ishihara book cannot detect blue-yellow defects, and neither can most clinicians' plate tests, which is why we add tritan plates. For a second opinion, try the <a href="/color-tests/cambridge-color-test">Cambridge color test</a>, the <a href="/color-tests/farnsworth-d100-hue-test">D-100 hue test</a> or the <a href="/color-tests/anomaloscope-test">anomaloscope practice match</a>, and read <a href="/blog/ishihara-test-explained">the Ishihara test explained</a>.</p>
+<h2>If the plates suggest red-green deficiency</h2>
+<p>A screening result is a reason to see an eye doctor, not a reason to buy anything. Some people with mild to moderate red-green deficiency later try notch-filter glasses for everyday color. They do not cure color blindness and they are not for passing this test. One listing we checked, aimed at mild to moderate red-green deficiency:</p>
+{{disclosure}}
+{{product:pilestone-tp012}}
 ${disclaimer}`,
     faq: [
       ['How many plates does the real Ishihara test have?', 'Published editions come in 14-, 24- and 38-plate versions. Our online version uses 14 original plates.'],
       ['Can the Ishihara test detect blue-yellow color blindness?', 'No. The original plates target red-green deficiency. Our version adds blue-yellow (tritan) plates as an extra screen.'],
       ['What if I can see every number?', 'That is consistent with typical color vision. Screens vary, so see an eye care professional if you notice color problems in daily life.'],
     ],
-    related: ['/blog/ishihara-test-explained', '/color-blind-glasses/best-glasses-for-red-green-color-blindness', '/color-tools/color-blindness-simulator'],
+    related: ['/blog/ishihara-test-explained', '/color-tests/anomaloscope-test', '/color-blind-glasses/best-glasses-for-red-green-color-blindness', '/color-tools/color-blindness-simulator'],
   },
   {
     url: '/color-tests/farnsworth-d100-hue-test', hub: 'tests', kind: 'test', icon: 'd100', nav: 'Farnsworth D-100 Hue Test',
@@ -77,6 +81,10 @@ ${disclaimer}`,
 <h2>How our version works</h2>
 <p>Our lights use saturated signal-style red, a blue-tinted green and a warm white, shown small on black for two seconds. That copies the idea, not the exact optics: a real lantern uses filtered lamps at a set distance in a darkened room. A perfect score here is encouraging but not proof that you would pass an official lantern test.</p>
 <p>For a broader screen, take the main ${T}. If you already know you are color blind, our guide to <a href="/blog/color-blindness-and-driving">color blindness and driving</a> covers how people cope with traffic lights.</p>
+<h2>After a positive screen</h2>
+<p>Glasses do not help you pass a lantern or plate test, and examiners usually ban them. Away from the test, some people with mild to moderate red-green deficiency try an outdoor lens for everyday color. Confirm the lens type and the return window on the listing.</p>
+{{disclosure}}
+{{product:enchroma-california}}
 ${disclaimer}`,
     faq: [
       ['Can I fail a lantern test and still drive?', 'Lantern tests are occupational screens. Standard driver licensing rules are separate; check with your licensing authority.'],
@@ -150,7 +158,11 @@ ${disclaimer}`,
     body: `<h2>Who should take this test</h2>
 <p>Take it if the main ${T} said "red-green, type unclear", or if you already know you are red-green color blind and want to know whether you are protan or deutan. That matters when choosing <a href="/color-blind-glasses/best-glasses-for-red-green-color-blindness">color blind glasses</a>, because some lenses come in separate protan and deutan versions.</p>
 <h2>Protan vs deutan in brief</h2>
-<p>About 8% of men and 0.5% of women have red-green color vision deficiency, according to Colour Blind Awareness. Of affected men, roughly 5 in 8 are deuteranomalous (green-weak). Protans (red-weak) also see reds as darker. Read the full comparison: <a href="/blog/red-green-color-blindness">protanopia vs deuteranopia</a>.</p>
+<p>About 8% of men and 0.5% of women have red-green color vision deficiency, according to Colour Blind Awareness. Of affected men, roughly 5 in 8 are deuteranomalous (green-weak). Protans (red-weak) also see reds as darker. Read the full comparison: <a href="/blog/red-green-color-blindness">protanopia vs deuteranopia</a>. Rates by group are in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
+<h2>Lenses are chosen by type</h2>
+<p>Some outdoor glasses come in separate deutan and protan lenses. They do not fix the deficiency and they should not be worn for this test. Match the lens to the type this screen suggests, then confirm with an eye doctor before you rely on it.</p>
+{{disclosure}}
+{{product:enchroma-california}}
 ${disclaimer}`,
     faq: [['Can I be both protan and deutan?', 'Inherited red-green deficiency is normally one or the other. If results are mixed, screen conditions are often the reason; see an eye care professional.']],
     related: ['/blog/red-green-color-blindness', '/color-blind-glasses/enchroma-vs-pilestone', '/color-tools/color-blindness-simulator'],
@@ -165,7 +177,11 @@ ${disclaimer}`,
     widget: '<div class="test-mount" data-cvtest data-preset="tritan"></div>', scripts: ['/js/cvtest.mjs'],
     body: `<h2>About tritan color blindness</h2>
 <p>Blue-yellow color vision deficiency comes from missing or faulty short-wavelength (S, or "blue") cones. Inherited tritan defects are rare – Colour Blind Awareness puts tritan and total color blindness at perhaps 1 in 30,000–50,000 people. Blue-yellow changes can also be acquired, for example with some eye diseases or medicines, so a new problem with blues and yellows is a reason to see an eye doctor promptly.</p>
-<p>The classic Ishihara plates cannot detect tritan defects, which is why this separate test exists. Learn more in <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia: blue-yellow color blindness</a>, or take the full ${T}.</p>
+<p>The classic Ishihara plates cannot detect tritan defects, which is why this separate test exists. Learn more in <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia: blue-yellow color blindness</a>, or take the full ${T}. For how rare this type is, see <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
+<h2>Lenses for blue-yellow deficiency</h2>
+<p>Most color blind glasses are made for red-green deficiency and will not help a tritan result. Pilestone’s multi-style listing includes Lens E options described for blue-yellow deficiency. Availability depends on the style, and a new blue-yellow problem should be checked by an eye doctor before you shop.</p>
+{{disclosure}}
+{{product:pilestone-styles}}
 ${disclaimer}`,
     faq: [['Can glasses help blue-yellow color blindness?', 'Some brands sell lenses for blue-yellow deficiency; see our <a href="/color-blind-glasses/best-color-blind-glasses">best color blind glasses</a> guide. Results vary.']],
     related: ['/blog/tritanopia-blue-yellow-color-blindness', '/color-tests/cambridge-color-test', '/color-blind-glasses/best-color-blind-glasses'],
@@ -180,7 +196,11 @@ ${disclaimer}`,
     widget: '<div class="test-mount" data-cvtest data-preset="kids" data-mode="symbol"></div>', scripts: ['/js/cvtest.mjs'],
     body: `<h2>Tips for parents</h2>
 <ul><li>Sit next to your child, but let them answer without hints.</li><li>Check they know the four shape names before you start.</li><li>Use a tablet or computer at full brightness rather than a small phone.</li></ul>
-<p>The National Eye Institute notes that kids with color vision deficiency may try to hide it, and recommends getting a child's eyes tested if there is a family history or they seem to have trouble learning colors. Read our guide to <a href="/blog/color-blindness-in-children">color blindness in children</a>, and see <a href="/color-blind-glasses/best-color-blind-glasses-for-kids">color blind glasses for kids</a>. Adults can take the full ${T}.</p>
+<p>The National Eye Institute notes that kids with color vision deficiency may try to hide it, and recommends getting a child's eyes tested if there is a family history or they seem to have trouble learning colors. Read our guide to <a href="/blog/color-blindness-in-children">color blindness in children</a>, and see <a href="/color-blind-glasses/best-color-blind-glasses-for-kids">color blind glasses for kids</a>. How often this shows up in a classroom is covered in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>. Adults can take the full ${T}.</p>
+<h2>Glasses only if a doctor has confirmed it</h2>
+<p>Do not buy glasses from a single home screening. If an eye doctor has confirmed red-green deficiency and your child is about 8 or older, EnChroma’s Skypark listing is a small outdoor frame described for kids 8+ and teens. It is not a cure and it is not for this test.</p>
+{{disclosure}}
+{{product:enchroma-skypark}}
 ${disclaimer}`,
     faq: [['At what age can kids take this test?', 'Most children who can reliably name the four shapes can try it. Clinical testing is available for younger children through an eye care professional.']],
     related: ['/blog/color-blind-test-for-kids', '/blog/color-blindness-in-children', '/color-blind-glasses/best-color-blind-glasses-for-kids', '/blog/how-common-is-color-blindness'],
@@ -214,11 +234,80 @@ ${disclaimer}`,
 <tr><td>Pilots</td><td>FAA medical standards require the ability to perceive the colors necessary for safe performance of airman duties; alternative tests are available.</td><td>14 CFR Part 67, FAA</td></tr>
 <tr><td>Standard driver's licence</td><td>Rules vary by state; many do not require normal color vision for a standard licence. Check your DMV.</td><td>State licensing authorities</td></tr>
 </tbody></table>
-<p>Other fields that often screen color vision include electrical and electronics work (color-coded wiring), the military, policing and firefighting, maritime work, and some laboratory and design roles. Employers set their own policies, and the test used (plates, lantern or anomaloscope) matters. Read <a href="/blog/color-blindness-and-jobs">color blindness and jobs</a> and <a href="/blog/color-blindness-and-driving">color blindness and driving</a>.</p>
+<p>Other fields that often screen color vision include electrical and electronics work (color-coded wiring), the military, policing and firefighting, maritime work, and some laboratory and design roles. Employers set their own policies, and the test used (plates, lantern or <a href="/color-tests/anomaloscope-test">anomaloscope</a>) matters. Read <a href="/blog/color-blindness-and-jobs">color blindness and jobs</a> and <a href="/blog/color-blindness-and-driving">color blindness and driving</a>.</p>
 <h2>Practice is not certification</h2>
 <p>This quick screen and our <a href="/color-tests/farnsworth-lantern-test">lantern test</a> can help you see where you stand, but only an authorized examiner can certify you. Color blind glasses are generally <strong>not</strong> accepted for occupational color vision tests – see <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a> For a fuller screen, take the main ${T}.</p>
 ${disclaimer}`,
     faq: [['Can I wear color blind glasses during a job color vision test?', 'Generally no – tinted lenses can distort plate tests, and many standards prohibit them. Check with the examiner.']],
-    related: ['/blog/color-blindness-and-jobs', '/blog/color-blindness-and-driving', '/color-tests/farnsworth-lantern-test'],
+    related: ['/blog/color-blindness-and-jobs', '/blog/color-blindness-and-driving', '/color-tests/farnsworth-lantern-test', '/color-tests/anomaloscope-test'],
+  },
+  {
+    url: '/color-tests/anomaloscope-test', hub: 'tests', kind: 'test', icon: 'anomaloscope', nav: 'Anomaloscope Test', extra: true, updated: '2026-12-10',
+    h1: 'Anomaloscope Test: Practice the Rayleigh Match Online',
+    title: 'Anomaloscope Test Online – Free Rayleigh Match Practice',
+    description: 'Practice an anomaloscope Rayleigh match online: mix red and green until they match yellow, then check your matching range. A screen is not a clinical Nagel anomaloscope.',
+    card: 'Mix red and green to match yellow, the task a Nagel anomaloscope uses.',
+    intro: 'A clinical anomaloscope asks you to match a yellow light by mixing red and green. The tool below lets you practice that task. It cannot classify your color vision the way the real instrument does.',
+    widget: '<div class="test-mount" data-anomaloscope></div>', scripts: ['/js/anomaloscope.mjs'],
+    body: `<h2>What an anomaloscope is</h2>
+<p>An anomaloscope is a clinical instrument for red-green color vision. You look into an eyepiece at a circle split in two. One half is a yellow light. The other half is a mixture of red and green light, and you turn knobs until the two halves look like the same color. You also set how bright the yellow is. The examiner then sees two things: the mixture you chose (the midpoint) and how far that mixture can drift before you say it no longer matches (the matching range).</p>
+<p>MedlinePlus lists the anomaloscope among the tests an eye doctor may use after a plate test. It is widely treated as the reference method for classifying red-green deficiency, because the lights are narrow bands of the spectrum rather than printed dots. Clinics and research labs have them. Most high-street optometrists do not, which is why people search for an “anomaloskop test online” (the German spelling of the same instrument) and hope a website can stand in. This page can teach the task. It cannot replace the instrument.</p>
+<h2>The Rayleigh match</h2>
+<p>The match this test copies is the Rayleigh equation, named for Lord Rayleigh, who described it in 1881. On a classic Nagel anomaloscope the red primary is a deep red near 670 nanometres, the green primary is near 546 nanometres, and the yellow is near 589 nanometres, close to the sodium line. You add red and green in some ratio, and you are allowed to change the yellow’s brightness, until the two halves match.</p>
+<p>People with typical color vision accept only a narrow band of mixtures, around one midpoint. Shift the mixture toward too much red or too much green and the halves stop matching, even if you fiddle with brightness. That narrow acceptance is the point of the test. Plate tests ask “can you see this figure?”. The anomaloscope asks “which exact mixture looks yellow to you, and how fussy are you about it?”</p>
+<figure class="diagram"><svg viewBox="0 0 640 220" role="img" aria-labelledby="ray-t"><title id="ray-t">Diagram of a Rayleigh match: a split circle, red plus green on the left, yellow on the right, with a mixture knob and a brightness knob.</title>
+<rect width="640" height="220" fill="#fff"/>
+<circle cx="150" cy="110" r="78" fill="none" stroke="#000" stroke-width="3"/>
+<path d="M150 32 v156" stroke="#000" stroke-width="3"/>
+<text x="92" y="108" font-size="14" font-weight="700">red + green</text>
+<text x="168" y="108" font-size="14" font-weight="700">yellow</text>
+<text x="280" y="70" font-size="15" font-weight="700">Mixture knob</text>
+<text x="280" y="92" font-size="13">More green ← → more red</text>
+<text x="280" y="140" font-size="15" font-weight="700">Yellow brightness</text>
+<text x="280" y="162" font-size="13">Set so the halves share the same lightness</text>
+</svg><figcaption>The Rayleigh match: one half is a red–green mixture, the other is yellow. You control the mixture and the yellow’s brightness.</figcaption></figure>
+<h2>What a clinician reads from the result</h2>
+<p>On a real Nagel anomaloscope the scale runs from pure green at one end to pure red at the other. Two numbers matter.</p>
+<ul>
+<li><strong>Midpoint.</strong> The center of the mixtures you accept. Typical vision clusters around one normal setting. Needing extra red to make yellow is the protan (red-weak) direction. Needing extra green is the deutan (green-weak) direction. Protans also turn the yellow brightness down when the mixture is mostly red, because red light looks dim to them. Deutans do not.</li>
+<li><strong>Matching range.</strong> How wide a span of mixtures you still accept. Anomalous trichromacy (protanomaly or deuteranomaly) widens the range and shifts the midpoint, but a match still fails at the extremes. Dichromacy (protanopia or deuteranopia) is different: almost every mixture can be matched by adjusting brightness alone, so the range covers the whole scale. The brightness setting is then what separates protanopia from deuteranopia.</li>
+</ul>
+<p>That is why the anomaloscope can grade severity and separate protan from deutan more cleanly than a book of plates. Ishihara plates are a fast screen for red-green deficiency. They do not measure a midpoint, and they do not test blue-yellow vision. Our <a href="/color-tests/ishihara-test">Ishihara-style test</a> works the same way, with original plates. The <a href="/color-tests/red-green-test">red-green test</a> adds more protan and deutan plates when a first result is unclear. Arrangement tests such as the <a href="/color-tests/hue-arrangement-test">15-chip hue test</a> and the <a href="/color-tests/farnsworth-d100-hue-test">D-100 hue test</a> show a different error pattern. None of them is an anomaloscope.</p>
+<h2>Why this online version cannot diagnose you</h2>
+<p>A Nagel anomaloscope uses narrow-band light from a lamp and filters, viewed in a dark tube at a controlled size. Your screen makes red, green and yellow out of broad phosphors or filters, and the room light mixes in. Yellow on a display is already a red-plus-green mixture, so the two halves are not the metameric pair the instrument creates. Many people with typical color vision will accept a wide range of mixtures here. Many people with a deficiency will still find some setting that looks close. Both outcomes are expected. The sliders are here so you can feel the task before an appointment, not so the page can name your type.</p>
+<p>Practical limits, same as our other tests:</p>
+<ul>
+<li>Turn brightness up and switch off night mode, True Tone, blue-light filters and color filters.</li>
+<li>Do not wear tinted lenses or color blind glasses while you do it.</li>
+<li>If the two eyes seem different, cover one at a time and mention that to an eye doctor. Acquired color vision loss often affects the eyes unequally.</li>
+</ul>
+<p>The scoring rules for our plate tests, and why a screen is only a screen, are written up in <a href="/methodology">how our tests work</a>.</p>
+<h2>Who actually sits this test</h2>
+<p>Most people never need one. An eye doctor who wants a firm red-green classification, or a research study, will use an anomaloscope when a plate test has already shown a problem. A few safety-critical standards name it. UK commercial pilot medicals, for example, can accept a Nagel anomaloscope result only inside a narrow midpoint and range after a failed Ishihara screen; the figures and the alternative CAD test are on our <a href="/blog/jobs/pilot-uk-easa">pilot (UK CAA / EASA)</a> page, taken from the CAA’s own guidance. Failing plates does not automatically end an application, and passing this website does not count toward one.</p>
+<p>Read what a full visit looks like in <a href="/blog/color-vision-tests-at-the-eye-doctor">color vision tests at the eye doctor</a>, including HRR plates and the D-15, which cover blue-yellow defects an anomaloscope’s Rayleigh match does not.</p>
+<h2>What to do with the result</h2>
+<ul>
+<li>If you only wanted to understand the test, you are done. The plate test on our <a href="/">homepage</a> is the faster screen.</li>
+<li>If colors are hard in daily life, or the result surprised you, book an optometrist or ophthalmologist. Say you would like a color vision assessment, not only a sharpness check.</li>
+<li>If color has <em>changed</em>, or one eye differs from the other, do not wait. That pattern is a reason to rule out eye disease, not a reason to retry the sliders. See <a href="/blog/what-causes-color-blindness">what causes color blindness</a>.</li>
+<li>Red-green deficiency is common: about 1 in 12 men and about 1 in 200 women in Northern European ancestry groups. The full breakdown is in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</li>
+</ul>
+<h2>Glasses and the anomaloscope</h2>
+<p>Notch-filter glasses change the light before it reaches your cones. They are not allowed in clinical or occupational color vision testing, and a 2018 study found they did not make wearers score like people with typical color vision on standard tests (see <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a>). Take them off for this exercise and for any real exam. For everyday wear, separate from testing, some people with mild to moderate red-green deficiency look at an outdoor lens. The listing below is one we opened on Amazon; check that the lens matches protan or deutan, and use the return window if the colors do not help you.</p>
+{{disclosure}}
+{{product:enchroma-california}}
+${disclaimer}`,
+    faq: [
+      ['Can I take a real anomaloscope test online?', 'No. A Nagel anomaloscope uses narrow-band red, green and yellow lights in a controlled instrument. A phone or laptop can only demonstrate the matching task. Diagnosis needs an eye care professional.'],
+      ['What is an anomaloskop?', 'Anomaloskop is the German spelling of anomaloscope. It is the same Rayleigh-match instrument, not a different test.'],
+      ['Does the anomaloscope test for blue-yellow color blindness?', 'The standard Rayleigh match classifies red-green deficiency. Blue-yellow (tritan) defects need other tests, such as a Moreland match, HRR plates or a hue arrangement test.'],
+      ['What is a normal anomaloscope result?', 'On a clinical instrument, typical color vision gives a narrow matching range around a normal midpoint. The exact numbers depend on the model of anomaloscope. This online practice test does not report those numbers.'],
+    ],
+    sources: [
+      ['MedlinePlus – Color vision test', 'https://medlineplus.gov/ency/article/003387.htm'],
+      ['National Eye Institute – Color Blindness', 'https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness'],
+      ['Fanlo Zarazaga, Gutiérrez Vásquez & Pueyo Royo (2019), "Review of the main colour vision clinical assessment tests", Archivos de la Sociedad Española de Oftalmología', 'https://pubmed.ncbi.nlm.nih.gov/30361001/'],
+    ],
+    related: ['/blog/color-vision-tests-at-the-eye-doctor', '/color-tests/ishihara-test', '/blog/red-green-color-blindness', '/blog/jobs/pilot-uk-easa'],
   },
 ];

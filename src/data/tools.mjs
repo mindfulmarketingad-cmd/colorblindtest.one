@@ -44,7 +44,12 @@ ${local}`,
 <p>Each pixel is converted from sRGB to linear light and multiplied by a 3×3 matrix from the physiologically based model of Machado, Oliveira and Fernandes (2009). Their matrices model what happens when one cone type is missing (dichromacy). For milder anomalous trichromacy, the slider blends between normal and full simulation – an approximation, but a useful one. Achromatopsia is simulated with luminance only.</p>
 <h2>What to look for</h2>
 <ul><li><strong>Protanopia and deuteranopia</strong> – reds, greens, oranges and browns collapse toward olive and yellow-brown; protanopia also darkens reds.</li><li><strong>Tritanopia</strong> – blues and greens merge, and yellows shift toward pink.</li></ul>
-<p>Colour Blind Awareness stresses that red-green color blind people do not just "swap" red and green: any colors containing red or green can be confused, such as blue and purple. Read <a href="/blog/types-of-color-blindness">types of color blindness</a> or take our ${T}.</p>${local}`,
+<p>Colour Blind Awareness stresses that red-green color blind people do not just "swap" red and green: any colors containing red or green can be confused, such as blue and purple. Read <a href="/blog/types-of-color-blindness">types of color blindness</a> or take our ${T}.</p>
+<h2>Simulation is not what glasses do</h2>
+<p>This tool removes a cone signal in software so you can preview a picture. Color blind glasses are physical filters for a person who already has a deficiency, and they do not make a design accessible to everyone else. If you have mild to moderate red-green deficiency and want an outdoor lens for the real world, rather than a simulation, this is one listing we checked.</p>
+{{disclosure}}
+{{product:enchroma-california}}
+${local}`,
     faq: [
       ['Is my image uploaded?', 'No. The image is processed on your device and never leaves your browser.'],
       ['Is this exactly what color blind people see?', 'No simulation is exact; color perception varies. It is a good guide for design and for understanding common confusions.'],
@@ -104,7 +109,12 @@ ${local}`,
     widget: '<div class="tool-mount" data-tool="contrast"></div>', scripts: ['/js/tools.mjs'],
     body: `<h2>WCAG contrast requirements</h2>
 <p>WCAG 2.2 success criterion 1.4.3 asks for a contrast ratio of at least 4.5:1 for normal text and 3:1 for large text (AA); 1.4.6 raises that to 7:1 and 4.5:1 (AAA). Non-text UI components and graphics need 3:1 (1.4.11). WCAG also says color must not be the only way information is conveyed (1.4.1) – which is exactly the problem color blind users run into.</p>
-<p>Use this tool with the <a href="/color-tools/color-blind-palette-checker">palette checker</a> and read <a href="/blog/designing-for-color-blindness">designing for color blindness</a>. Check your own vision with our ${T}.</p>${local}`,
+<p>Use this tool with the <a href="/color-tools/color-blind-palette-checker">palette checker</a> and read <a href="/blog/designing-for-color-blindness">designing for color blindness</a>. Check your own vision with our ${T}.</p>
+<h2>Do not rely on glasses to pass contrast</h2>
+<p>A passing ratio has to work for the reader as they are, including people who will never wear color blind glasses. Glasses are a personal aid for some people with mild to moderate red-green deficiency, not a way to skip the ratio. Indoor lenses are the ones made for screens; this listing offers an indoor option among others.</p>
+{{disclosure}}
+{{product:enchroma-eton}}
+${local}`,
     faq: [['Does high contrast guarantee color blind accessibility?', 'It helps a lot, but also avoid relying on color alone: add labels, icons or patterns.']],
     related: ['/blog/designing-for-color-blindness', '/color-tools/color-wheel', '/accessibility'],
   },
@@ -118,7 +128,12 @@ ${local}`,
     widget: '<div class="tool-mount" data-tool="palette"></div>', scripts: ['/js/tools.mjs'],
     body: `<h2>How pairs are flagged</h2>
 <p>After simulation, every pair of colors is compared in CIELAB. Pairs with a color difference (ΔE76) under 11 are flagged as too similar. That threshold is our practical rule of thumb for small chart elements, not a formal standard; larger areas can get away with less. Make palettes more robust by varying lightness, not just hue, and by adding labels or patterns.</p>
-<p>Try building palettes on the <a href="/color-tools/color-wheel">color wheel</a>, then test them here. Read <a href="/blog/designing-for-color-blindness">designing for color blindness</a>, or take our ${T}.</p>${local}`,
+<p>Try building palettes on the <a href="/color-tools/color-wheel">color wheel</a>, then test them here. Read <a href="/blog/designing-for-color-blindness">designing for color blindness</a>, or take our ${T}. The query “color blind accessibility checker” is this kind of check: pairs that stay distinct, plus labels, not a filter on the visitor.</p>
+<h2>A lens does not repair a palette</h2>
+<p>If two colors collapse in the simulation, fix the palette. Glasses change one wearer’s view and leave everyone else with the original colors. For your own screen, if you have mild to moderate red-green deficiency, an indoor lens is a separate personal choice.</p>
+{{disclosure}}
+{{product:enchroma-eton}}
+${local}`,
     faq: [['What is a color blind safe palette?', 'One where every color stays distinguishable under common color vision deficiencies, usually by combining hue and lightness differences.']],
     related: ['/blog/designing-for-color-blindness', '/color-tools/color-blindness-simulator', '/color-tools/contrast-checker'],
   },
