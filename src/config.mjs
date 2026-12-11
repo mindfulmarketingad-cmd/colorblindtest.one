@@ -8,6 +8,7 @@ export const SITE = {
   adsenseClient: 'ca-pub-9332749804326149',
   amazonTag: 'mindfulmar026-20',
   locale: 'en_US',
+  published: '2026-12-07',
   updated: '2026-12-07',
 };
 export const HUBS = [

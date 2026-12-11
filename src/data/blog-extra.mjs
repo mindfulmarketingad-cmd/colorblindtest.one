@@ -310,6 +310,34 @@ ${CONFUSE_TABLE}
     sources: [['Cleveland Clinic – Color Blind Test (Color Vision Test)', 'https://my.clevelandclinic.org/health/diagnostics/color-blind-test'], ['MedlinePlus – Color vision test', 'https://medlineplus.gov/ency/article/003387.htm'], ['Fanlo Zarazaga, Gutiérrez Vásquez & Pueyo Royo (2019), "Review of the main colour vision clinical assessment tests", Arch Soc Esp Oftalmol', 'https://pubmed.ncbi.nlm.nih.gov/30361001/'], 'cct', 'nei'],
     related: ['/blog/ishihara-test-explained', '/blog/how-does-an-online-color-blind-test-work', '/color-tests/hue-arrangement-test', '/methodology'],
   },
+  {
+    url: '/blog/tetrachromacy', hub: 'blog', kind: 'article', icon: 'anomaloscope', nav: 'Tetrachromacy', published: '2026-12-11', updated: '2026-12-11',
+    h1: 'Tetrachromacy: Four-Cone Color Vision Explained',
+    title: 'Tetrachromacy – Four-Cone Vision and Why No Online Test Can Detect It',
+    description: 'What tetrachromacy is, why it is linked to carriers of red-green color blindness, what the research found, and why a phone or computer screen cannot test for it.',
+    card: 'Four cone types, the carrier connection, and why screen tests for "super vision" do not work.',
+    intro: 'Tetrachromacy means color vision built on four kinds of cone instead of the usual three. It is real in many animals and has been studied in a small number of women, but no online quiz can tell you whether you have it.',
+    body: `<h2>Three cones, three channels</h2>
+<p>Most people are trichromats. The retina has three kinds of cone cell, sensitive to short (S), medium (M) and long (L) wavelengths of light, and every color you see comes from comparing their signals (NEI). That is why a mix of just three primary lights can match almost any color for a typical observer, and why screens, cameras and printers are built around three channels. How the three cones work, and what happens when one is missing or shifted, is covered in <a href="/blog/types-of-color-blindness">types of color blindness</a>.</p>
+<h2>What tetrachromacy means</h2>
+<p>A tetrachromat has four independent color channels, so three primary lights are no longer enough to match every color they see. Many birds, fish and reptiles have four cone types, often including one sensitive to ultraviolet light. In people, the question is whether a fourth cone type can exist and whether the brain can actually use it.</p>
+<h2>The link to color blindness carriers</h2>
+<p>The genes for the L and M cone pigments sit on the X chromosome (MedlinePlus Genetics). A woman who carries an altered L or M gene on one X and a typical gene on the other can, because only one X is active in each cone cell, end up with some cones using the typical pigment and some using the shifted one. In principle that gives her four cone types: S, M, L and the shifted variant. Men have one X chromosome, so this route to a fourth cone type applies to women. Why carriers are common and how the genes pass down is explained in <a href="/blog/can-women-be-color-blind">can women be color blind?</a></p>
+<h2>Four cones is not the same as four-dimensional vision</h2>
+<p>Having a fourth pigment does not guarantee seeing extra colors. The shifted pigment may sit close to a typical one, and the brain must keep its signal separate rather than merging it with the other cones. In a 2010 <em>Journal of Vision</em> study, Jordan, Deeb, Bosten and Mollon tested women who carry genes for anomalous trichromacy using color matches designed to reveal a fourth dimension. Most behaved like trichromats; one woman made matches consistent with functional four-dimensional color vision. The authors' work suggests that strong tetrachromacy, where it exists, is rare.</p>
+<h2>Why no online test can detect it</h2>
+<ul><li><strong>Screens only have three primaries.</strong> Every color on a phone or monitor is a mix of red, green and blue sub-pixels. A tetrachromacy test needs pairs of lights that look identical to a trichromat but different to a tetrachromat, and a three-primary display cannot reliably produce those pairs.</li><li><strong>Screens differ.</strong> Brightness, color settings, night mode and panel type change every image, so "how many bands do you see in this spectrum?" quizzes mostly measure the screen and the viewer's patience, not their cones.</li><li><strong>Labs use special light sources.</strong> Research tests use narrow-band lights and careful color mixing, similar in spirit to the matching done on an anomaloscope. Our <a href="/color-tests/anomaloscope-test">anomaloscope practice test</a> shows how that kind of matching works, but it runs on a normal screen and is a demonstration, not a lab measurement.</li></ul>
+<h2>What our tests can and cannot tell you</h2>
+<p>Our ${T} and the other <a href="/color-tests">color tests</a> screen for missing or weak color channels, such as red-green and blue-yellow color blindness. They cannot measure an extra channel, and a perfect score does not mean you are a tetrachromat. If you are curious because color blindness runs in your family, the practical step is the same as for anyone: take a screening test, and see an eye doctor for a clinical color vision exam.</p>`,
+    faq: [
+      ['Is tetrachromacy real in humans?', 'Research has found at least one woman, among carriers of anomalous trichromacy tested by Jordan and colleagues in 2010, whose color matches fit four-dimensional color vision. Such cases appear to be rare.'],
+      ['Can men be tetrachromats?', 'The known route depends on having two X chromosomes with different L or M pigment genes, which applies to women. Men have one X chromosome.'],
+      ['Can an online test tell me if I am a tetrachromat?', 'No. Phone and computer screens mix only three primary colors, so they cannot show the color pairs a tetrachromacy test needs. Spectrum-counting quizzes measure your screen and settings, not your cones.'],
+      ['Does having a color blind father or son make tetrachromacy more likely?', 'It makes it more likely that a woman carries an altered L or M gene, which is the starting point. Most carriers still see like typical trichromats.'],
+    ],
+    sources: ['jordan', 'medlineCvd', 'nei'],
+    related: ['/blog/can-women-be-color-blind', '/color-tests/anomaloscope-test', '/blog/types-of-color-blindness'],
+  },
 ];
 
 // Extra in-depth sections appended to existing posts (keyed by URL).
@@ -401,7 +429,7 @@ export const DEEP = {
 <h2>Testing women</h2>
 <p>Because it is rarer, color blindness in women is often missed. If you suspect it – especially if your father or brothers are color blind – take the ${T} and the <a href="/color-tests/red-green-test">red-green test</a>, then see an eye doctor. Women and men are affected equally by tritan defects and <a href="/blog/achromatopsia">achromatopsia</a>.</p>
 <h2>What about "tetrachromat" women?</h2>
-<p>Because carriers can have one normal and one shifted L or M gene, some women may have four cone types. In a 2010 <em>Journal of Vision</em> study, Jordan and colleagues tested carriers of anomalous trichromacy and found one woman whose results were consistent with functional four-dimensional color vision. Such cases appear to be rare, and there is no reliable online test for them.</p>
+<p>Because carriers can have one normal and one shifted L or M gene, some women may have four cone types. In a 2010 <em>Journal of Vision</em> study, Jordan and colleagues tested carriers of anomalous trichromacy and found one woman whose results were consistent with functional four-dimensional color vision. Such cases appear to be rare, and there is no reliable online test for them – <a href="/blog/tetrachromacy">tetrachromacy</a> explains why.</p>
 <h2>Signs worth checking</h2>
 <ul><li>A close male relative (father, brother, son) is color blind.</li><li>You have trouble with the same color pairs as red-green color blind men.</li><li>Your color vision has changed – this suggests an acquired cause and needs an eye exam.</li></ul>
 <h2>If you are in the smaller group</h2>

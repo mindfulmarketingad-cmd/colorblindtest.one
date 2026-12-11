@@ -367,10 +367,10 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
     related: ['/color-tests/color-blind-test-for-kids', '/color-blind-glasses/best-color-blind-glasses-for-kids', '/color-tools/contrast-checker'],
   },
   {
-    url: '/blog/can-women-be-color-blind', hub: 'blog', kind: 'article', icon: 'tests', nav: 'Can Women Be Color Blind?',
+    url: '/blog/can-women-be-color-blind', hub: 'blog', kind: 'article', icon: 'tests', nav: 'Can Women Be Color Blind?', updated: '2026-12-11',
     h1: 'Can Women Be Color Blind? Genetics Explained',
-    title: 'Can Women Be Color Blind? Why It Is Rarer in Women',
-    description: 'Yes, women can be color blind – about 1 in 200. Why red-green color blindness is X-linked, what carriers are, and how blue-yellow differs.',
+    title: 'Can Women Be Color Blind? Odds, Carriers and Inheritance',
+    description: 'Yes, about 1 in 200 women are color blind. How X-linked inheritance works, when a daughter can be color blind, what carriers pass to sons, and the tetrachromat question.',
     intro: 'Yes – about 1 in 200 women are color blind. Here is why it is so much rarer than in men.',
     body: `<h2>The X chromosome explains it</h2>
 <p>The genes for the red and green cone pigments sit on the X chromosome. Men have one X; women have two. A man with one altered copy is color blind. A woman usually needs altered copies on both X chromosomes, which is much less likely. That is why Colour Blind Awareness reports about 8% of men but 0.5% of women with red-green deficiency, and why AAO says it is usually passed from mother to son. The survey figures, including Birch’s 2012 review, are collected in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
@@ -380,9 +380,15 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
 <p>Tritan defects involve a gene that is not on the X chromosome, so they affect women and men about equally – though they are rare. Acquired color vision loss also affects both sexes.</p>
 <h2>Check your vision</h2>
 <p>Take our ${T}. If you are a carrier, consider testing your children with the <a href="/color-tests/color-blind-test-for-kids">kids test</a>.</p>`,
-    faq: [['Can a woman be color blind if her father is not?', 'Yes, if both parents pass on an altered gene – for example a carrier mother and a color blind father – or through acquired causes.']],
+    faq: [
+      ['How common is color blindness in women?', 'Colour Blind Awareness reports red-green color vision deficiency in about 0.5% of women (roughly 1 in 200), compared with about 8% of men.'],
+      ['Can a woman be color blind if her father is not?', 'Inherited red-green color blindness usually needs an altered gene from both parents, and a father passes his only X chromosome to every daughter, so this is uncommon. Blue-yellow (tritan) defects and achromatopsia are not X-linked, and color vision can also change because of eye disease or medicines.'],
+      ['If I am a carrier, will my children be color blind?', 'Each son has a 50% chance of being color blind and each daughter a 50% chance of being a carrier. A daughter is color blind only if she also inherits an altered gene from her father.'],
+      ['Do color blind women see the same as color blind men?', 'Yes. The types (protan, deutan, tritan) and severities are the same, and so are the practical options such as labeling, apps and, for some people, color blind glasses.'],
+      ['Can a woman have extra color vision instead?', 'Some carriers may have four cone types, but research has found functional four-color vision only rarely, and no online test can detect it. See <a href="/blog/tetrachromacy">tetrachromacy</a>.'],
+    ],
     sources: ['cba', 'aao', 'nei', 'jordan'],
-    related: ['/blog/how-common-is-color-blindness', '/color-tests/ishihara-test', '/color-blind-glasses'],
+    related: ['/blog/how-common-is-color-blindness', '/blog/tetrachromacy', '/color-tests/ishihara-test', '/color-blind-glasses'],
   },
   {
     url: '/blog/designing-for-color-blindness', hub: 'blog', kind: 'article', icon: 'palette', nav: 'Designing for Color Blindness',
@@ -426,7 +432,7 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
 ];
 
 // Merge: cornerstone first, then posts in a reader-friendly order; deep-dive sections appended before the end.
-const order = ['/blog', '/blog/how-does-an-online-color-blind-test-work', '/blog/types-of-color-blindness', '/blog/red-green-color-blindness', '/blog/deuteranopia', '/blog/protanopia', '/blog/tritanopia-blue-yellow-color-blindness', '/blog/achromatopsia', '/blog/what-causes-color-blindness', '/blog/can-women-be-color-blind', '/blog/color-blind-test-for-kids', '/blog/color-blindness-in-children', '/blog/how-common-is-color-blindness', '/blog/do-color-blind-glasses-work', '/blog/color-blindness-and-driving', '/blog/color-blindness-and-jobs', '/blog/color-blindness-and-gaming', '/blog/living-with-color-blindness', '/blog/ishihara-test-explained', '/blog/color-vision-tests-at-the-eye-doctor', '/blog/is-color-blindness-curable', '/blog/color-blindness-at-school', '/blog/designing-for-color-blindness'];
+const order = ['/blog', '/blog/how-does-an-online-color-blind-test-work', '/blog/types-of-color-blindness', '/blog/red-green-color-blindness', '/blog/deuteranopia', '/blog/protanopia', '/blog/tritanopia-blue-yellow-color-blindness', '/blog/achromatopsia', '/blog/what-causes-color-blindness', '/blog/can-women-be-color-blind', '/blog/tetrachromacy', '/blog/color-blind-test-for-kids', '/blog/color-blindness-in-children', '/blog/how-common-is-color-blindness', '/blog/do-color-blind-glasses-work', '/blog/color-blindness-and-driving', '/blog/color-blindness-and-jobs', '/blog/color-blindness-and-gaming', '/blog/living-with-color-blindness', '/blog/ishihara-test-explained', '/blog/color-vision-tests-at-the-eye-doctor', '/blog/is-color-blindness-curable', '/blog/color-blindness-at-school', '/blog/designing-for-color-blindness'];
 const all = [...basePages, ...newPosts].map((p) => (DEEP[p.url] ? { ...p, body: p.body + '\n' + DEEP[p.url] } : p));
 export const blogPages = order.map((u) => { const p = all.find((x) => x.url === u); if (!p) throw new Error('missing ' + u); return p; });
 if (blogPages.length !== all.length) throw new Error('blog order mismatch');

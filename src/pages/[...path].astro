@@ -33,16 +33,19 @@ const kids = isHub ? childrenOf(p.hub) : [];
 const core = kids.filter((k) => !k.extra), extras = kids.filter((k) => k.extra);
 const related = (p.related || []).map(getPage).filter(Boolean);
 const reviewed = p.updated || SITE.updated;
-const reviewedLabel = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${reviewed}T00:00:00Z`));
+const fmtDate = (d) => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
+const reviewedLabel = fmtDate(reviewed);
+const published = p.published || SITE.published;
+const publishedLabel = published !== reviewed ? fmtDate(published) : null;
 const schema = [pageSchema(p, image), faqSchema(p.faq), p.schemaExtra].filter(Boolean);
 ---
-<Base title={p.title} description={p.description} breadcrumbs={crumbs} schema={schema} scripts={p.scripts} type={isArticle ? 'article' : 'website'} published={isArticle ? '2026-12-07' : undefined} modified={isArticle ? (p.updated || SITE.updated) : undefined} image={image}>
+<Base title={p.title} description={p.description} breadcrumbs={crumbs} schema={schema} scripts={p.scripts} type={isArticle ? 'article' : 'website'} published={isArticle ? published : undefined} modified={isArticle ? (p.updated || SITE.updated) : undefined} image={image}>
   <article class={`page page-${p.kind}`}>
     <header class="wrap page-head">
       <p class="eyebrow">{hub ? hub.name : 'ColorBlindTest.one'}</p>
       <h1>{p.h1}</h1>
       {p.intro && <p class="lede">{p.intro}</p>}
-      {(isArticle || isSet) && <p class="byline small">By <a href="/author/david-f">David F.</a> · Last reviewed {reviewedLabel}{p.sources ? ' · Sources cited below' : ''} · <a href="/editorial-policy">Editorial policy</a></p>}
+      {(isArticle || isSet) && <p class="byline small">By <a href="/author/david-f">David F.</a> · {publishedLabel && <>Published <time datetime={published}>{publishedLabel}</time> · </>}Last reviewed <time datetime={reviewed}>{reviewedLabel}</time>{p.sources ? ' · Sources cited below' : ''} · <a href="/editorial-policy">Editorial policy</a></p>}
       {(p.kind === 'test' || p.kind === 'tool') && <p class="byline small">Built by <a href="/author/david-f">David F.</a> · Last reviewed {reviewedLabel} · <a href="/methodology">How our tests work</a></p>}
     </header>
     {interactive && <section class="wrap widget" aria-label={p.nav || p.h1} set:html={p.widget} />}
