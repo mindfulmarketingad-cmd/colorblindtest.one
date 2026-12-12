@@ -1,4 +1,76 @@
+import { hexToRgb, rgbToHex, simulateRgb, deltaE, contrastRatio } from '../../public/js/cvd.mjs';
+
 const T = '<a href="/">color blind test</a>';
+
+// ---- Color blind safe palettes reference (/color-tools/color-blind-safe-palettes) ----------
+// Hex codes as published by the palette authors (see PAL_SRC). Measurements below are computed
+// at build time with the same code as the palette checker: Machado et al. (2009) full dichromacy
+// simulation, then the smallest CIE76 color difference between any two colors in the palette.
+const PAL_SRC = {
+  okabe: ['Okabe & Ito – Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people', 'https://jfly.uni-koeln.de/color/'],
+  okabeHex: ['Wilke – colorblindr R package, palette_OkabeIto (hex values of the Okabe-Ito palette)', 'https://rdrr.io/github/clauswilke/colorblindr/src/R/palettes.R'],
+  tol: ['Paul Tol – Colour schemes and templates (SRON technical note)', 'https://personal.sron.nl/~pault/'],
+  mpl: ['Matplotlib – Choosing colormaps (tab10 and other built-in colormaps)', 'https://matplotlib.org/stable/users/explain/colors/colormaps.html'],
+  machado: ['Machado, Oliveira & Fernandes (2009), "A Physiologically-based Model for Simulation of Color Vision Deficiency", IEEE TVCG', 'https://doi.org/10.1109/TVCG.2009.113'],
+  nunez: ['Nuñez, Anderton & Renslow (2018), "Optimizing colormaps with consideration for color vision deficiency to enable accurate interpretation of scientific data", PLOS ONE', 'https://doi.org/10.1371/journal.pone.0199239'],
+};
+const SAFE_PALETTES = [
+  { id: 'okabe-ito', name: 'Okabe-Ito (Color Universal Design)', by: 'Masataka Okabe and Kei Ito', use: 'A widely used color blind friendly palette for charts and figures. Eight colors, including black.',
+    colors: [['Orange', '#E69F00'], ['Sky blue', '#56B4E9'], ['Bluish green', '#009E73'], ['Yellow', '#F0E442'], ['Blue', '#0072B2'], ['Vermilion', '#D55E00'], ['Reddish purple', '#CC79A7'], ['Black', '#000000']] },
+  { id: 'tol-bright', name: 'Paul Tol bright', by: 'Paul Tol (SRON)', use: 'Tol\'s general-purpose qualitative scheme for lines and markers. Seven colors including grey.',
+    colors: [['Blue', '#4477AA'], ['Cyan', '#66CCEE'], ['Green', '#228833'], ['Yellow', '#CCBB44'], ['Red', '#EE6677'], ['Purple', '#AA3377'], ['Grey', '#BBBBBB']] },
+  { id: 'tol-high-contrast', name: 'Paul Tol high-contrast', by: 'Paul Tol (SRON)', use: 'Three colors plus white and black with large lightness steps, for when only a few categories are needed or a chart may be printed in greyscale.',
+    colors: [['White', '#FFFFFF'], ['Yellow', '#DDAA33'], ['Red', '#BB5566'], ['Blue', '#004488'], ['Black', '#000000']] },
+  { id: 'tol-vibrant', name: 'Paul Tol vibrant', by: 'Paul Tol (SRON)', use: 'An alternative to the bright scheme with stronger colors. Seven colors including grey.',
+    colors: [['Orange', '#EE7733'], ['Blue', '#0077BB'], ['Cyan', '#33BBEE'], ['Magenta', '#EE3377'], ['Red', '#CC3311'], ['Teal', '#009988'], ['Grey', '#BBBBBB']] },
+  { id: 'tol-muted', name: 'Paul Tol muted', by: 'Paul Tol (SRON)', use: 'Nine softer colors for charts that need more categories. Tol suggests pale grey (#DDDDDD) for missing data.',
+    colors: [['Rose', '#CC6677'], ['Indigo', '#332288'], ['Sand', '#DDCC77'], ['Green', '#117733'], ['Cyan', '#88CCEE'], ['Wine', '#882255'], ['Teal', '#44AA99'], ['Olive', '#999933'], ['Purple', '#AA4499']] },
+  { id: 'tol-light', name: 'Paul Tol light', by: 'Paul Tol (SRON)', use: 'Nine pale colors for filling areas that carry text labels, such as table cells or map regions, rather than for thin lines.',
+    colors: [['Light blue', '#77AADD'], ['Orange', '#EE8866'], ['Light yellow', '#EEDD88'], ['Pink', '#FFAABB'], ['Light cyan', '#99DDFF'], ['Mint', '#44BB99'], ['Pear', '#BBCC33'], ['Olive', '#AAAA00'], ['Pale grey', '#DDDDDD']] },
+];
+const BASELINE = { id: 'tab10', name: 'Matplotlib tab10 (a common default, for comparison)', use: 'The default color cycle in Matplotlib, included as a baseline. It is not one of the color blind safe palettes above.', colors: [['Blue', '#1F77B4'], ['Orange', '#FF7F0E'], ['Green', '#2CA02C'], ['Red', '#D62728'], ['Purple', '#9467BD'], ['Brown', '#8C564B'], ['Pink', '#E377C2'], ['Grey', '#7F7F7F'], ['Olive', '#BCBD22'], ['Cyan', '#17BECF']] };
+const SIM = [['normal', 'Typical'], ['protan', 'Protanopia'], ['deutan', 'Deuteranopia'], ['tritan', 'Tritanopia']];
+const minPair = (pal, type) => {
+  const rgb = pal.colors.map(([n, h]) => [n, type === 'normal' ? hexToRgb(h) : simulateRgb(hexToRgb(h), type)]);
+  let best = [Infinity, '', ''];
+  for (let i = 0; i < rgb.length; i++) for (let j = i + 1; j < rgb.length; j++) { const d = deltaE(rgb[i][1], rgb[j][1]); if (d < best[0]) best = [d, rgb[i][0], rgb[j][0]]; }
+  return best;
+};
+const ink = (rgb) => (contrastRatio(rgb, [0, 0, 0]) > contrastRatio(rgb, [255, 255, 255]) ? '#000' : '#fff');
+const swatchRow = (pal, type) => `<div class="swatches">${pal.colors.map(([n, h]) => { const c = type === 'normal' ? hexToRgb(h) : simulateRgb(hexToRgb(h), type); return `<span style="background:${rgbToHex(c)};color:${ink(c)}" title="${n}">${type === 'normal' ? h : '&nbsp;'}</span>`; }).join('')}</div>`;
+const checkerLink = (pal) => `/color-tools/color-blind-palette-checker?colors=${pal.colors.map(([, h]) => h.slice(1)).join(',')}`;
+const fmt = (d) => d.toFixed(1);
+const HC_GREY = minPair(SAFE_PALETTES[2], 'achroma')[0];
+const PAL_ROWS = [...SAFE_PALETTES, BASELINE].map((p) => ({ p, worst: SIM.slice(1).map(([t]) => minPair(p, t)) }));
+const PALETTE_WIDGET = `<div class="t-card"><h2>How far apart each palette stays</h2>
+<p class="small">Smallest color difference (CIE76 ΔE) between any two colors in the palette, after simulating full dichromacy. Higher is better; our <a href="/color-tools/color-blind-palette-checker">palette checker</a> flags pairs under 11.</p>
+<table class="tbl"><thead><tr><th>Palette</th><th>Colors</th><th>Protanopia</th><th>Deuteranopia</th><th>Tritanopia</th></tr></thead><tbody>
+${PAL_ROWS.map(({ p, worst }) => `<tr><th scope="row"><a href="#${p.id}">${p.name}</a></th><td>${p.colors.length}</td>${worst.map(([d]) => `<td${d < 11 ? ' class="fail"' : ''}>${fmt(d)}</td>`).join('')}</tr>`).join('')}
+</tbody></table>
+<p class="small muted">Measured on December 12, 2026 with the Machado, Oliveira and Fernandes (2009) simulation used across this site. Real color vision varies, and milder anomalous trichromacy keeps colors further apart than these full-dichromacy figures.</p></div>`;
+const palSection = ({ p, worst }) => {
+  const hexes = p.colors.map(([, h]) => h).join(', ');
+  const tight = SIM.slice(1).map(([t, l], i) => [l, worst[i]]).sort((a, b) => a[1][0] - b[1][0])[0];
+  return `<h2 id="${p.id}">${p.name}</h2>
+<p>${p.use ? `${p.use} ` : ''}${p.by ? `Published by ${p.by}.` : ''}</p>
+<table class="tbl pal-tbl"><tbody>${SIM.map(([t, l]) => `<tr><th scope="row">${l}</th><td>${swatchRow(p, t)}</td></tr>`).join('')}</tbody></table>
+<p class="small"><strong>Hex codes:</strong> <code>${hexes}</code></p>
+<p class="small"><strong>Closest pair:</strong> ${tight[1][1].toLowerCase()} and ${tight[1][2].toLowerCase()} under ${tight[0].toLowerCase()} (ΔE ${fmt(tight[1][0])}).</p>
+<p class="tool-row"><button class="btn btn-outline" type="button" data-copy="${hexes}">Copy hex codes</button> <a class="btn btn-outline" href="${checkerLink(p)}">Check this palette</a></p>`;
+};
+const PALETTE_BODY = `<h2>Summary</h2>
+<ul><li><strong>Best all-round choice:</strong> Okabe-Ito or Tol bright. Neither has two colors closer than ΔE ${fmt(Math.min(...PAL_ROWS.slice(0, 2).flatMap((r) => r.worst.map((w) => w[0]))))} in any of the three simulations.</li>
+<li><strong>Fewest colors, most contrast:</strong> Tol high-contrast. Its colors stay at least ΔE ${fmt(HC_GREY)} apart even in our greyscale simulation, so it also survives black-and-white printing.</li>
+<li><strong>Many categories:</strong> Tol muted, with nine colors.</li>
+<li><strong>Backgrounds and cells:</strong> Tol light, which has the closest pairs of the six and works best with text labels.</li>
+<li><strong>For comparison:</strong> the common default tab10 palette has pairs that drop to ΔE ${fmt(PAL_ROWS.at(-1).worst[0][0])} under protanopia and ${fmt(PAL_ROWS.at(-1).worst[1][0])} under deuteranopia, which is why red-green color blind readers struggle with many default charts.</li></ul>
+<p>Swatches below show each palette as it looks to typical vision and, approximately, with protanopia, deuteranopia and tritanopia, using the same simulation as our <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>.</p>
+${PAL_ROWS.map(palSection).join('\n')}
+<h2>How to use these palettes well</h2>
+<ul><li><strong>Still label everything.</strong> WCAG 2.2 asks that color is not the only way information is shown. Direct labels, markers and line styles help everyone; see <a href="/blog/designing-for-color-blindness">designing for color blindness</a>.</li><li><strong>Use as few colors as you can.</strong> Every palette here gets harder to read as you add categories. Group or label small series instead of giving each one its own color.</li><li><strong>Check text contrast separately.</strong> A palette that stays distinct for color blind viewers can still fail contrast for text. Use the <a href="/color-tools/contrast-checker">contrast checker</a>.</li><li><strong>For heat maps, use a sequential map.</strong> These are categorical palettes. For continuous data, a colormap that steps evenly in lightness, such as cividis (designed by Nuñez, Anderton and Renslow for viewers with and without color vision deficiency) or viridis, works better than a rainbow.</li></ul>
+<h2>How we measured</h2>
+<p>For each palette we converted every color with the Machado, Oliveira and Fernandes (2009) model for full protanopia, deuteranopia and tritanopia, then measured the CIE76 color difference (ΔE) between every pair of colors and kept the smallest. Our checker uses 11 as a practical floor for small chart elements; that is our rule of thumb, not a formal standard. Numbers are rounded to one decimal place and recalculated whenever this page is rebuilt. You can reproduce any row in our <a href="/color-tools/color-blind-palette-checker">palette checker</a>. To cite this page, link to it by name.</p>
+<p>Not sure how you see these colors yourself? Take our free ${T}.</p>`;
 const local = '<p class="note">Everything runs in your browser. Images and colors you use are never uploaded.</p>';
 
 export const toolPages = [
@@ -122,12 +194,14 @@ ${local}`,
     url: '/color-tools/color-blind-palette-checker', hub: 'tools', kind: 'tool', icon: 'palette', nav: 'Color Blind Palette Checker', extra: true,
     h1: 'Color Blind Safe Palette Checker',
     title: 'Color Blind Palette Checker – Is Your Palette Color Blind Safe?',
-    description: 'Paste up to 8 hex colors to see your palette with protanopia, deuteranopia, tritanopia and achromatopsia, with too-similar pairs flagged.',
+    description: 'Paste up to 10 hex colors to see your palette with protanopia, deuteranopia, tritanopia and achromatopsia, with too-similar pairs flagged and a link you can share.',
     card: 'Paste a palette and see which colors collapse for color blind viewers.',
-    intro: 'Paste a palette of 2–8 colors. We simulate each type of color blindness and flag pairs that become hard to tell apart.',
+    intro: 'Paste a palette of 2–10 colors. We simulate each type of color blindness and flag pairs that become hard to tell apart. Copy the link to share the result.',
     widget: '<div class="tool-mount" data-tool="palette"></div>', scripts: ['/js/tools.mjs'],
     body: `<h2>How pairs are flagged</h2>
 <p>After simulation, every pair of colors is compared in CIELAB. Pairs with a color difference (ΔE76) under 11 are flagged as too similar. That threshold is our practical rule of thumb for small chart elements, not a formal standard; larger areas can get away with less. Make palettes more robust by varying lightness, not just hue, and by adding labels or patterns.</p>
+<h2>Share a palette check</h2>
+<p>After you check a palette, the page address updates to include its colors, for example <code>?colors=E69F00,56B4E9,009E73</code>. Use <strong>Copy link to this palette</strong> to send a teammate or client the exact check, or link to it from a style guide. Need a starting point? Our <a href="/color-tools/color-blind-safe-palettes">color blind safe palettes</a> page lists six published palettes with hex codes and a one-click check for each.</p>
 <p>Try building palettes on the <a href="/color-tools/color-wheel">color wheel</a>, then test them here. Read <a href="/blog/designing-for-color-blindness">designing for color blindness</a>, or take our ${T}. The query “color blind accessibility checker” is this kind of check: pairs that stay distinct, plus labels, not a filter on the visitor.</p>
 <h2>A lens does not repair a palette</h2>
 <p>If two colors collapse in the simulation, fix the palette. Glasses change one wearer’s view and leave everyone else with the original colors. For your own screen, if you have mild to moderate red-green deficiency, an indoor lens is a separate personal choice.</p>
@@ -136,6 +210,23 @@ ${local}`,
 ${local}`,
     faq: [['What is a color blind safe palette?', 'One where every color stays distinguishable under common color vision deficiencies, usually by combining hue and lightness differences.']],
     related: ['/blog/designing-for-color-blindness', '/color-tools/color-blindness-simulator', '/color-tools/contrast-checker'],
+  },
+  {
+    url: '/color-tools/color-blind-safe-palettes', hub: 'tools', kind: 'tool', icon: 'palette', nav: 'Color Blind Safe Palettes', updated: '2026-12-12',
+    h1: 'Color Blind Safe Palettes: 6 Tested Palettes With Hex Codes',
+    title: 'Color Blind Safe Palettes – 6 Tested Color Palettes With Hex Codes',
+    description: 'Six published color blind friendly palettes (Okabe-Ito and Paul Tol) with hex codes, simulated protan, deutan and tritan views, and how far apart each palette stays.',
+    card: 'Okabe-Ito and Paul Tol palettes with hex codes, tested under color blindness simulation.',
+    intro: 'Six published palettes designed for color vision deficiency, with copy-ready hex codes. We ran each one through the same simulation as our palette checker and measured how close its two most similar colors get. For red-green color blindness, all six keep their colors far more distinct than a common default chart palette.',
+    widget: PALETTE_WIDGET, scripts: ['/js/tools.mjs'],
+    body: PALETTE_BODY,
+    faq: [
+      ['What is the best color blind friendly palette?', 'For most charts, the Okabe-Ito palette or Paul Tol\'s bright palette. Both were designed for color vision deficiency, and in our simulation neither has two colors closer than a ΔE of about 13. Use Tol\'s high-contrast palette when you need only three colors or the chart may be printed in greyscale.'],
+      ['What are the Okabe-Ito hex codes?', 'Orange #E69F00, sky blue #56B4E9, bluish green #009E73, yellow #F0E442, blue #0072B2, vermilion #D55E00, reddish purple #CC79A7 and black #000000. Some software packages use grey #999999 in place of black.'],
+      ['Are these palettes safe for every type of color blindness?', 'They are designed for the common red-green types and also hold up in our blue-yellow (tritan) simulation, but no palette works for total color blindness, where only lightness is left. Always add labels, patterns or direct annotations.'],
+    ],
+    sources: [PAL_SRC.okabe, PAL_SRC.okabeHex, PAL_SRC.tol, PAL_SRC.mpl, PAL_SRC.machado, PAL_SRC.nunez],
+    related: ['/color-tools/color-blind-palette-checker', '/blog/designing-for-color-blindness', '/color-tools/color-blindness-simulator'],
   },
   {
     url: '/color-tools/hex-to-rgb', hub: 'tools', kind: 'tool', icon: 'hex', nav: 'HEX to RGB Converter', extra: true,

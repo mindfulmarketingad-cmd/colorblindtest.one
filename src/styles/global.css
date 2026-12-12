@@ -262,6 +262,7 @@ input[type=range] { width: 160px; accent-color: #000; min-height: 44px; }
 .c-sw { padding: 18px 10px; border-radius: 8px; border: 1px solid var(--line); font-weight: 700; font-size: 1.2rem; text-align: center; }
 .pass { font-weight: 700; } .pass::before { content: '✓ '; } .fail { font-weight: 700; text-decoration: underline; } .fail::before { content: '✗ '; }
 .swatches { display: flex; flex-wrap: wrap; gap: 4px; }
+.pal-tbl .swatches span { min-width: 6.6em; }
 .swatches span { min-width: 44px; min-height: 36px; padding: 6px 8px; border-radius: 6px; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #ccc; font-family: ui-monospace, monospace; }
 .n-main { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
 .n-sw { width: 96px; height: 96px; border-radius: 12px; border: 2px solid var(--ink); flex: 0 0 auto; }

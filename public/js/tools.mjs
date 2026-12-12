@@ -97,16 +97,24 @@ function contrast(root) {
 
 // ---- Palette checker ------------------------------------------------------------------
 function palette(root) {
-  const start = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b'];
+  // A palette can be shared or linked as ?colors=E69F00,56B4E9,... (2-10 hex codes, # optional).
+  const fromUrl = (new URLSearchParams(location.search).get('colors') || '').split(/[\s,;]+/).filter((h) => hexToRgb(h)).slice(0, 10);
+  const start = fromUrl.length >= 2 ? fromUrl.map((h) => rgbToHex(hexToRgb(h))) : ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b'];
   root.innerHTML = `
     <div class="t-card">
-      <label for="pal-in">Enter 2–8 hex colors, separated by spaces or commas</label>
-      <div class="tool-row"><input id="pal-in" class="wide" value="${start.join(', ')}"> <button class="btn btn-primary" type="button">Check palette</button></div>
+      <label for="pal-in">Enter 2–10 hex colors, separated by spaces or commas</label>
+      <div class="tool-row"><input id="pal-in" class="wide" value="${start.join(', ')}"> <button class="btn btn-primary" type="button">Check palette</button> <button class="btn btn-outline p-share" type="button">Copy link to this palette</button></div>
+      <p class="muted small p-msg" aria-live="polite"></p>
       <div class="p-out" aria-live="polite"></div>
     </div>`;
-  function run() {
-    const cols = $(root, 'input').value.split(/[\s,;]+/).map(hexToRgb).filter(Boolean).slice(0, 8);
+  let current = [], touched = fromUrl.length >= 2;
+  function run(e) {
+    if (e) touched = true;
+    const cols = $(root, 'input').value.split(/[\s,;]+/).map(hexToRgb).filter(Boolean).slice(0, 10);
+    current = cols;
     if (cols.length < 2) { $(root, '.p-out').innerHTML = '<p class="fail">Enter at least two valid hex colors, like #1f77b4.</p>'; return; }
+    const q = cols.map((c) => rgbToHex(c).slice(1)).join(',');
+    if (touched) history.replaceState(null, '', `${location.pathname}?colors=${q}${location.hash}`);
     const rows = [['normal', 'Typical vision'], ...TYPES].map(([k, l]) => {
       const s = cols.map((c) => (k === 'normal' ? c : simulateRgb(c, k)));
       const bad = [];
@@ -116,8 +124,23 @@ function palette(root) {
     $(root, '.p-out').innerHTML = `<table class="tbl"><thead><tr><th>Vision</th><th>Palette</th><th>Check (ΔE &lt; 11)</th></tr></thead><tbody>${rows}</tbody></table>`;
   }
   $(root, 'button').addEventListener('click', run); $(root, 'input').addEventListener('change', run);
+  $(root, '.p-share').addEventListener('click', async () => {
+    run(true);
+    const msg = $(root, '.p-msg');
+    if (current.length < 2) return;
+    try { await navigator.clipboard.writeText(location.href); msg.textContent = 'Link copied. Anyone who opens it sees this palette checked.'; }
+    catch { msg.textContent = `Copy this link: ${location.href}`; }
+  });
   run();
 }
+
+// ---- Copy buttons (palette reference pages) ---------------------------------------------
+document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+  const label = b.textContent;
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied'; }
+  catch { window.prompt('Copy these values:', b.dataset.copy); }
+  setTimeout(() => { b.textContent = label; }, 1500);
+}));
 
 // ---- Color name finder ----------------------------------------------------------------
 function namer(root) {

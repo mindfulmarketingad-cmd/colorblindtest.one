@@ -309,24 +309,39 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
     related: ['/color-tests/color-vision-test-for-jobs', '/color-tests/farnsworth-lantern-test', '/color-tools/color-picker'],
   },
   {
-    url: '/blog/ishihara-test-explained', hub: 'blog', kind: 'article', icon: 'ishihara', nav: 'The Ishihara Test Explained',
-    h1: 'The Ishihara Test Explained: History, Plates and Scoring',
-    title: 'Ishihara Test Explained – How the Color Blind Plates Work',
-    description: 'How the Ishihara color blindness test works: its 1917 origin, plate types, why numbers vanish for color blind people, scoring, and its limits.',
-    intro: 'The Ishihara plates are the most recognizable eye test after the letter chart. Here is how they work and what they can and cannot tell you.',
-    body: `<h2>A brief history</h2>
-<p>Dr. Shinobu Ishihara, a Japanese ophthalmologist, published his plates in 1917. Versions with 14, 24 and 38 plates are used today in clinics, schools and workplace screening.</p>
-<h2>Plate types</h2>
-<ul><li><strong>Demonstration plate:</strong> readable by everyone; checks that you understand the task.</li><li><strong>Transformation plates:</strong> people with typical vision see one number, color blind people see a different one.</li><li><strong>Vanishing plates:</strong> the number disappears for color blind people.</li><li><strong>Hidden-digit plates:</strong> a number visible mainly to color blind people.</li><li><strong>Classification plates:</strong> help separate protan from deutan.</li></ul>
+    url: '/blog/ishihara-test-explained', hub: 'blog', kind: 'article', icon: 'ishihara', nav: 'The Ishihara Test Explained', updated: '2026-12-12',
+    h1: 'The Ishihara Test Explained: Plates, Scoring and Limits',
+    title: 'Ishihara Test Explained – How the Plates Work and How They Are Scored',
+    description: 'What the Ishihara color blindness test is, how it is given, the five plate types, how scores are read, why numbers vanish, what it misses and how to try it online.',
+    intro: 'The Ishihara test is the dotted-number color vision test most people know from school or a work medical. It is a fast screen for red-green color blindness. Here is how it is given, how it is scored and what it cannot tell you.',
+    body: `<h2>What the Ishihara test is</h2>
+<p>The Ishihara test is a book of plates made of colored dots. Each plate hides a number or a winding line in dots of one color among background dots of another. People with typical color vision read the figure; people with red-green color blindness read a different number or nothing at all. Japanese ophthalmologist Shinobu Ishihara first published the plates in 1917, and editions with 14, 24 and 38 plates are still used in clinics, schools and workplace screening.</p>
+<h2>How the test is given</h2>
+<p>The test is meant to be done in a fixed way, because lighting and timing change the result. The instructions that come with the 14-plate edition say:</p>
+<ul><li><strong>Light:</strong> a room lit adequately by daylight. Direct sunlight or electric light can change how the plate colors look.</li><li><strong>Distance:</strong> plates held about 75 cm (around 30 inches) from the eyes.</li><li><strong>Time:</strong> an answer for each plate without more than about three seconds' delay.</li></ul>
+<p>Wear your usual glasses or contact lenses, but not tinted or color-enhancing lenses. Answer with your first impression.</p>
+<h2>The five plate types</h2>
+<ul><li><strong>Demonstration plate:</strong> readable by almost everyone; it checks that you understand the task.</li><li><strong>Transformation plates:</strong> typical and red-green deficient viewers read different numbers.</li><li><strong>Vanishing plates:</strong> a number visible to typical vision disappears for red-green deficiency.</li><li><strong>Hidden-digit plates:</strong> a number seen mainly by people with red-green deficiency.</li><li><strong>Classification plates:</strong> help separate protan (red-weak) from deutan (green-weak) types. Some plates ask you to trace a winding line instead of reading a number.</li></ul>
+<h2>How the Ishihara test is scored</h2>
+<p>Scoring counts how many of the screening plates you read the way a person with typical color vision would. The 14-plate edition's instructions give this rule:</p>
+<table class="tbl"><thead><tr><th>Plates read normally (14-plate edition)</th><th>How it is read</th></tr></thead><tbody>
+<tr><td>10 or more</td><td>Color vision regarded as normal</td></tr>
+<tr><td>8 or 9</td><td>Rare; other tests, such as an anomaloscope, are needed</td></tr>
+<tr><td>7 or fewer</td><td>Color vision regarded as deficient</td></tr></tbody></table>
+<p>Longer editions use the same idea with more plates and their own cut-offs. A plate score tells you whether a red-green deficiency is likely and, from the classification plates, whether it looks protan or deutan. It does not grade severity well; that needs an anomaloscope or an arrangement test. See <a href="/blog/color-vision-tests-at-the-eye-doctor">color vision tests at the eye doctor</a>.</p>
 <h2>Why the numbers vanish</h2>
-<p>The figure and background dots are chosen so that, for a person missing one cone type, they fall on the same confusion line and look identical. Random dot sizes and lightness stop you finding the figure by outline or brightness. Our guide <a href="/blog/how-does-an-online-color-blind-test-work">how does an online color blind test work?</a> explains the color science with diagrams.</p>
-<h2>Limits</h2>
-<p>The Ishihara test screens for red-green deficiency only. Colour Blind Awareness stresses it cannot diagnose blue-yellow or greyscale vision, and that people diagnosed only with Ishihara plates should seek a second opinion if told they are "totally" color blind.</p>
-<h2>Try it</h2>
-<p>Our <a href="/color-tests/ishihara-test">Ishihara test</a> uses original plates and adds tritan plates. Or take the main ${T} on our homepage.</p>`,
-    faq: [['Can you cheat the Ishihara test?', 'Not reliably, and there is no point: the goal is to understand your vision so you can adapt or get support.']],
-    sources: ['cbaTypes', 'aao', 'nei'],
-    related: ['/color-tests/ishihara-test', '/color-blind-glasses/best-glasses-for-red-green-color-blindness', '/color-tools/color-blindness-simulator'],
+<p>The figure and background dots are chosen so that, for a person missing or weak in one cone type, both sets fall on the same confusion line and look like the same color. Random dot sizes and lightness stop you finding the figure by its outline or brightness. Our guide <a href="/blog/how-does-an-online-color-blind-test-work">how does an online color blind test work?</a> explains the color science with diagrams.</p>
+<h2>What the Ishihara test cannot tell you</h2>
+<ul><li><strong>Blue-yellow color blindness.</strong> The plates are designed for red-green deficiency; the instructions say they are not designed to diagnose blue-yellow (tritan) defects. See <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia</a>.</li><li><strong>Severity.</strong> Mild and strong deficiencies can fail the same plates. The most common type, <a href="/blog/deuteranomaly">deuteranomaly</a>, ranges from barely noticeable to strong.</li><li><strong>Total color blindness.</strong> Colour Blind Awareness notes that people diagnosed only with plates are sometimes wrongly told they are "totally" color blind; a full exam can clarify this. See <a href="/blog/achromatopsia">achromatopsia</a>.</li><li><strong>Acquired changes.</strong> A new difficulty with colors, or a difference between the eyes, needs an eye exam rather than a repeat of the plates (National Eye Institute).</li></ul>`,
+    faq: [
+      ['What does the Ishihara test check for?', 'Red-green color blindness: protan (red-weak) and deutan (green-weak) types. It is not designed to diagnose blue-yellow (tritan) color blindness.'],
+      ['How many plates are in the Ishihara test?', 'Editions with 14, 24 and 38 plates are in use. Shorter editions are quicker screens; the 38-plate edition has more plates of each type.'],
+      ['What is a passing score on the Ishihara test?', 'For the 14-plate edition, the instructions regard reading 10 or more plates normally as normal color vision and 7 or fewer as deficient. Other editions have their own cut-offs, and some jobs set their own standards.'],
+      ['Is an online Ishihara test accurate?', 'It is a useful screen, but screens and room lighting vary, so it cannot be calibrated like printed plates under daylight. Confirm any result with an eye doctor.'],
+      ['Can you cheat the Ishihara test?', 'Not reliably, and there is no point: the goal is to understand your vision so you can adapt or get support. Glasses that change colors are not allowed in clinical or job testing.'],
+    ],
+    sources: [['Ishihara, Tests for Colour-Blindness: instructions for the 14-plate edition (copy hosted by Stanford VISTA Lab)', 'https://web.stanford.edu/group/vista/wikiupload/0/0a/Ishihara.14.Plate.Instructions.pdf'], 'cbaTypes', 'aao', 'nei'],
+    related: ['/color-tests/ishihara-test', '/blog/color-vision-tests-at-the-eye-doctor', '/blog/deuteranomaly', '/color-tools/color-blindness-simulator'],
   },
   {
     url: '/blog/tritanopia-blue-yellow-color-blindness', hub: 'blog', kind: 'article', icon: 'blueyellow', nav: 'Tritanopia (Blue-Yellow)',
@@ -432,7 +447,7 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
 ];
 
 // Merge: cornerstone first, then posts in a reader-friendly order; deep-dive sections appended before the end.
-const order = ['/blog', '/blog/how-does-an-online-color-blind-test-work', '/blog/types-of-color-blindness', '/blog/red-green-color-blindness', '/blog/deuteranopia', '/blog/protanopia', '/blog/tritanopia-blue-yellow-color-blindness', '/blog/achromatopsia', '/blog/what-causes-color-blindness', '/blog/can-women-be-color-blind', '/blog/tetrachromacy', '/blog/color-blind-test-for-kids', '/blog/color-blindness-in-children', '/blog/how-common-is-color-blindness', '/blog/do-color-blind-glasses-work', '/blog/color-blindness-and-driving', '/blog/color-blindness-and-jobs', '/blog/color-blindness-and-gaming', '/blog/living-with-color-blindness', '/blog/ishihara-test-explained', '/blog/color-vision-tests-at-the-eye-doctor', '/blog/is-color-blindness-curable', '/blog/color-blindness-at-school', '/blog/designing-for-color-blindness'];
+const order = ['/blog', '/blog/how-does-an-online-color-blind-test-work', '/blog/types-of-color-blindness', '/blog/red-green-color-blindness', '/blog/deuteranopia', '/blog/deuteranomaly', '/blog/protanopia', '/blog/tritanopia-blue-yellow-color-blindness', '/blog/achromatopsia', '/blog/what-causes-color-blindness', '/blog/can-women-be-color-blind', '/blog/tetrachromacy', '/blog/color-blind-test-for-kids', '/blog/color-blindness-in-children', '/blog/how-common-is-color-blindness', '/blog/do-color-blind-glasses-work', '/blog/color-blindness-and-driving', '/blog/color-blindness-and-jobs', '/blog/color-blindness-and-gaming', '/blog/living-with-color-blindness', '/blog/ishihara-test-explained', '/blog/color-vision-tests-at-the-eye-doctor', '/blog/is-color-blindness-curable', '/blog/color-blindness-at-school', '/blog/designing-for-color-blindness'];
 const all = [...basePages, ...newPosts].map((p) => (DEEP[p.url] ? { ...p, body: p.body + '\n' + DEEP[p.url] } : p));
 export const blogPages = order.map((u) => { const p = all.find((x) => x.url === u); if (!p) throw new Error('missing ' + u); return p; });
 if (blogPages.length !== all.length) throw new Error('blog order mismatch');

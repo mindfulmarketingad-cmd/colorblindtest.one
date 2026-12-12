@@ -98,7 +98,7 @@ ${CONFUSE_TABLE}
 {{product:enchroma-california}}
 {{product:pilestone-tp012}}
 <p>Compare more options in our guide to the <a href="/color-blind-glasses/best-glasses-for-red-green-color-blindness">best glasses for red-green color blindness</a>.</p>`,
-    faq: [['Is red-green color blindness the same as seeing in black and white?', 'No. People with red-green color blindness see many colors; they confuse certain ones. Seeing only in greyscale (achromatopsia) is very rare.'], ['Can red-green color blindness get worse?', 'Inherited red-green color blindness is stable throughout life. A change in color vision suggests another cause and should be checked by an eye doctor.'], ['Which is more common, protan or deutan?', 'Deutan types are more common. Deuteranomaly alone affects about 5% of men, according to Colour Blind Awareness.']],
+    faq: [['Is red-green color blindness the same as seeing in black and white?', 'No. People with red-green color blindness see many colors; they confuse certain ones. Seeing only in greyscale (achromatopsia) is very rare.'], ['Can red-green color blindness get worse?', 'Inherited red-green color blindness is stable throughout life. A change in color vision suggests another cause and should be checked by an eye doctor.'], ['Which is more common, protan or deutan?', 'Deutan types are more common. <a href="/blog/deuteranomaly">Deuteranomaly</a> alone affects about 5% of men, according to Colour Blind Awareness.']],
     sources: ['medlineCvd', 'cbaTypes', 'cba', 'nei'],
     related: ['/color-tests/red-green-test', '/color-blind-glasses/best-glasses-for-red-green-color-blindness', '/color-tools/color-blindness-simulator', '/blog/deuteranopia'],
   },
@@ -110,7 +110,7 @@ ${CONFUSE_TABLE}
     card: 'The most common type of color blindness – what deutans see and what helps.',
     intro: 'Deutan color vision deficiency – deuteranomaly and deuteranopia – is the single most common type of color blindness.',
     body: `<h2>Definitions</h2>
-<p><strong>Deuteranomaly</strong> means your medium-wavelength (M, "green") cones are present but their sensitivity is shifted toward the red cones, so the signals that separate red from green are weaker. <strong>Deuteranopia</strong> means the M cones are missing altogether, leaving two cone types. Both are forms of red-green color blindness and are inherited on the X chromosome.</p>
+<p><strong>Deuteranomaly</strong> means your medium-wavelength (M, "green") cones are present but their sensitivity is shifted toward the red cones, so the signals that separate red from green are weaker. <strong>Deuteranopia</strong> means the M cones are missing altogether, leaving two cone types. Both are forms of red-green color blindness and are inherited on the X chromosome. For the milder, far more common form on its own, with how severity is graded, see our <a href="/blog/deuteranomaly">deuteranomaly guide</a>.</p>
 <h2>How common is it?</h2>
 <p>Colour Blind Awareness estimates that deuteranomaly affects about <strong>5% of men</strong> and deuteranopia about <strong>1% of men</strong>, which makes deutan defects together well over half of all color blindness in men. They are much rarer in women for the reasons explained in <a href="/blog/can-women-be-color-blind">can women be color blind?</a></p>
 <h2>What do deutans see?</h2>
@@ -338,6 +338,50 @@ ${CONFUSE_TABLE}
     sources: ['jordan', 'medlineCvd', 'nei'],
     related: ['/blog/can-women-be-color-blind', '/color-tests/anomaloscope-test', '/blog/types-of-color-blindness'],
   },
+  {
+    url: '/blog/deuteranomaly', hub: 'blog', kind: 'article', icon: 'redgreen', nav: 'Deuteranomaly', published: '2026-12-12', updated: '2026-12-12',
+    h1: 'Deuteranomaly: The Most Common Type of Color Blindness',
+    title: 'Deuteranomaly – Symptoms, Severity, Tests and What Helps',
+    description: 'Deuteranomaly is a green-weak form of red-green color blindness and the most common type. What it looks like, mild to severe, how it is tested, and what helps.',
+    card: 'Green-weak color vision: what changes, how severity is measured, and what actually helps.',
+    intro: 'Deuteranomaly is a green-weak form of red-green color blindness. It is the most common type of color vision deficiency, and it ranges from barely noticeable to almost as strong as having no green cones at all.',
+    body: `<h2>What deuteranomaly is</h2>
+<p>Typical color vision uses three kinds of cone cell, sensitive to short (S), medium (M) and long (L) wavelengths of light. In deuteranomaly all three are present, but the pigment in the M ("green") cones is shifted toward the L ("red") cones. The two cone types then respond more alike, so the signal the brain uses to tell red from green is weaker. People with deuteranomaly are called anomalous trichromats: they still have three cone types, unlike people with <a href="/blog/deuteranopia">deuteranopia</a>, who have no working M cones.</p>
+<p>It is inherited on the X chromosome through the genes for the L and M cone pigments (MedlinePlus Genetics), which is why it is far more common in men. Women are usually carriers; how that works is explained in <a href="/blog/can-women-be-color-blind">can women be color blind?</a></p>
+<h2>How common is it?</h2>
+<p>Colour Blind Awareness estimates that deuteranomaly affects about <strong>5% of men</strong>, compared with about 1% each for deuteranopia, protanopia and protanomaly. By those estimates it is more common than all the other types put together. Figures differ between populations; the survey data are in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
+<h2>What people with deuteranomaly see</h2>
+<p>Deuteranomaly does not remove colors. It makes some of them closer together, mostly along the red-green direction. Typical effects:</p>
+<ul><li>Reds, greens, browns and oranges of similar lightness can look alike, especially in small areas or dim light.</li><li>Greens look less vivid, and yellow-greens can be hard to tell from yellows.</li><li>Pale pinks can look grey, and blue-greens can look grey or blue.</li><li>Purple can look more like blue, because the red part of it is weaker.</li><li>Reds keep close to normal brightness, which separates deutan from protan types, where reds look darker (Colour Blind Awareness).</li></ul>
+<p>Because the change is partial, many people with mild deuteranomaly only find out from a school, job or driving test. To see an approximation, open our <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>, choose "Deuteranopia" and lower the severity slider. The simulator uses the Machado, Oliveira and Fernandes (2009) model, which treats anomalous trichromacy as a partial shift toward dichromacy.</p>
+<h2>Mild, moderate or severe</h2>
+<p>Severity depends on how far the shifted M pigment sits from the L pigment. A small shift leaves most colors intact; a large one behaves almost like deuteranopia. Screening plates mostly give a pass or fail, so clinics that need a grade use other tests:</p>
+<ul><li><strong>Anomaloscope.</strong> You adjust a mix of red and green light until it matches a yellow. People with deuteranomaly set the mix with more green than typical observers do, and the width of the range they accept shows how strong the deficiency is. Our <a href="/color-tests/anomaloscope-test">anomaloscope practice test</a> shows how the match works on a screen.</li><li><strong>Arrangement tests.</strong> The D-15 and 100-hue tests show a pattern of crossings along the deutan axis. Try our <a href="/color-tests/hue-arrangement-test">hue arrangement test</a>.</li><li><strong>Threshold tests.</strong> The Cambridge Colour Test measures how large a color difference you need along each axis. See our <a href="/color-tests/cambridge-color-test">Cambridge-style test</a>.</li></ul>
+<h2>Deuteranomaly vs deuteranopia</h2>
+<table class="tbl"><thead><tr><th></th><th>Deuteranomaly</th><th>Deuteranopia</th></tr></thead><tbody>
+<tr><td>M ("green") cones</td><td>Present but shifted toward L</td><td>Missing or not working</td></tr>
+<tr><td>Cone types in use</td><td>Three (anomalous trichromacy)</td><td>Two (dichromacy)</td></tr>
+<tr><td>Severity</td><td>Mild to severe</td><td>Always strong</td></tr>
+<tr><td>Share of men (Colour Blind Awareness)</td><td>About 5%</td><td>About 1%</td></tr>
+<tr><td>Notch-filter glasses</td><td>Mainly designed for this group</td><td>Usually less benefit</td></tr></tbody></table>
+<h2>How to test for it</h2>
+<p>Start with our free ${T}, which uses deutan plates at four difficulty levels; missing the harder ones fits a mild deficiency, missing all of them a strong one. The <a href="/color-tests/red-green-test">red-green test</a> adds extra plates to separate deutan from protan. Online results depend on your screen, so treat them as screening. An eye doctor can confirm the type and grade with clinical tests; see <a href="/blog/color-vision-tests-at-the-eye-doctor">color vision tests at the eye doctor</a>.</p>
+<h2>Does it change over time?</h2>
+<p>Inherited deuteranomaly is present from birth, affects both eyes equally and stays the same through life. Color vision that changes later, or differs between the eyes, points to another cause and should be checked by an eye doctor (National Eye Institute).</p>
+<h2>What helps</h2>
+<ul><li><strong>Labels over color.</strong> Ask for labels or patterns on charts, maps, wiring and status lights, and use the color-blind mode in games and apps; many have a deuteranomaly or deuteranopia setting.</li><li><strong>A color identifier.</strong> Our <a href="/color-tools/color-picker">color picker</a> names colors from a photo, which helps with clothes, paint and ripe fruit.</li><li><strong>Better light.</strong> Small or dim color patches are the hardest. Good daylight-type lighting helps.</li><li><strong>Glasses, with realistic expectations.</strong> Notch-filter lenses are mainly aimed at anomalous trichromats like people with deuteranomaly. A 2018 study in <em>Optics Express</em> found they did not normalize color vision test results, while a 2020 study in <em>Current Biology</em> found that anomalous trichromats who wore them for some days showed changes in color perception even when tested without them. Read <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a> before buying, and choose the deutan lens and a seller with a return window.</li></ul>
+{{product:enchroma-eton}}
+{{product:pilestone-tp025}}`,
+    faq: [
+      ['Is deuteranomaly the same as being color blind?', 'Yes. It is a form of red-green color blindness, usually mild to moderate, and the most common type of color vision deficiency.'],
+      ['What is the difference between deuteranomaly and deuteranopia?', 'In deuteranomaly the green-sensitive cones are present but shifted toward the red cones, so red-green differences are weaker. In deuteranopia those cones are missing, so the deficiency is always strong.'],
+      ['Can deuteranomaly get worse?', 'Inherited deuteranomaly stays the same through life. A change in color vision suggests another cause and should be checked by an eye doctor.'],
+      ['Can women have deuteranomaly?', 'Yes, but it is much rarer, because the gene is on the X chromosome and a woman needs the altered gene on both X chromosomes to be affected.'],
+      ['Do color blind glasses work for deuteranomaly?', 'They are designed mainly for anomalous trichromats, and some people with deuteranomaly report clearer color differences. Research shows they do not cure it or make people pass clinical color vision tests.'],
+    ],
+    sources: ['cbaTypes', 'medlineCvd', 'nei', 'machado', 'gomez', 'werner'],
+    related: ['/blog/deuteranopia', '/color-tests/red-green-test', '/color-tests/anomaloscope-test', '/color-tools/color-blindness-simulator'],
+  },
 ];
 
 // Extra in-depth sections appended to existing posts (keyed by URL).
@@ -351,7 +395,7 @@ export const DEEP = {
 <h2>Inherited vs acquired</h2>
 <p>Inherited types are present from birth, affect both eyes equally and do not change. Acquired color vision loss – from eye disease, other health conditions, medicines or aging – can affect one eye more than the other and can progress, which is why any change deserves an eye exam (AAO). Read <a href="/blog/what-causes-color-blindness">what causes color blindness</a>.</p>
 <h2>Deep dives by type</h2>
-<ul><li><a href="/blog/red-green-color-blindness">Red-green color blindness</a></li><li><a href="/blog/deuteranopia">Deuteranopia and deuteranomaly</a></li><li><a href="/blog/protanopia">Protanopia and protanomaly</a></li><li><a href="/blog/tritanopia-blue-yellow-color-blindness">Tritanopia</a></li><li><a href="/blog/achromatopsia">Achromatopsia</a></li></ul>
+<ul><li><a href="/blog/red-green-color-blindness">Red-green color blindness</a></li><li><a href="/blog/deuteranopia">Deuteranopia and deuteranomaly</a></li><li><a href="/blog/deuteranomaly">Deuteranomaly, the most common type</a></li><li><a href="/blog/protanopia">Protanopia and protanomaly</a></li><li><a href="/blog/tritanopia-blue-yellow-color-blindness">Tritanopia</a></li><li><a href="/blog/achromatopsia">Achromatopsia</a></li></ul>
 <p>How often each type shows up is a separate question from what it looks like. The survey figures are in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
 <h2>Glasses and the common types</h2>
 <p>The common types are red-green. Some people with mild to moderate deuteranomaly or protanomaly try notch-filter glasses for everyday color. They do nothing for achromatopsia, they are a poor match for tritan defects unless the lens is made for blue-yellow deficiency, and they are not a cure. One outdoor listing we checked:</p>
@@ -397,16 +441,11 @@ export const DEEP = {
 <ul><li>Ask what the job actually requires: naming signal colors, matching paint, reading color-coded wiring or simply reading charts.</li><li>Ask whether reasonable adjustments are possible, such as labelled cables, pattern-coded charts or a colleague double-checking critical color tasks.</li><li>Keep a copy of any clinical color vision report – it is more useful than an online screening result.</li></ul>
 <h2>Plan early</h2>
 <p>What matters most is knowing your type and severity before you invest in training for a regulated job. A quick online screening is a good first step; a clinical color vision exam gives you the documentation employers and regulators ask for.</p>`,
-  '/blog/ishihara-test-explained': `<h2>Why our plates are different</h2>
-<p>We do not reproduce Ishihara's plates. Our ${T} generates new plates in your browser each time, using cone-response math to place the figure on protan, deutan or tritan confusion lines and randomizing dot brightness so outlines cannot be read from shading. Fresh plates also mean you cannot memorize the answers.</p>
+  '/blog/ishihara-test-explained': `<h2>Try an Ishihara-style test online</h2>
+<p>We do not reproduce Ishihara's plates. Our <a href="/color-tests/ishihara-test">Ishihara-style test</a> and the main ${T} generate new plates in your browser each time, using cone-response math to place the figure on protan, deutan or tritan confusion lines and randomizing dot brightness so outlines cannot be read from shading. Fresh plates also mean you cannot memorize the answers, and the tritan plates cover the blue-yellow defects the printed book leaves out.</p>
 <h2>Getting an accurate result online</h2>
 <ul><li>Brightness at 75% or more, night mode and blue-light filters off.</li><li>Good white light in the room; avoid colored bulbs.</li><li>Sit about an arm's length away and answer with your first impression.</li></ul>
-<p>For other approaches, try the <a href="/color-tests/farnsworth-d100-hue-test">D-100 style hue test</a> and the <a href="/color-tests/cambridge-color-test">Cambridge-style test</a>.</p>
-<h2>A short history</h2>
-<p>The plates are named after Japanese ophthalmologist Shinobu Ishihara, who first published them in 1917. They became one of the most widely used color vision screening tests in the world because they are quick and need no special equipment beyond good lighting.</p>
-<h2>Plate types</h2>
-<ul><li><strong>Demonstration plate</strong> – readable by almost everyone; checks that you understand the task.</li><li><strong>Transformation plates</strong> – people with typical and red-green deficient vision read different numbers.</li><li><strong>Vanishing plates</strong> – a number visible to typical vision disappears for red-green deficiency.</li><li><strong>Hidden-digit plates</strong> – a number is seen mainly by people with red-green deficiency.</li><li><strong>Classification plates</strong> – help separate protan from deutan.</li></ul>
-<p>Our own test uses the same principles with original, randomly generated plates: a demonstration plate, then protan, deutan and tritan plates at four difficulty levels. Clinics that need a number for the red-green defect, rather than a pass or fail on plates, use an anomaloscope — see the <a href="/color-tests/anomaloscope-test">anomaloscope practice test</a> and <a href="/blog/how-common-is-color-blindness">how common each type is</a>.</p>
+<p>For other approaches, try the <a href="/color-tests/farnsworth-d100-hue-test">D-100 style hue test</a>, the <a href="/color-tests/cambridge-color-test">Cambridge-style test</a> and the <a href="/color-tests/anomaloscope-test">anomaloscope practice test</a>, which shows how clinics grade severity. How often each type turns up is in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
 <h2>If plates suggest a deficiency</h2>
 <p>The next step is an eye exam, not a purchase. Glasses do not make Ishihara plates readable in any way an examiner will accept. For everyday color, after you know your type, some people with mild to moderate red-green deficiency compare outdoor lenses.</p>
 {{disclosure}}
@@ -440,7 +479,7 @@ export const DEEP = {
 <ol><li>Every color-coded item also has a label, icon, pattern or position cue.</li><li>Text meets WCAG contrast (4.5:1 for normal text) – test with our <a href="/color-tools/contrast-checker">contrast checker</a>.</li><li>Links are underlined or otherwise distinguishable without color.</li><li>Charts use direct labels and distinct line styles.</li><li>Form errors use text and icons, not just red borders.</li><li>Palettes are checked under protan, deutan and tritan simulation with our <a href="/color-tools/color-blind-palette-checker">palette checker</a>.</li></ol>
 <p>Games have their own guidance – see <a href="/blog/color-blindness-and-gaming">color blindness and gaming</a>.</p>
 <h2>Palettes that work</h2>
-<p>Blue and orange stay distinct for most kinds of red-green color blindness, while red and green, green and brown, and blue and purple often do not. Okabe and Ito's Color Universal Design guide offers an eight-color palette (black, orange, sky blue, bluish green, yellow, blue, vermilion and reddish purple) chosen to remain distinguishable for common types of color vision deficiency. Still pair colors with labels – no palette works for everyone, and <a href="/blog/achromatopsia">achromatopsia</a> removes hue entirely.</p>
+<p>Blue and orange stay distinct for most kinds of red-green color blindness, while red and green, green and brown, and blue and purple often do not. Okabe and Ito's Color Universal Design guide offers an eight-color palette (black, orange, sky blue, bluish green, yellow, blue, vermilion and reddish purple) chosen to remain distinguishable for common types of color vision deficiency. We list it with hex codes, alongside five of Paul Tol's palettes and how far apart each stays under simulation, on our <a href="/color-tools/color-blind-safe-palettes">color blind safe palettes</a> page. Still pair colors with labels – no palette works for everyone, and <a href="/blog/achromatopsia">achromatopsia</a> removes hue entirely.</p>
 <h2>Test before you ship</h2>
 <p>Run screenshots through our <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>, print a page in greyscale, and ask a color blind colleague to try the key task. If they can complete it, you are in good shape. Prevalence by group, which is why this is ordinary rather than an edge case, is in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
 <h2>Glasses are not an accessibility fix</h2>
