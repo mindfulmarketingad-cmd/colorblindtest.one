@@ -1,4 +1,5 @@
 import { newPosts, DEEP, EXTRA_SOURCES } from './blog-extra.mjs';
+import { hexToRgb, rgbToHex, simulateRgb, deltaE, contrastRatio } from '../../public/js/cvd.mjs';
 const T = '<a href="/">color blind test</a>';
 export const SOURCES = {
   ...EXTRA_SOURCES,
@@ -16,6 +17,13 @@ export const SOURCES = {
   cct: ['Regan, Reffin & Mollon (1994), "Luminance noise and the rapid determination of discrimination ellipses in colour deficiency", Vision Research', 'https://doi.org/10.1016/0042-6989(94)90063-9'],
   birch12: ['Birch (2012), "Worldwide prevalence of red–green color deficiency", Journal of the Optical Society of America A', 'https://doi.org/10.1364/JOSAA.29.000313'],
 };
+
+// Tritanopia side-by-side, computed at build time with the site's Machado (2009) simulation.
+const TRI_PAIRS = [['Blue', '#1E6FD9', 'Green', '#2E9E5B'], ['Dark blue', '#1A237E', 'Black', '#111111'], ['Yellow', '#F2D21B', 'Light pink', '#F7C6D0'], ['Yellow', '#FFE000', 'White', '#FFFFFF']];
+const sw = (rgb, label) => { const ink = contrastRatio(rgb, [0, 0, 0]) > contrastRatio(rgb, [255, 255, 255]) ? '#000' : '#fff'; return `<span style="background:${rgbToHex(rgb)};color:${ink}">${label}</span>`; };
+const TRITAN_PAIRS = `<table class="tbl pal-tbl"><thead><tr><th>Pair</th><th>Typical color vision</th><th>Simulated tritanopia</th><th>ΔE typical → tritanopia</th></tr></thead><tbody>
+${TRI_PAIRS.map(([a, ha, b, hb]) => { const A = hexToRgb(ha), B = hexToRgb(hb), sa = simulateRgb(A, 'tritan'), sb = simulateRgb(B, 'tritan'); return `<tr><th scope="row">${a} and ${b.toLowerCase()}</th><td><div class="swatches">${sw(A, a)}${sw(B, b)}</div></td><td><div class="swatches">${sw(sa, a)}${sw(sb, b)}</div></td><td>${deltaE(A, B).toFixed(1)} → ${deltaE(sa, sb).toFixed(1)}</td></tr>`; }).join('')}
+</tbody></table>`;
 
 const fig = (svg, cap) => `<figure class="diagram">${svg}<figcaption>${cap}</figcaption></figure>`;
 const coneSvg = `<svg viewBox="0 0 600 260" role="img" aria-labelledby="cone-t"><title id="cone-t">Diagram: approximate sensitivity curves of the S, M and L cones across visible wavelengths, peaking near 420, 530 and 560 nanometres</title>
@@ -344,24 +352,45 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
     related: ['/color-tests/ishihara-test', '/blog/color-vision-tests-at-the-eye-doctor', '/blog/deuteranomaly', '/color-tools/color-blindness-simulator'],
   },
   {
-    url: '/blog/tritanopia-blue-yellow-color-blindness', hub: 'blog', kind: 'article', icon: 'blueyellow', nav: 'Tritanopia (Blue-Yellow)',
-    h1: 'Tritanopia: Blue-Yellow Color Blindness Explained',
-    title: 'Tritanopia & Tritanomaly – Blue-Yellow Color Blindness Explained',
-    description: 'Tritanopia and tritanomaly explained: what blue-yellow color blindness is, which colors get confused, how rare it is, acquired causes and tests.',
-    intro: 'Blue-yellow color blindness affects the short-wavelength cones. It is rare when inherited, but acquired blue-yellow loss is more common.',
-    body: `<h2>What it is</h2>
-<p>Tritanomaly means the blue (S) cones are shifted; tritanopia means they are missing. NEI describes this type as making blue and yellow look the same. It is far rarer than red-green deficiency — the numbers are in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
-<h2>Common confusions</h2>
-<p>Colour Blind Awareness lists light blues with greys, dark purples with black, mid-greens with blues, and oranges with reds. People with reduced blue sensitivity also find it hard to separate blue from yellow, violet from red, and blue from green.</p>
+    url: '/blog/tritanopia-blue-yellow-color-blindness', hub: 'blog', kind: 'article', icon: 'blueyellow', nav: 'Tritanopia (Blue-Yellow)', updated: '2026-12-13',
+    h1: 'Blue-Yellow Color Blindness: Tritanopia and Tritanomaly Explained',
+    title: 'Blue-Yellow Color Blindness – Tritanopia and Tritanomaly Explained',
+    description: 'Blue-yellow color blindness (tritanopia and tritanomaly): which colors get confused, a simulated side-by-side, how rare it is, how it is inherited, and which tests can find it.',
+    intro: 'Blue-yellow color blindness affects the short-wavelength (blue) cones. Despite the name, the main trouble is telling blue from green and dark blue from black. It is rare when inherited, affects men and women equally, and standard Ishihara plates miss it.',
+    body: `<h2>What blue-yellow color blindness is</h2>
+<p>Your eyes have three kinds of cone cells. Blue-yellow color blindness, also called tritan color vision deficiency, affects the short-wavelength (S) cones that respond most strongly to blue light. MedlinePlus Genetics describes two forms:</p>
+<ul><li><strong>Tritanomaly:</strong> the S cones work abnormally. This is the milder form.</li><li><strong>Tritanopia:</strong> S cone function is lost completely, so color vision relies on the other two cone types.</li></ul>
+<p>It is a different condition from <a href="/blog/red-green-color-blindness">red-green color blindness</a>, which affects the red and green cones and is far more common.</p>
+<table class="tbl"><thead><tr><th></th><th>Tritanomaly</th><th>Tritanopia</th><th>Red-green types</th></tr></thead><tbody>
+<tr><th scope="row">Cones affected</th><td>Blue (S) cones work abnormally</td><td>Blue (S) cones do not work</td><td>Red (L) or green (M) cones</td></tr>
+<tr><th scope="row">Severity</th><td>Milder</td><td>Complete</td><td>Mild to complete</td></tr>
+<tr><th scope="row">Gene</th><td colspan="2">OPN1SW, chromosome 7</td><td>OPN1LW or OPN1MW, X chromosome</td></tr>
+<tr><th scope="row">Who is affected</th><td colspan="2">Men and women equally</td><td>Mostly men</td></tr>
+<tr><th scope="row">Found by Ishihara plates</th><td colspan="2">No</td><td>Designed to screen for them</td></tr></tbody></table>
+<p class="small">Gene and inheritance details from MedlinePlus Genetics.</p>
+<h2>Which colors get confused</h2>
+<p>MedlinePlus says people with blue-yellow color vision deficiency have problems telling shades of blue and green apart and find it hard to distinguish dark blue from black. Colour Blind Awareness lists light blues with greys, dark purples with black, mid-greens with blues, and oranges with reds. In the simulation below, yellow also shifts toward pink and pale tones.</p>
+<h2>What it looks like: a simulated comparison</h2>
+<p>The swatches below show four color pairs as most people see them and as simulated for full tritanopia, using the Machado, Oliveira and Fernandes (2009) model that runs our <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>. The last column is the color difference between the two swatches (CIE76 ΔE): the bigger the drop, the harder the pair becomes to tell apart.</p>
+${TRITAN_PAIRS}
+<p class="small">Simulation is an approximation. Tritanomaly is milder than this, and real experience varies from person to person. To see your own photos this way, upload them to the simulator and choose tritanopia.</p>
 <h2>How rare is it?</h2>
-<p>Colour Blind Awareness estimates tritan defects and achromatopsia together at perhaps 1 in 30,000–50,000 people. Because the S-cone gene is not on the X chromosome, men and women are affected about equally.</p>
-<h2>Acquired blue-yellow loss</h2>
-<p>Blue-yellow changes can come with aging, cataracts and other eye or health conditions. If you notice a new problem with blues and yellows, see an eye doctor.</p>
-<h2>Testing</h2>
-<p>Classic Ishihara plates cannot detect tritan defects. Try our <a href="/color-tests/blue-yellow-test">blue-yellow test</a> and the <a href="/color-tests/cambridge-color-test">Cambridge-style test</a>, or start with the main ${T}. Some brands offer lenses for blue-yellow deficiency – see <a href="/color-blind-glasses/enchroma-vs-pilestone">EnChroma vs Pilestone</a>.</p>`,
-    faq: [['Is tritanopia the same as blue color blindness?', 'Yes, broadly: it is the absence of working blue (S) cones. Tritanomaly is the milder form.']],
-    sources: ['cbaTypes', 'nei', 'aao'],
-    related: ['/color-tests/blue-yellow-test', '/color-tests/cambridge-color-test', '/color-blind-glasses/enchroma-vs-pilestone'],
+<p>MedlinePlus Genetics says blue-yellow color vision deficiency occurs in fewer than 1 in 10,000 people worldwide. Colour Blind Awareness estimates tritan defects and achromatopsia together at perhaps 1 in 30,000 to 50,000 people. Either way it is far rarer than red-green deficiency; the wider numbers are in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
+<h2>Is it inherited?</h2>
+<p>Inherited blue-yellow color blindness comes from changes in the OPN1SW gene, which makes the pigment in the blue cones and sits on chromosome 7, not on the X chromosome. MedlinePlus explains that it is autosomal dominant: one altered copy is enough to cause it. That is why it affects men and women equally and can come from either parent, unlike red-green color blindness. The full picture is in <a href="/blog/is-color-blindness-genetic">is color blindness genetic?</a></p>
+<h2>Blue-yellow changes later in life</h2>
+<p>Color vision can also change after birth. The National Eye Institute lists aging, eye diseases such as glaucoma and age-related macular degeneration, some medicines such as Plaquenil, and eye or brain injuries among the causes. If blues, greens or yellows start to look different, or one eye sees colors differently from the other, see an eye doctor rather than assume it is inherited. More in <a href="/blog/what-causes-color-blindness">what causes color blindness</a>.</p>
+<h2>Testing for blue-yellow color blindness</h2>
+<p>Classic Ishihara plates are designed to screen for red-green deficiency, so they will not pick up a tritan defect. You can screen yourself with our <a href="/color-tests/blue-yellow-test">blue-yellow test</a> and the <a href="/color-tests/cambridge-color-test">Cambridge-style test</a>, which checks color discrimination along the blue-yellow line as well as the red-green ones, or start with the main ${T}. A result that suggests a tritan defect is a reason to see an optometrist or ophthalmologist, who can confirm it with clinical tests and check for eye conditions.</p>`,
+    faq: [
+      ['Is tritanopia the same as blue color blindness?', 'Broadly, yes. Tritanopia means the blue (S) cones do not work, and tritanomaly is the milder form where they work abnormally. Both are called blue-yellow or tritan color blindness.'],
+      ['What colors can people with tritanopia not see?', 'They still see color, but some pairs look alike. MedlinePlus lists shades of blue and green, and dark blue with black. Colour Blind Awareness adds light blues with greys, dark purples with black, mid-greens with blues and oranges with reds.'],
+      ['How rare is blue-yellow color blindness?', 'Rare. MedlinePlus Genetics puts it at fewer than 1 in 10,000 people worldwide, compared with about 1 in 12 men of Northern European ancestry for red-green color blindness.'],
+      ['Can women have tritanopia?', 'Yes. The gene is on chromosome 7 rather than the X chromosome, and the condition is autosomal dominant, so it affects men and women equally.'],
+      ['Can the Ishihara test detect tritanopia?', 'No. Ishihara plates screen for red-green deficiency. Blue-yellow defects need other tests, such as arrangement tests or a Cambridge-style test, and an eye doctor can confirm the result.'],
+    ],
+    sources: ['medlineSw', 'medlineCvd', 'cbaTypes', 'neiCauses', 'machado', 'cct', 'aao'],
+    related: ['/color-tests/blue-yellow-test', '/blog/is-color-blindness-genetic', '/color-tools/color-blindness-simulator'],
   },
   {
     url: '/blog/color-blindness-in-children', hub: 'blog', kind: 'article', icon: 'kids', nav: 'Color Blindness in Children',
@@ -394,7 +423,7 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
 <h2>Blue-yellow is different</h2>
 <p>Tritan defects involve a gene that is not on the X chromosome, so they affect women and men about equally – though they are rare. Acquired color vision loss also affects both sexes.</p>
 <h2>Check your vision</h2>
-<p>Take our ${T}. If you are a carrier, consider testing your children with the <a href="/color-tests/color-blind-test-for-kids">kids test</a>.</p>`,
+<p>To see the odds for your own family, use the <a href="/color-tools/color-blindness-inheritance-calculator">color blindness inheritance calculator</a>. Take our ${T}. If you are a carrier, consider testing your children with the <a href="/color-tests/color-blind-test-for-kids">kids test</a>.</p>`,
     faq: [
       ['How common is color blindness in women?', 'Colour Blind Awareness reports red-green color vision deficiency in about 0.5% of women (roughly 1 in 200), compared with about 8% of men.'],
       ['Can a woman be color blind if her father is not?', 'Inherited red-green color blindness usually needs an altered gene from both parents, and a father passes his only X chromosome to every daughter, so this is uncommon. Blue-yellow (tritan) defects and achromatopsia are not X-linked, and color vision can also change because of eye disease or medicines.'],
@@ -447,7 +476,7 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
 ];
 
 // Merge: cornerstone first, then posts in a reader-friendly order; deep-dive sections appended before the end.
-const order = ['/blog', '/blog/how-does-an-online-color-blind-test-work', '/blog/types-of-color-blindness', '/blog/red-green-color-blindness', '/blog/deuteranopia', '/blog/deuteranomaly', '/blog/protanopia', '/blog/tritanopia-blue-yellow-color-blindness', '/blog/achromatopsia', '/blog/what-causes-color-blindness', '/blog/can-women-be-color-blind', '/blog/tetrachromacy', '/blog/color-blind-test-for-kids', '/blog/color-blindness-in-children', '/blog/how-common-is-color-blindness', '/blog/do-color-blind-glasses-work', '/blog/color-blindness-and-driving', '/blog/color-blindness-and-jobs', '/blog/color-blindness-and-gaming', '/blog/living-with-color-blindness', '/blog/ishihara-test-explained', '/blog/color-vision-tests-at-the-eye-doctor', '/blog/is-color-blindness-curable', '/blog/color-blindness-at-school', '/blog/designing-for-color-blindness'];
+const order = ['/blog', '/blog/how-does-an-online-color-blind-test-work', '/blog/types-of-color-blindness', '/blog/red-green-color-blindness', '/blog/deuteranopia', '/blog/deuteranomaly', '/blog/protanopia', '/blog/tritanopia-blue-yellow-color-blindness', '/blog/achromatopsia', '/blog/what-causes-color-blindness', '/blog/is-color-blindness-genetic', '/blog/can-women-be-color-blind', '/blog/tetrachromacy', '/blog/color-blind-test-for-kids', '/blog/color-blindness-in-children', '/blog/how-common-is-color-blindness', '/blog/do-color-blind-glasses-work', '/blog/color-blindness-and-driving', '/blog/color-blindness-and-jobs', '/blog/color-blindness-and-gaming', '/blog/living-with-color-blindness', '/blog/ishihara-test-explained', '/blog/color-vision-tests-at-the-eye-doctor', '/blog/is-color-blindness-curable', '/blog/color-blindness-at-school', '/blog/designing-for-color-blindness'];
 const all = [...basePages, ...newPosts].map((p) => (DEEP[p.url] ? { ...p, body: p.body + '\n' + DEEP[p.url] } : p));
 export const blogPages = order.map((u) => { const p = all.find((x) => x.url === u); if (!p) throw new Error('missing ' + u); return p; });
 if (blogPages.length !== all.length) throw new Error('blog order mismatch');

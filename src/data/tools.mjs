@@ -1,4 +1,10 @@
 import { hexToRgb, rgbToHex, simulateRgb, deltaE, contrastRatio } from '../../public/js/cvd.mjs';
+import { MOTHERS, FATHERS, inherit } from '../../public/js/inherit.mjs';
+
+// Reference table for the inheritance calculator, computed from the same function the widget uses.
+const INHERIT_TABLE = `<table class="tbl"><thead><tr><th>Mother</th><th>Father</th><th>Each son color blind</th><th>Each daughter color blind</th><th>Each daughter a carrier</th></tr></thead><tbody>
+${MOTHERS.flatMap(([m, ml]) => FATHERS.map(([f, fl]) => { const r = inherit(m, f); return `<tr><td>${ml}</td><td>${fl}</td><td>${r.sons.blind}%</td><td>${r.daughters.blind}%</td><td>${r.daughters.carrier}%</td></tr>`; })).join('')}
+</tbody></table>`;
 
 const T = '<a href="/">color blind test</a>';
 
@@ -227,6 +233,33 @@ ${local}`,
     ],
     sources: [PAL_SRC.okabe, PAL_SRC.okabeHex, PAL_SRC.tol, PAL_SRC.mpl, PAL_SRC.machado, PAL_SRC.nunez],
     related: ['/color-tools/color-blind-palette-checker', '/blog/designing-for-color-blindness', '/color-tools/color-blindness-simulator'],
+  },
+  {
+    url: '/color-tools/color-blindness-inheritance-calculator', hub: 'tools', kind: 'tool', icon: 'dna', nav: 'Color Blindness Inheritance Calculator', published: '2026-12-13', updated: '2026-12-13',
+    h1: 'Color Blindness Inheritance Calculator (With Punnett Square)',
+    title: 'Color Blindness Inheritance Calculator – Odds for Sons and Daughters',
+    description: 'Free red-green color blindness inheritance calculator. Pick each parent\'s color vision to see the chance for each son and daughter, with the Punnett square and a table of every combination.',
+    card: 'Pick each parent\'s color vision and see the odds for sons and daughters, with the Punnett square.',
+    intro: 'Choose the biological mother\'s and father\'s color vision to see the chance that each son or daughter will be red-green color blind or a carrier. The calculator follows the X-linked pattern described by MedlinePlus Genetics and shows the Punnett square behind each answer.',
+    widget: '<div class="tool-mount" data-inherit></div><noscript><p>Turn on JavaScript to use the calculator. The table below lists every combination.</p></noscript>', scripts: ['/js/inherit.mjs'],
+    body: `<h2>Every combination at a glance</h2>
+<p>Red-green color blindness is passed on through the X chromosome, so the odds depend on each parent and differ for sons and daughters. This table lists all six combinations the calculator covers. Each figure is the chance for one child; it resets with every pregnancy.</p>
+${INHERIT_TABLE}
+<p class="small">"Carrier" means one altered copy of the gene with typical color vision on standard tests. Figures follow the X-linked inheritance pattern described by MedlinePlus Genetics.</p>
+<h2>How to use the calculator</h2>
+<ol><li>Pick the biological mother's status. A woman whose father has red-green color blindness inherits his X chromosome, so she carries the gene even if her own color vision is typical.</li><li>Pick the biological father's status.</li><li>Read the chances for each son and each daughter, then the Punnett square that produces them. Use "Copy link to this result" to share the exact combination.</li></ol>
+<h2>Why sons and daughters differ</h2>
+<p>MedlinePlus Genetics explains that the OPN1LW and OPN1MW genes, which cause red-green color blindness when altered, sit on the X chromosome. A son gets his only X from his mother and a Y from his father, so one altered copy from her is enough. MedlinePlus notes that fathers cannot pass X-linked traits to their sons. A daughter gets an X from each parent and needs two altered copies to be color blind, which is why far more men than women are affected. For the full explanation, read <a href="/blog/is-color-blindness-genetic">is color blindness genetic?</a></p>
+<h2>What the calculator does not cover</h2>
+<ul><li><strong>Blue-yellow (tritan) color blindness</strong> comes from the OPN1SW gene on chromosome 7 and is autosomal dominant, so it affects men and women equally. See <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia and tritanomaly</a>.</li><li><strong>Achromatopsia</strong> (total color blindness) is autosomal recessive. See <a href="/blog/achromatopsia">achromatopsia</a>.</li><li><strong>Acquired color vision loss</strong> from eye disease, medicines or injury is not inherited at all.</li><li><strong>Mixed red-green types.</strong> The calculator treats red-green color blindness as one condition. If the parents have different red-green types, or a carrier's status is unknown, a genetic counselor can explain what applies to your family.</li></ul>
+<p>These are probabilities, not a diagnosis. To check a child's color vision, start with our <a href="/blog/color-blind-test-for-kids">color blind test for kids</a> or the main ${T}, then see an eye care professional to confirm the result.</p>`,
+    faq: [
+      ['Can a color blind father have a color blind son?', 'Not by passing it on himself. Fathers give sons a Y chromosome, and MedlinePlus notes that fathers cannot pass X-linked traits to their sons. A son can still be color blind if his mother carries the gene.'],
+      ['Can two parents with normal color vision have a color blind child?', 'Yes. If the mother is a carrier, each son has a 50% chance of red-green color blindness. Daughters will not be color blind, but each has a 50% chance of being a carrier.'],
+      ['When can a daughter be red-green color blind?', 'Only when she inherits an altered X from both parents. That means the father is red-green color blind and the mother is a carrier or color blind herself.'],
+    ],
+    sources: ['medlineCvd', 'medlineInherit', 'medlineSexLinked', 'medlineSw'],
+    related: ['/blog/is-color-blindness-genetic', '/blog/can-women-be-color-blind', '/blog/color-blind-test-for-kids'],
   },
   {
     url: '/color-tools/hex-to-rgb', hub: 'tools', kind: 'tool', icon: 'hex', nav: 'HEX to RGB Converter', extra: true,

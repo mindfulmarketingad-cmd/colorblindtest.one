@@ -11,6 +11,10 @@ export const EXTRA_SOURCES = {
   okabe: ['Okabe & Ito – Color Universal Design (CUD): How to make figures and presentations that are friendly to colorblind people', 'https://jfly.uni-koeln.de/color/'],
   aaoKids: ['American Academy of Ophthalmology – Testing Children for Color Blindness (2014)', 'https://www.aao.org/eye-health/news/testing-children-color-blindness'],
   aaposScreen: ['AAPOS – Vision Screening Recommendations', 'https://aapos.org/vision-screening-patients'],
+  neiCauses: ['National Eye Institute – Causes of Color Vision Deficiency', 'https://www.nei.nih.gov/learn-about-eye-health/eye-conditions-and-diseases/color-blindness/causes-color-vision-deficiency'],
+  medlineSw: ['MedlinePlus Genetics – OPN1SW gene', 'https://medlineplus.gov/genetics/gene/opn1sw/'],
+  medlineInherit: ['MedlinePlus Genetics – What are the different ways a genetic condition can be inherited?', 'https://medlineplus.gov/genetics/understanding/inheritance/inheritancepatterns/'],
+  medlineSexLinked: ['MedlinePlus Medical Encyclopedia – Sex-linked recessive', 'https://medlineplus.gov/ency/article/002051.htm'],
   gag: ['Game Accessibility Guidelines – Ensure no essential information is conveyed by a fixed colour alone', 'https://gameaccessibilityguidelines.com/ensure-no-essential-information-is-conveyed-by-a-fixed-colour-alone/'],
 };
 
@@ -382,6 +386,56 @@ ${CONFUSE_TABLE}
     sources: ['cbaTypes', 'medlineCvd', 'nei', 'machado', 'gomez', 'werner'],
     related: ['/blog/deuteranopia', '/color-tests/red-green-test', '/color-tests/anomaloscope-test', '/color-tools/color-blindness-simulator'],
   },
+  {
+    url: '/blog/is-color-blindness-genetic', hub: 'blog', kind: 'article', icon: 'dna', nav: 'Is Color Blindness Genetic?', published: '2026-12-13', updated: '2026-12-13',
+    h1: 'Is Color Blindness Genetic? How It Is Inherited',
+    title: 'Is Color Blindness Genetic? Hereditary, Dominant or Recessive?',
+    description: 'Yes, most color blindness is genetic. Which genes are involved, whether it is dominant or recessive, why it passes from mother to son, and how to work out the odds in your family.',
+    card: 'The genes behind color blindness, why it runs from mother to son, and the odds for each child.',
+    intro: 'Yes. Most color blindness is inherited, and the common red-green type follows a pattern that explains why it shows up in sons, seems to skip generations, and is rare in women. This guide covers the genes involved, whether each type is dominant or recessive, and how to work out the chances for a child.',
+    body: `<h2>The short answer</h2>
+<p>The National Eye Institute says the most common kinds of color vision deficiency are genetic, passed down from parents to their children, and the American Academy of Ophthalmology says color blindness is usually something you have from birth. It can also develop later from an eye disease, another health condition, an injury or a medicine; that kind is not inherited and is covered in <a href="/blog/what-causes-color-blindness">what causes color blindness</a>.</p>
+<p>Inherited color blindness comes from changes in the genes that build the light-sensitive pigments in your cone cells. Which gene is changed decides the type, and where that gene sits decides how it is passed on.</p>
+<h2>The genes behind each type</h2>
+<p>MedlinePlus Genetics names variants in three genes as common causes of color vision deficiency:</p>
+<ul><li><strong>OPN1LW and OPN1MW</strong> make the pigments in the long-wavelength (red) and medium-wavelength (green) cones. Both are on the X chromosome. Changes here cause <a href="/blog/red-green-color-blindness">red-green color blindness</a>, the common kind.</li><li><strong>OPN1SW</strong> makes the pigment in the short-wavelength (blue) cones and is on chromosome 7. Changes here cause <a href="/blog/tritanopia-blue-yellow-color-blindness">blue-yellow (tritan) color blindness</a>.</li></ul>
+<p>Total color blindness, <a href="/blog/achromatopsia">achromatopsia</a>, is different again: it involves genes that cones need to work at all, most often CNGA3 or CNGB3, according to MedlinePlus.</p>
+<h2>Is color blindness dominant or recessive?</h2>
+<p>It depends on the type.</p>
+<table class="tbl"><thead><tr><th>Type</th><th>Gene location</th><th>Inheritance pattern</th><th>Who is affected</th></tr></thead><tbody>
+<tr><td>Red-green (protan and deutan)</td><td>X chromosome</td><td>X-linked (recessive pattern)</td><td>Mostly men</td></tr>
+<tr><td>Blue cone monochromacy</td><td>X chromosome</td><td>X-linked</td><td>Mostly men; rare</td></tr>
+<tr><td>Blue-yellow (tritan)</td><td>Chromosome 7</td><td>Autosomal dominant</td><td>Men and women equally; rare</td></tr>
+<tr><td>Achromatopsia</td><td>Several genes, not on the X</td><td>Autosomal recessive</td><td>Men and women equally; rare</td></tr></tbody></table>
+<p class="small">Patterns as described by MedlinePlus Genetics.</p>
+<p>In plain terms: for red-green color blindness, a man needs one altered copy and a woman needs two. For blue-yellow color blindness, one altered copy is enough for anyone. For achromatopsia, a person needs two altered copies, one from each parent.</p>
+<h2>Why red-green color blindness is mostly in men</h2>
+<p>Men have one X chromosome and women have two. MedlinePlus explains that in X-linked conditions one altered copy is enough to cause the condition in males, while females need altered copies on both X chromosomes. Because it is unlikely that a woman inherits two, men are affected much more often. Among people with Northern European ancestry, MedlinePlus puts red-green color vision deficiency at about 1 in 12 men and about 1 in 200 women. More figures are in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
+<p>A woman with one altered copy is a <strong>carrier</strong>. She usually has typical color vision on standard tests but can pass the gene on. See <a href="/blog/can-women-be-color-blind">can women be color blind</a> for more on carriers.</p>
+<h2>Who passes it on: mother or father?</h2>
+<ul><li><strong>Sons get their X chromosome from their mother.</strong> A father gives his son a Y chromosome, and MedlinePlus notes that fathers cannot pass X-linked traits to their sons. So a color blind man's sons do not inherit red-green color blindness from him.</li><li><strong>Daughters get one X from each parent.</strong> A color blind father passes his only X to every daughter, so each of his daughters carries the gene.</li><li><strong>A carrier mother</strong> passes the altered X to each child half the time. Each son has a 50% chance of being color blind; each daughter has a 50% chance of being a carrier.</li></ul>
+<p>That is why it often looks as if it skips a generation: a color blind grandfather has carrier daughters with typical color vision, and their sons may be color blind. MedlinePlus describes the same pattern, with the trait passing to grandsons.</p>
+<h2>The odds for each child</h2>
+<table class="tbl"><thead><tr><th>Parents</th><th>Each son</th><th>Each daughter</th></tr></thead><tbody>
+<tr><td>Carrier mother, father with typical color vision</td><td>50% color blind</td><td>50% carrier, none color blind</td></tr>
+<tr><td>Mother not a carrier, color blind father</td><td>Not affected</td><td>All carriers</td></tr>
+<tr><td>Carrier mother, color blind father</td><td>50% color blind</td><td>50% color blind, 50% carrier</td></tr>
+<tr><td>Color blind mother, father with typical color vision</td><td>All color blind</td><td>All carriers</td></tr></tbody></table>
+<p>These apply to each pregnancy separately, so a family can have several color blind sons or none. To check any combination, use our <a href="/color-tools/color-blindness-inheritance-calculator">color blindness inheritance calculator</a>, which shows the Punnett square.</p>
+<h2>Inherited or acquired: how to tell</h2>
+<p>The National Eye Institute says genetic color vision deficiency does not get better or worse over time, and the American Academy of Ophthalmology says color blindness usually affects both eyes equally and stays stable throughout life. The AAO adds that a change in color vision can signify a more serious condition. So a change in your color vision, or a difference between your eyes, is a reason to see an eye doctor promptly, whatever your family history.</p>
+<h2>Finding out if you have it</h2>
+<p>A family history makes it worth checking, especially for boys and for women whose father or brother is color blind. Start with our free ${T} and the <a href="/color-tests/red-green-test">red-green test</a>, then see an optometrist or ophthalmologist, who can confirm the result and the type with clinical tests. If you have questions about passing it on, a genetic counselor can explain what applies to your family.</p>`,
+    faq: [
+      ['Is color blindness genetic?', 'Most of it is. The National Eye Institute says the most common kinds of color vision deficiency are genetic, passed down from parents to their children. It can also be acquired later from eye disease, other health conditions, injury or medicines, and that kind is not inherited.'],
+      ['Is color blindness dominant or recessive?', 'Red-green color blindness is X-linked: a man needs one altered copy and a woman needs two, which is why it is usually called X-linked recessive. Blue-yellow color blindness is autosomal dominant, so one altered copy is enough. Achromatopsia is autosomal recessive.'],
+      ['Does color blindness come from the mother or the father?', 'For red-green color blindness, sons inherit it from their mother, because fathers pass a Y chromosome to sons. A color blind father passes the gene to all his daughters, who become carriers. Blue-yellow color blindness can come from either parent.'],
+      ['Can two parents with normal color vision have a color blind child?', 'Yes. If the mother is a carrier, each son has a 50% chance of red-green color blindness, even though neither parent is color blind.'],
+      ['Can color blindness skip a generation?', 'It often appears to. A color blind man\'s daughters are carriers with typical color vision, and each of their sons has a 50% chance of being color blind.'],
+    ],
+    sources: ['medlineCvd', 'medlineSw', 'medlineInherit', 'medlineSexLinked', 'medlineAchro', 'nei', 'aao'],
+    related: ['/color-tools/color-blindness-inheritance-calculator', '/blog/can-women-be-color-blind', '/blog/what-causes-color-blindness'],
+  },
 ];
 
 // Extra in-depth sections appended to existing posts (keyed by URL).
@@ -407,6 +461,7 @@ export const DEEP = {
 <tr><td>Carrier mother, unaffected father</td><td>50% chance color blind</td><td>50% chance carrier</td></tr>
 <tr><td>Carrier mother, color blind father</td><td>50% chance color blind</td><td>50% color blind, 50% carrier</td></tr></tbody></table>
 <p class="small">Based on the X-linked recessive pattern described by MedlinePlus Genetics.</p>
+<p>For which genes are involved, whether each type is dominant or recessive, and why it passes from mother to son, read <a href="/blog/is-color-blindness-genetic">is color blindness genetic?</a> To work out the odds for any pair of parents, try the <a href="/color-tools/color-blindness-inheritance-calculator">color blindness inheritance calculator</a>.</p>
 <h2>Other inherited types</h2>
 <p>Tritan defects involve the OPN1SW gene on chromosome 7 and are autosomal dominant; achromatopsia is autosomal recessive and most often involves CNGA3 or CNGB3 (MedlinePlus). See <a href="/blog/achromatopsia">achromatopsia</a>.</p>
 <h2>Warning signs of acquired loss</h2>

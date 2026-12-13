@@ -31,6 +31,9 @@ if (isArticle) body = body.replace(/<h2>(.*?)<\/h2>/g, (_, t) => `<h2 id="${slug
 const toc = isArticle || p.toc ? [...body.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => [m[1], m[2]]) : [];
 const kids = isHub ? childrenOf(p.hub) : [];
 const core = kids.filter((k) => !k.extra), extras = kids.filter((k) => k.extra);
+// Blog hub: surface the newest and most recently reviewed articles first, so fresh pages get a link from the hub's top.
+const stamp = (k) => k.updated || k.published || SITE.updated;
+const recent = isHub && p.hub === 'blog' ? [...kids].sort((x, y) => stamp(y).localeCompare(stamp(x))).slice(0, 6) : [];
 const related = (p.related || []).map(getPage).filter(Boolean);
 const reviewed = p.updated || SITE.updated;
 const fmtDate = (d) => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
@@ -67,6 +70,7 @@ const schema = [pageSchema(p, image), faqSchema(p.faq), p.schemaExtra].filter(Bo
     </div>
     {isHub && (
       <section class="wrap hub-list" aria-labelledby="hub-h">
+        {recent.length > 0 && <><h2 id="recent-h">New and recently updated</h2><Cards pages={recent} variant="image" /></>}
         <h2 id="hub-h">{p.hub === 'tests' ? 'All color tests' : p.hub === 'tools' ? 'All color tools' : p.hub === 'blog' ? 'All articles' : 'All buying guides'}</h2>
         <Cards pages={core} variant={p.hub === 'tests' || p.hub === 'tools' ? 'icon' : 'image'} />
         {extras.length > 0 && <><h2>More {p.hub === 'tests' ? 'tests' : 'tools'}</h2><Cards pages={extras} variant="icon" /></>}

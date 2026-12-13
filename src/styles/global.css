@@ -398,3 +398,11 @@ input[type=radio], input[type=checkbox], input[type=range] { accent-color: var(-
 .hero-credit a { color: #fff; }
 @media (min-width: 900px) { .hero-photo { padding: 72px 0 80px; } }
 .hero-img img, .feat-img img, .card img { height: auto; aspect-ratio: 1200 / 630; }
+/* Inheritance calculator */
+.inh-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.inh-f { border: 2px solid var(--ink); border-radius: var(--r); padding: 10px 14px; margin: 0; }
+.inh-f legend { font-weight: 700; padding: 0 6px; }
+.inh-f label { display: block; padding: 8px 0; cursor: pointer; }
+.inh-out { margin-top: 14px; }
+.inh-k { font-weight: 700; }
+.inh-grid caption { text-align: left; font-size: .9em; padding-bottom: 6px; }

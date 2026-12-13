@@ -28,6 +28,7 @@ const P = {
   step2: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h2M12 8h2M16 8h0M8 12h2M12 12h2M8 16h2M12 16h2M16 12v4"/>',
   step3: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
   step4: '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5L16 16"/>',
+  dna: '<path d="M7 3c0 6 10 6 10 12s-10 6-10 6"/><path d="M17 3c0 6-10 6-10 12s10 6 10 6"/><path d="M8.5 6h7M9.5 9.5h5M9.5 15h5M8.5 18.5h7"/>',
   arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
   check: '<path d="M4 12.5l5 5L20 6.5"/>',
 };
