@@ -8,6 +8,8 @@ const PRESETS = {
   tritan: [['C', 1], ['S', 1], ['S', 1], ['S', 2], ['S', 2], ['S', 3], ['S', 3], ['S', 4], ['L', 1], ['M', 1]],
   kids: [['C', 1], ['L', 1], ['M', 1], ['L', 2], ['M', 2], ['S', 1], ['L', 1], ['M', 1]],
   quick: [['C', 1], ['L', 1], ['L', 2], ['L', 3], ['M', 1], ['M', 2], ['M', 3], ['S', 1], ['S', 2]],
+  // Red-green screen in the style clinics use. Not an LTO pass mark: no published LTO score exists in the sources on that page.
+  lto: [['C', 1], ['L', 1], ['L', 2], ['L', 3], ['M', 1], ['M', 2], ['M', 3], ['L', 4], ['M', 4], ['L', 2], ['M', 2]],
 };
 
 const TYPE_TEXT = {
@@ -38,6 +40,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 function mount(root) {
   const preset = root.dataset.preset || 'full';
+  const context = root.dataset.context || '';
   const kids = preset === 'kids';
   let mode = root.dataset.mode || (kids ? 'symbol' : 'number');
   let limit = kids ? 0 : Number(root.dataset.limit || 0);
@@ -46,7 +49,7 @@ function mount(root) {
   function intro() {
     root.innerHTML = `
       <div class="t-card">
-        <h2 class="t-h">${kids ? 'Ready? (grown-ups, read the tips first)' : 'Free color blind test · about 2 minutes'}</h2>
+        <h2 class="t-h">${context === 'lto' ? 'LTO color vision practice · about 2 minutes' : kids ? 'Ready? (grown-ups, read the tips first)' : 'Free color blind test · about 2 minutes'}</h2>
         <form class="t-settings" aria-label="Test settings">
           <button class="btn btn-primary t-start" type="submit">Start the test</button>
           <p class="t-free">No sign-up · ${PRESETS[preset].length} plates · instant results</p>
@@ -69,7 +72,7 @@ function mount(root) {
           </fieldset>
           </details>
         </form>
-        <p class="t-note">Screening only, not a medical diagnosis. Nothing you answer leaves your device.</p>
+        <p class="t-note">${context === 'lto' ? 'Practice only. This is not an LTO medical exam and it does not create a medical certificate. Nothing you answer leaves your device.' : 'Screening only, not a medical diagnosis. Nothing you answer leaves your device.'}</p>
       </div>`;
     root.querySelector('form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -149,6 +152,10 @@ function mount(root) {
     const s = scoreTest(results);
     const [title, text] = TYPE_TEXT[s.type];
     const sev = s.type === 'normal' ? '' : `<p class="t-sev">Estimated severity: <strong>${s.severity}</strong></p>`;
+    const ltoNote = context === 'lto' ? '<p>For a Philippines driver’s licence, treat this only as practice. An accredited clinic does not use this score, and the LTO orders we could read do not publish a pass mark to compare it with.</p>' : '';
+    const ltoLinks = [['/blog/driving/philippines', 'Colour blindness and driving in the Philippines'], ['/blog/ishihara-test-explained', 'How Ishihara plates are scored'], ['/color-tests/farnsworth-lantern-test', 'Practice signal-light colours'], ['#what-the-medical-exam-checks', 'What the LTO medical exam checks']];
+    const nextLinks = context === 'lto' ? ltoLinks : LINKS[s.type];
+    const shareUrl = context === 'lto' ? 'https://colorblindtest.one/color-tests/lto-color-blind-test' : 'https://colorblindtest.one/';
     const bar = (lab, ax) => s.totals[ax] ? `<div class="t-axis"><span>${lab}</span><meter min="0" max="${s.totals[ax]}" value="${s.totals[ax] - s.misses[ax]}"></meter><span>${s.totals[ax] - s.misses[ax]}/${s.totals[ax]}</span></div>` : '';
     root.innerHTML = `
       <div class="t-card t-result" tabindex="-1">
@@ -156,6 +163,7 @@ function mount(root) {
         <h2 class="t-h">${esc(title)}</h2>
         ${sev}
         <p>${esc(text)}</p>
+        ${ltoNote}
         ${s.control ? '' : '<p class="t-warn">You missed the first (demonstration) plate, which almost everyone can read. Check your screen settings and lighting, then retake the test.</p>'}
         <div class="t-axes">${bar('Red-weak (protan) plates', 'L')}${bar('Green-weak (deutan) plates', 'M')}${bar('Blue-weak (tritan) plates', 'S')}</div>
         <div class="t-disclaimer"><strong>Screening only, not a medical diagnosis.</strong> Online tests depend on your screen and lighting. See an eye care professional (optometrist or ophthalmologist) for a clinical color vision exam, especially if your color vision has changed.</div>
@@ -168,16 +176,18 @@ function mount(root) {
         <ul class="t-meaning">${MEANING.map(([k, h, d]) => `<li class="${k === s.type ? 'is-you' : ''}"><strong>${h}</strong>${k === s.type ? ' <span class="t-you">your result</span>' : ''}<br>${d}</li>`).join('')}</ul>
         <p class="small">${SEVERITY}</p>
         <h3>Next steps</h3>
-        <p class="small">Learn how these tests work in our guide: <a href="/blog/how-does-an-online-color-blind-test-work">How does an online color blind test work?</a> · <a href="/color-tests">See all color tests</a> · <a href="/color-blind-glasses">Color blind glasses</a></p>
-        <ul class="t-links">${LINKS[s.type].map(([h, t]) => `<li><a href="${h}">${esc(t)}</a></li>`).join('')}</ul>
+        <p class="small">${context === 'lto' ? 'Read the guide on this page before you book the clinic. The plates above are practice, not the certificate.' : 'Learn how these tests work in our guide: <a href="/blog/how-does-an-online-color-blind-test-work">How does an online color blind test work?</a> · <a href="/color-tests">See all color tests</a> · <a href="/color-blind-glasses">Color blind glasses</a>'}</p>
+        <ul class="t-links">${nextLinks.map(([h, t]) => `<li><a href="${esc(h)}">${esc(t)}</a></li>`).join('')}</ul>
         <details class="t-review"><summary>Review your answers</summary><ol>${results.map((r) => `<li>${r.correct ? '✓' : '✗'} Shown: ${esc(SHAPE_LABEL[r.answer] || r.answer)} · You said: ${esc(r.given === 'unsure' ? 'Not sure' : SHAPE_LABEL[r.given] || r.given)}</li>`).join('')}</ol></details>
         <p class="small">If you were not sure about your setup, adjust brightness and lighting and <button type="button" class="linkbtn t-again2">take the test again</button> – it uses fresh, randomly generated plates each time.</p>
       </div>`;
     root.querySelector('.t-again').addEventListener('click', () => { intro(); root.scrollIntoView({ block: 'start' }); });
     root.querySelector('.t-again2').addEventListener('click', () => { intro(); root.scrollIntoView({ block: 'start' }); });
     root.querySelector('.t-share').addEventListener('click', async () => {
-      const msg = `My free color blind test result: ${title}${s.type === 'normal' ? '' : ` (${s.severity})`}. Try it in 2 minutes, no sign-up:`;
-      const url = 'https://colorblindtest.one/';
+      const msg = context === 'lto'
+        ? `I tried the free LTO color vision practice (${title}${s.type === 'normal' ? '' : ` (${s.severity})`}). It is practice, not a medical certificate:`
+        : `My free color blind test result: ${title}${s.type === 'normal' ? '' : ` (${s.severity})`}. Try it in 2 minutes, no sign-up:`;
+      const url = shareUrl;
       const out = root.querySelector('.t-shared');
       try {
         if (navigator.share) { await navigator.share({ title: 'Color Blind Test result', text: msg, url }); return; }
