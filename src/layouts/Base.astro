@@ -36,14 +36,17 @@ const graph = [
   ...schema,
 ];
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
-const isProd = import.meta.env.PROD;
 // AdSense auto-ads: site-wide, in <head>, all environments (static Astro output = standard async script).
+// GA4: standard gtag.js snippet, site-wide. async so it does not block rendering.
+// Default gtag('config') sends page_view; enhanced measurement events are collected by the GA4 property.
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.gaMeasurementId}`}></script>
+    <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${SITE.gaMeasurementId}');`} />
     <link rel="preload" href={font400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={font700} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>

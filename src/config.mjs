@@ -6,6 +6,7 @@ export const SITE = {
   publisher: 'David F.',
   location: 'Alpharetta, Georgia, USA',
   adsenseClient: 'ca-pub-9332749804326149',
+  gaMeasurementId: 'G-PM7TEELKFD',
   amazonTag: 'mindfulmar026-20',
   locale: 'en_US',
   published: '2026-12-07',
