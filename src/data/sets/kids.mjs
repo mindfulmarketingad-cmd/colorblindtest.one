@@ -72,7 +72,11 @@ const members = A.map(([age, stage, how, signs, school, xfaq], i) => {
 ${age >= 8 ? `<h2>Glasses, if a doctor has confirmed it</h2>
 <p>Glasses are optional and they are not a school requirement. EnChroma’s Skypark listing is a small outdoor frame described for children 8 and older and for teens, so it can fit this age. It does not cure color blindness, and you should not buy it from a single home screening. Check the size and the return window on the listing, and read <a href="/color-blind-glasses/best-color-blind-glasses-for-kids">best color blind glasses for kids</a>.</p>
 {{disclosure}}
-{{product:enchroma-skypark}}` : ''}
+{{product:enchroma-skypark}}` : `<h2>A colour-sorting toy, not a test</h2>
+<p>Naming colours is a language skill as well as a vision skill. If your child is still learning colour words, a sorting set gives them something to match by eye. It cannot tell you whether they are colour blind. A child who confuses red and green may find the matching frustrating. That is a reason to use the plates above and, if you are worried, to see an eye doctor, not a reason to drill the toy.</p>
+<p>Learning Resources’ Mini Muffin Match Up listing says the set is for ages 3 and up, and the manufacturer age on the listing is 36 months to 7 years. It describes the set for colour recognition, matching, sorting and counting. The listing includes a muffin pan, 60 mini muffin counters, squeezy tweezers, two dice, 12 double-sided sorting inserts and an activity guide. The activity guide warns of small parts and says the set is not for children under 3. It is not a colour vision test and it does not treat colour blindness.</p>
+{{disclosure}}
+{{product:muffin-match}}`}
 ${DISCLAIM}`,
     faq: [xfaq, ['How long does the kids test take?', 'About two to three minutes. There is no time limit per plate in the kids version.'], ['Is the result a diagnosis?', 'No. It is a screening on your screen at home. Only an eye care professional can diagnose color vision deficiency.']],
     sources: [SRC.cdc4, SRC.aao, SRC.mepeds, SRC.nei],

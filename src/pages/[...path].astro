@@ -7,6 +7,7 @@ import { SOURCES } from '../data/blog.mjs';
 import { faqSchema, pageSchema } from '../lib/schema.mjs';
 import { altFor } from '../lib/alt.mjs';
 import { icon } from '../lib/icons.mjs';
+import { guideUrlsFor } from '../lib/guides.mjs';
 
 export function getStaticPaths() {
   return PAGES.map((p) => ({ params: { path: p.url.slice(1) }, props: { url: p.url } }));
@@ -35,6 +36,8 @@ const core = kids.filter((k) => !k.extra), extras = kids.filter((k) => k.extra);
 const stamp = (k) => k.updated || k.published || SITE.updated;
 const recent = isHub && p.hub === 'blog' ? [...kids].sort((x, y) => stamp(y).localeCompare(stamp(x))).slice(0, 6) : [];
 const related = (p.related || []).map(getPage).filter(Boolean);
+const isBlogPost = p.kind === 'article' && p.hub === 'blog';
+const guides = isBlogPost ? guideUrlsFor(p).map(getPage).filter(Boolean) : [];
 const reviewed = p.updated || SITE.updated;
 const fmtDate = (d) => new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${d}T00:00:00Z`));
 const reviewedLabel = fmtDate(reviewed);
@@ -48,6 +51,7 @@ const schema = [pageSchema(p, image), faqSchema(p.faq), p.schemaExtra].filter(Bo
       <p class="eyebrow">{hub ? hub.name : 'ColorBlindTest.one'}</p>
       <h1>{p.h1}</h1>
       {p.intro && <p class="lede">{p.intro}</p>}
+      {p.leadCta && <p class="hero-cta"><a class="btn btn-primary btn-lg" href={p.leadCta.href}>{p.leadCta.label}</a></p>}
       {(isArticle || isSet) && <p class="byline small">By <a href="/author/david-f">David F.</a> · {publishedLabel && <>Published <time datetime={published}>{publishedLabel}</time> · </>}Last reviewed <time datetime={reviewed}>{reviewedLabel}</time>{p.sources ? ' · Sources cited below' : ''} · <a href="/editorial-policy">Editorial policy</a></p>}
       {(p.kind === 'test' || p.kind === 'tool') && <p class="byline small">Built by <a href="/author/david-f">David F.</a> · Last reviewed {reviewedLabel} · <a href="/methodology">How our tests work</a></p>}
     </header>
@@ -77,11 +81,22 @@ const schema = [pageSchema(p, image), faqSchema(p.faq), p.schemaExtra].filter(Bo
       </section>
     )}
     <div class="wrap"><Faq items={p.faq} /></div>
-    {!isHub && hub && (
+    {!isHub && hub && (!isBlogPost || p.relatedTitle) && (
       <section class="wrap related" aria-labelledby="rel-h">
         <h2 id="rel-h">{p.relatedTitle || 'Related pages'}</h2>
         <Cards pages={related} variant="image" />
-        <p class="back">{parent && <a class="btn btn-outline" href={parent.url}>All {parent.nav || parent.h1}</a>} <a class="btn btn-outline" href={hub.url}><span set:html={icon(hub.icon, 18)} /> Back to {hub.name}</a> <a class="btn btn-primary" href="/#test">Take the color blind test</a></p>
+        <p class="back">{parent && <a class="btn btn-outline" href={parent.url}>All {parent.nav || parent.h1}</a>} <a class="btn btn-outline" href={hub.url}><span set:html={icon(hub.icon, 18)} /> Back to {hub.name}</a> {!isBlogPost && <a class="btn btn-primary" href="/#test">Take the color blind test</a>}</p>
+      </section>
+    )}
+    {isBlogPost && guides.length > 0 && (
+      <section class="wrap related" aria-labelledby="guides-h">
+        <h2 id="guides-h">Related tests and guides</h2>
+        <Cards pages={guides} variant="image" />
+        <p class="back">
+          {!p.relatedTitle && parent && <a class="btn btn-outline" href={parent.url}>All {parent.nav || parent.h1}</a>}
+          {!p.relatedTitle && <a class="btn btn-outline" href={hub.url}><span set:html={icon(hub.icon, 18)} /> Back to {hub.name}</a>}
+          <a class="btn btn-primary" href="/#test">Take the free test</a>
+        </p>
       </section>
     )}
   </article>
