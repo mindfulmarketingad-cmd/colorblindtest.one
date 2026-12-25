@@ -42,7 +42,7 @@ const published = p.published || SITE.published;
 const publishedLabel = published !== reviewed ? fmtDate(published) : null;
 const schema = [pageSchema(p, image), faqSchema(p.faq), p.schemaExtra].filter(Boolean);
 ---
-<Base title={p.title} description={p.description} breadcrumbs={crumbs} schema={schema} scripts={p.scripts} type={isArticle ? 'article' : 'website'} published={isArticle ? published : undefined} modified={isArticle ? (p.updated || SITE.updated) : undefined} image={image}>
+<Base title={p.title} description={p.description} breadcrumbs={crumbs} schema={schema} scripts={p.scripts} type={isArticle ? 'article' : 'website'} published={isArticle ? published : undefined} modified={isArticle ? (p.updated || SITE.updated) : undefined} image={image} imageAlt={altFor(p)}>
   <article class={`page page-${p.kind}`}>
     <header class="wrap page-head">
       <p class="eyebrow">{hub ? hub.name : 'ColorBlindTest.one'}</p>
@@ -53,7 +53,7 @@ const schema = [pageSchema(p, image), faqSchema(p.faq), p.schemaExtra].filter(Bo
     </header>
     {interactive && <section class="wrap widget" aria-label={p.nav || p.h1} set:html={p.widget} />}
     {!interactive && (
-      <figure class="wrap hero-img"><img src={image} alt={altFor(p)} width="1200" height="630" fetchpriority="high" decoding="async" sizes="(max-width: 1100px) 100vw, 1100px" /></figure>
+      <figure class="wrap hero-img"><img src={image} alt={altFor(p)} width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" sizes="(max-width: 1100px) 100vw, 1100px" /></figure>
     )}
     <div class="wrap content-grid">
       <div class="prose">

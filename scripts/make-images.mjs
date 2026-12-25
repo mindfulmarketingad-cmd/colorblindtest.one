@@ -35,7 +35,12 @@ function art(slug, iconName, w = 1200, h = 630) {
 }
 
 const jobs = [['home', 'ishihara'], ...PAGES.map((p) => [slugOf(p.url), p.icon || (p.hub === 'glasses' ? 'glasses' : p.hub === 'tests' ? 'tests' : p.hub === 'tools' ? 'tools' : p.hub === 'blog' ? 'blog' : 'tests')])];
-for (const [slug, ic] of jobs) await sharp(Buffer.from(art(slug, ic))).webp({ quality: 72 }).toFile(`public/images/${slug}.webp`);
+// Photographic featured images are committed separately; do not overwrite them with generated artwork.
+const PHOTO_SLUGS = new Set(['color-blind-glasses--best-color-blind-glasses']);
+for (const [slug, ic] of jobs) {
+  if (PHOTO_SLUGS.has(slug)) continue;
+  await sharp(Buffer.from(art(slug, ic))).webp({ quality: 72 }).toFile(`public/images/${slug}.webp`);
+}
 
 // Favicon / app icons: dotted circle mark, black on white.
 const mark = (n) => `<svg xmlns="http://www.w3.org/2000/svg" width="${n}" height="${n}" viewBox="0 0 64 64"><rect width="64" height="64" rx="${n > 100 ? 0 : 12}" fill="#fff"/><circle cx="32" cy="32" r="27" fill="none" stroke="#000" stroke-width="4"/><circle cx="22" cy="23" r="5" fill="#000"/><circle cx="40" cy="20" r="4" fill="#000"/><circle cx="36" cy="40" r="6" fill="#000"/><circle cx="20" cy="40" r="3.5" fill="#000"/><circle cx="46" cy="33" r="3" fill="#000"/></svg>`;
