@@ -88,7 +88,8 @@ ${TYPES.map((t) => `<tr><th>${TLONG[t]}</th><td>${sw(simHex(a, t))}${sw(simHex(b
 <h2>Where this pair causes problems</h2>
 <p>${an} and ${bn.toLowerCase()} show up in ${ex}.</p>
 <h2>Tips for telling ${an.toLowerCase()} and ${bn.toLowerCase()} apart</h2>
-<ul><li>Use ${cue}.</li><li>Good, even lighting helps: dim light and warm bulbs make both colors look more alike.</li><li>Phone camera apps that name colors can confirm a guess. Our <a href="/color-tools/color-picker">color picker</a> names for any color you pick.</li><li>Designers: never let ${an.toLowerCase()} versus ${bn.toLowerCase()} be the only signal; add text, icons or patterns, and check the pair in our <a href="/color-tools/color-blindness-simulator">simulator</a>.</li></ul>
+<ul><li>Use ${cue}.</li><li>Good, even lighting helps: dim light and warm bulbs make both colors look more alike.</li><li>Phone camera apps that name colors can confirm a guess. Our <a href="/color-tools/color-picker">color picker</a> gives the name of any color you pick.</li><li>Designers: never let ${an.toLowerCase()} versus ${bn.toLowerCase()} be the only signal; add text, icons or patterns, and check the pair in our <a href="/color-tools/color-blindness-simulator">simulator</a>.</li></ul>
+${an === 'Blue' && bn === 'Purple' ? '<p>See <a href="/color-tools/colors/purple">what purple looks like to color blind people</a> for a comparison of several shades of purple.</p>' : ''}
 <p>The mini test above is a quick check for one pair. For a proper screening of red-green and blue-yellow color vision, take the full ${T}.</p>
 ${DISCLAIM}`;
   return {

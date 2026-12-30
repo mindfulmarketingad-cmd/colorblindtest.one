@@ -406,3 +406,28 @@ input[type=radio], input[type=checkbox], input[type=range] { accent-color: var(-
 .inh-out { margin-top: 14px; }
 .inh-k { font-weight: 700; }
 .inh-grid caption { text-align: left; font-size: .9em; padding-bottom: 6px; }
+
+/* Consolidated color reference and age guidance */
+.color-ref { list-style: none; padding: 0; display: grid; gap: 12px; }
+.prose .color-ref-row { margin: 0; border: 1px solid var(--line); border-radius: 8px; padding: 12px; scroll-margin-top: 80px; }
+.color-ref-row:target, .age-guide:target { outline: 2px solid var(--ink); outline-offset: 2px; }
+.prose .color-ref-row h4 { margin: 0 0 8px; font-size: 1.1rem; }
+.color-ref-rgb { font-family: var(--sans, system-ui, sans-serif); font-size: .8rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.color-ref-cells { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.color-ref-cells > div { min-width: 0; }
+.color-block { display: block; height: 42px; border: 1px solid var(--line); border-radius: 4px; margin-bottom: 4px; }
+.color-label { display: block; font-size: .75rem; line-height: 1.3; overflow-wrap: anywhere; }
+.color-ref-cells code { display: block; font-size: .75rem; background: none; padding: 0; overflow-wrap: anywhere; }
+.prose .color-ref-details { font-size: .88rem; line-height: 1.45; margin: 8px 0 0; color: var(--muted); }
+.age-guide { scroll-margin-top: 80px; }
+.color-shade-table { width: 100%; border-collapse: collapse; font-size: .88rem; margin: 1em 0; }
+.color-shade-table th, .color-shade-table td { text-align: left; vertical-align: top; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+@media (max-width: 640px) {
+ .color-ref-cells { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 6px; }
+ .color-shade-table, .color-shade-table tbody { display: block; }
+ .color-shade-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+ .color-shade-table tr { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+ .color-shade-table th, .color-shade-table td { display: block; border: 0; }
+ .color-shade-table th { grid-column: 1 / -1; }
+ .color-shade-table td::before { content: attr(data-label); display: block; font-size: .75rem; color: var(--muted); }
+}

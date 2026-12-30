@@ -80,25 +80,30 @@ ${DISCLAIM}`,
   };
 });
 const index = {
-  url: BASE, hub: 'tests', set: 'kids', setIndex: true, extra: true, kind: 'setpage', icon: 'kids', nav: 'Kids Tests by Age', scripts: ['/js/cvtest.mjs'],
+  url: BASE, hub: 'tests', set: 'kids', setIndex: true, extra: true, kind: 'setpage', icon: 'kids', nav: 'Kids Tests by Age', updated: '2026-12-30', medNote: true, scripts: ['/js/cvtest.mjs'],
   h1: 'Color Blind Tests for Kids, by Age (3–10)',
   title: 'Color Blind Test for Kids by Age – Ages 3 to 10',
   description: 'Free shape-based color blind tests for children aged 3 to 10, with age-by-age guidance for parents on how to test, what to look for and when to see an eye doctor.',
   card: 'Shape plate tests with age-by-age guidance for ages 3–10.',
-  intro: 'Choose your child\'s age for a version of our shape plate test with guidance written for that stage – from playful pointing at 3 to full tests at 10.',
-  body: `<ul class="set-grid">${members.map((m) => `<li><a href="${m.url}">Color blind test for ${m.nav.replace('Ages ', '')}-year-olds</a></li>`).join('')}</ul>
-<h2>Why test by age?</h2><p>Children develop the skills a test needs – naming colors, recognizing shapes and numbers, concentrating – at different ages. The CDC lists "names a few colors of items" as a 4-year milestone, and the Multi-Ethnic Pediatric Eye Disease Study found color vision testing could be done successfully from about age 4. Our age pages explain what is realistic at each stage.</p>
+  intro: 'Use our shape plate test with your child and read the guidance for their age, from playful pointing at 3 to full tests at 10. This is a screening tool, not a diagnosis.',
+  body: `<ul class="set-grid">${A.map(([age]) => '<li><a href="#age-' + age + '">Age ' + age + '</a></li>').join('')}</ul>
 <h2>Try the shape test now</h2><div class="test-mount ps" data-cvtest data-preset="kids"></div>
-<h2>Which version should you use?</h2><p>Younger children (3–5) do best with very short sessions and shapes they can point to; the pages for these ages focus on naming shapes and keeping attention. Children of 6–8 can usually trace or describe shapes and follow simple instructions. From about 9–10, many children can manage the standard number plates in our main test as well as the shape version.</p>
+<h2>Before you start</h2>
+<ul><li>Use a tablet or computer if you can, with brightness at maximum and night mode or blue-light filters off.</li><li>Do it in good daylight or bright white light, not in a dim room.</li><li>Let your child answer in their own way, and do not suggest answers.</li></ul>
+<h2>Guidance for each age</h2>
+${A.map(([age, stage, how, signs, school, xfaq]) => '<section id="age-' + age + '" class="age-guide"><h3>Color blind test for ' + age + '-year-olds</h3><p>' + stage + '</p><p><strong>How to run the test:</strong> ' + how + '</p><p><strong>Signs to watch for:</strong> ' + signs + '</p><p><strong>At preschool or school:</strong> ' + school + '</p><p><strong>' + xfaq[0] + '</strong> ' + xfaq[1] + '</p></section>').join('\n')}
+<h2>Why test by age?</h2><p>Children develop the skills a test needs – naming colors, recognizing shapes and numbers, concentrating – at different ages. The CDC lists "names a few colors of items" as a 4-year milestone, and the Multi-Ethnic Pediatric Eye Disease Study found color vision testing could be done successfully from about age 4. The guidance above explains what is realistic at each stage.</p>
+<h2>Which version should you use?</h2><p>Younger children (3–5) do best with very short sessions and shapes they can point to; the guidance for these ages focuses on naming shapes and keeping attention. Children of 6–8 can usually trace or describe shapes and follow simple instructions. From about 9–10, many children can manage the standard number plates in our main test as well as the shape version.</p>
 <h2>When to see an eye doctor</h2><p>An online screening cannot diagnose colour blindness. If any version suggests a colour vision difference, if your child regularly mixes up colours they otherwise know, or if colour blindness runs in the family (especially on the mother's side, since the common types are inherited on the X chromosome), ask an optometrist or ophthalmologist for a proper colour vision test. Early awareness helps teachers adapt colour-coded work.</p>
 <p>All versions use the same shape plates as our <a href="/color-tests/color-blind-test-for-kids">color blind test for kids</a>. Older children can also take the main ${T}. How often color blindness shows up at school is in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
 <h2>Glasses for older children</h2>
-<p>Most of these pages are about screening, not shopping. If an eye doctor has confirmed red-green deficiency and your child is about 8 or older, EnChroma’s Skypark listing is a small outdoor frame described for kids 8+ and teens. Younger children are not the size that listing describes. Glasses do not cure color blindness.</p>
+<p>This guide is about screening, not shopping. If an eye doctor has confirmed red-green deficiency and your child is about 8 or older, EnChroma’s Skypark listing is a small outdoor frame described for kids 8+ and teens. Younger children are not the size that listing describes. Glasses do not cure color blindness.</p>
 {{disclosure}}
 {{product:enchroma-skypark}}
 ${DISCLAIM}`,
-  faq: [['What age can a child be tested for color blindness?', 'Researchers have tested children successfully from about age 4, using shape plates. Home tests at 3 are often unreliable because of attention and language.'], ['Is color blindness in children common?', 'Red-green color blindness affects far more boys than girls. In the MEPEDS study about 1 in 20 non-Hispanic white boys tested positive.'], ['Do schools test for color blindness?', 'Practices vary by country, state and school. Ask your school nurse or pediatrician.']],
-  sources: [SRC.cdc4, SRC.aao, SRC.mepeds],
+  faq: [['Is the result a diagnosis?', 'No. It is a screening on your screen at home. Only an eye care professional can diagnose color vision deficiency.'], ['What age can a child be tested for color blindness?', 'Researchers have tested children successfully from about age 4, using shape plates. Home tests at 3 are often unreliable because of attention and language.'], ['Is color blindness in children common?', 'Red-green color blindness affects far more boys than girls. In the MEPEDS study about 1 in 20 non-Hispanic white boys tested positive.'], ['Do schools test for color blindness?', 'Practices vary by country, state and school. Ask your school nurse or pediatrician.']],
+  sources: [SRC.cdc4, SRC.aao, SRC.mepeds, SRC.nei],
   related: ['/color-tests/color-blind-test-for-kids', '/', '/blog/color-blindness-in-children'],
 };
-export const kidPages = [index, ...members];
+export const kidPages = [index];
+export const kidRedirects = members.map((m, i) => [m.url, BASE + '#age-' + A[i][0]]);

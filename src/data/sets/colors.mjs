@@ -26,7 +26,13 @@ function confusions(c, t) {
 function partners(c) {
   return C.filter((o) => o !== c && cr(o.hex, c.hex) >= 3).map((o) => ({ o, m: Math.min(dE(o.hex, c.hex), ...TYPES.slice(0, 3).map((t) => dE(o.sim[t], c.sim[t]))) })).filter((x) => x.m > 30).sort((a, b) => b.m - a.m).slice(0, 3).map((x) => x.o);
 }
-const link = (o) => `<a href="${urlOf(o.name)}">${sw(o.hex)}${o.name}</a>`;
+
+// Keep standalone pages for colors that received Google Search impressions (checked December 30, 2026).
+// Other colors are combined on the hub, and vercel.json permanently redirects their former URLs.
+const RETAINED = new Set(['Purple', 'Teal', 'Dark Cyan', 'Medium Orchid', 'Rebecca Purple']);
+const anchor = (c) => 'color-' + slugify(c.name);
+const standaloneLink = (o) => `<a href="${urlOf(o.name)}">${sw(o.hex)}${o.name}</a>`;
+const link = (o) => RETAINED.has(o.name) ? standaloneLink(o) : `${sw(o.hex)}${o.name}`;
 
 function page(c) {
   const [H, S, L] = hslPct(c), fam = family(c), url = urlOf(c.name);
@@ -105,24 +111,87 @@ ${DISCLAIM}`;
   };
 }
 
-const members = C.map(page);
+const retainedColors = C.filter((c) => RETAINED.has(c.name));
+const members = retainedColors.map((c) => {
+  const m = page(c);
+  const candidates = [...new Set([...TYPES.slice(0, 3).flatMap((t) => confusions(c, t)), ...C.filter((o) => o !== c).sort((a, b) => dE(a.hex, c.hex) - dE(b.hex, c.hex))])];
+  m.related = [...candidates.filter((o) => RETAINED.has(o.name)).map((o) => urlOf(o.name)), BASE, '/color-tools/color-blindness-simulator', '/color-tests/pairs'].slice(0, 5);
+  m.body = m.body.replace(DISCLAIM, '<p>Compare every named color, including those mentioned above, in our <a href="' + BASE + '#' + anchor(c) + '">complete color blindness color chart</a>.</p>' + DISCLAIM);
+  return m;
+});
+
+const purple = members.find((m) => m.url === BASE + '/purple');
+const purpleColor = C.find((c) => c.name === 'Purple');
+const shades = ['Purple', 'Indigo', 'Rebecca Purple', 'Blue Violet', 'Medium Purple', 'Plum', 'Blue'].map((n) => C.find((c) => c.name === n)).filter(Boolean);
+const cell = (hex) => sw(hex) + '<code>' + hex + '</code>';
+const protanConf = confusions(purpleColor, 'protan');
+const cap = (s) => s[0].toUpperCase() + s.slice(1);
+
+purple.title = 'What Does Purple Look Like to Color Blind People? | Swatches';
+purple.h1 = 'What Does Purple Look Like to Color Blind People?';
+purple.description = 'In our simulation, purple (#800080) looks blue with protanopia and deuteranopia and dark red with tritanopia. Compare swatches for purple and other shades.';
+purple.intro = 'With red-green color blindness, purple can look blue or grayish blue. In our simulation, Purple (' + purpleColor.hex + ') becomes dark blue for protanopia, a muted blue for deuteranopia and a dark red for tritanopia. The exact appearance varies from person to person.';
+purple.updated = '2026-12-30';
+purple.medNote = true;
+purple.body = purple.body.replace('<h2>Purple at a glance</h2>', `<h2>Purple under each type of color blindness</h2>
+<ul>
+<li><strong>Protanopia:</strong> Purple shifts toward dark blue (${cell(purpleColor.sim.protan)}). Read more about <a href="/blog/protanopia">protanopia</a>.</li>
+<li><strong>Deuteranopia:</strong> Purple shifts toward a muted dark blue (${cell(purpleColor.sim.deutan)}). Read more about <a href="/blog/deuteranopia">deuteranopia</a>.</li>
+<li><strong>Tritanopia:</strong> Purple shifts toward dark red (${cell(purpleColor.sim.tritan)}). Read more about <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia</a>.</li>
+<li><strong>Achromatopsia:</strong> Purple is shown as a dark gray (${cell(purpleColor.sim.achroma)}).</li>
+</ul>
+<h2>How other shades of purple change</h2>
+<p>Lighter and more blue-leaning purples also change. The values below use the same simulation model at full severity:</p>
+<table class="color-shade-table"><thead><tr><th scope="col">Color</th><th scope="col">Original</th><th scope="col">Protanopia</th><th scope="col">Deuteranopia</th><th scope="col">Tritanopia</th></tr></thead><tbody>
+${shades.map((c) => '<tr><th scope="row">' + (c === purpleColor ? c.name : '<a href="' + (RETAINED.has(c.name) ? urlOf(c.name) : BASE + '#' + anchor(c)) + '">' + c.name + '</a>') + '</th><td data-label="Original">' + cell(c.hex) + '</td>' + ['protan', 'deutan', 'tritan'].map((t) => '<td data-label="' + cap(TNAME[t]) + '">' + cell(c.sim[t]) + '</td>').join('') + '</tr>').join('\n')}
+</tbody></table>
+<h2>Purple and blue</h2>
+<p>Purple combines red and blue light. When red is harder to distinguish, purple and some dark blues can look alike. In our protanopia simulation, ${list(protanConf.map((o) => o.name + ' (' + o.hex + ')'))} come close to Purple. Try the <a href="/color-tests/pairs/blue-vs-purple">blue vs purple test</a> to compare the two colors yourself. If you design charts or labels, pair these colors with names, patterns or a clear difference in lightness.</p>
+<h2>Purple at a glance</h2>`);
+
+purple.faq = [
+ ['What does Purple look like to color blind people?', 'In our full-severity simulations, Purple (' + purpleColor.hex + ') becomes ' + purpleColor.sim.protan + ' (dark blue) with protanopia, ' + purpleColor.sim.deutan + ' (muted blue) with deuteranopia, ' + purpleColor.sim.tritan + ' (dark red) with tritanopia and ' + purpleColor.sim.achroma + ' (dark gray) with achromatopsia. Appearance varies with the type and severity of color vision deficiency.'],
+ ['Which colors can look similar to Purple?', 'In our protanopia simulation, the closest mix-ups are ' + list(protanConf.map((o) => o.name)) + '. Our deuteranopia and tritanopia simulations did not put any other clearly different CSS named color below our confusion threshold.'],
+ ...purple.faq.filter(([q]) => q.startsWith('Is Purple accessible')),
+ ['Can this page tell me if I am color blind?', 'No. These images are simulations. Our online color blind tests are screening tools, not a diagnosis. See an optometrist or ophthalmologist for a diagnosis.'],
+];
+
+const groups = {};
+for (const c of C) { const f = family(c).replace(/^(pale|deep) /, ''); (groups[f] ||= []).push(c); }
+const families = Object.entries(groups).sort();
+const chart = families.map(([f, cs]) => '<h3 id="family-' + slugify(f) + '">' + cap(f) + '</h3>\n<ul class="color-ref">' + cs.map((c) => {
+ const cw = cr(c.hex, '#ffffff'), cb = cr(c.hex, '#000000');
+ const confs = TYPES.slice(0, 3).map((t) => [t, confusions(c, t)]).filter(([, xs]) => xs.length);
+ const swatches = [['Original', c.hex], ...TYPES.map((t) => [t === 'achroma' ? 'Grayscale' : cap(TNAME[t]), c.sim[t]])];
+ return '<li class="color-ref-row" id="' + anchor(c) + '"><h4>' + (RETAINED.has(c.name) ? '<a href="' + urlOf(c.name) + '">' + c.name + '</a>' : c.name) + ' <span class="color-ref-rgb">RGB ' + c.rgb.join(', ') + '</span></h4><div class="color-ref-cells">' +
+ swatches.map(([label, hex]) => '<div><span class="color-block" style="background:' + hex + '" aria-hidden="true"></span><span class="color-label">' + label + '</span><code>' + hex + '</code></div>').join('') +
+ '</div><p class="color-ref-details">' + (confs.length ? 'Possible mix-ups – ' + confs.map(([t, xs]) => TNAME[t] + ': ' + xs.map((o) => o.name).join(', ')).join('; ') + '.' : 'No close mix-ups among the other named colors.') +
+ ' Highest text contrast: ' + (cw >= cb ? 'white' : 'black') + ' (' + Math.max(cw, cb).toFixed(2) + ':1).</p></li>';
+}).join('\n') + '</ul>').join('\n');
+
 const index = {
   url: BASE, hub: 'tools', set: 'colors', setIndex: true, extra: true, kind: 'setpage', icon: 'picker', nav: 'Colors for Color Blindness',
-  h1: 'Every Named Color, Simulated for Color Blindness',
+  h1: 'Colors Through Color Blind Eyes: 139 Named Colors',
   title: 'Colors Through Color Blind Eyes – 139 Named Colors Simulated',
-  description: 'Browse all 139 CSS named colors and see each one simulated for protanopia, deuteranopia, tritanopia and achromatopsia, with confusion colors and design tips.',
+  description: 'Compare all 139 CSS named colors as simulated for protanopia, deuteranopia, tritanopia and achromatopsia, with possible mix-ups and text contrast.',
   card: 'All 139 CSS named colors, simulated for each type of color blindness.',
-  intro: 'Pick any named color to see how it looks with each type of color blindness, which colors it is easily confused with, and how to use it accessibly.',
-  body: `<div class="ps" data-ps="csim" data-hex="#c2410c" data-name="Try any color (start: our orange)" data-cmp="#2e8b57"></div>
-<h2>How these pages work</h2><p>Each page runs a live simulation using the Machado, Oliveira and Fernandes (2009) model, the same one in our <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>. We compare colors with the CIE 1976 ΔE color difference: when two colors that look clearly different to typical vision (ΔE above 25) fall below ΔE 9 after simulation, we list them as confusion colors. Contrast figures use the WCAG 2 formula.</p>
-<h2>All colors by family</h2>
-${(() => { const g = {}; for (const c of C) { const f = family(c).replace(/^(pale|deep) /, ''); (g[f] ||= []).push(c); } return Object.entries(g).sort().map(([f, cs]) => `<h3>${f[0].toUpperCase() + f.slice(1)}</h3><ul class="set-grid">${cs.map((c) => `<li><a href="${urlOf(c.name)}">${sw(c.hex)}${c.name}</a></li>`).join('')}</ul>`).join(''); })()}
-${DISCLAIM}`,
+  intro: 'Compare any named color in its original form and as simulated for each main type of color blindness. Every entry lists the colors it can be confused with and the text color with the highest contrast.',
+  updated: '2026-12-30',
+  body: '<div class="ps" data-ps="csim" data-hex="#c2410c" data-name="Try any color (start: our orange)" data-cmp="#2e8b57"></div>' +
+ '<p>Jump to a color family: ' + families.map(([f]) => '<a href="#family-' + slugify(f) + '">' + cap(f) + '</a>').join(' · ') + '</p>' +
+ '<h2>Detailed color guides</h2><ul class="set-grid">' + retainedColors.map((c) => '<li>' + standaloneLink(c) + '</li>').join('') + '</ul>' +
+ '<h2>How this chart works</h2><p>Each simulation uses the Machado, Oliveira and Fernandes (2009) model at full severity, the same one in our <a href="/color-tools/color-blindness-simulator">color blindness simulator</a>. We compare colors with the CIE 1976 ΔE color difference: when two colors that look clearly different to typical vision (ΔE above 25) fall below ΔE 9 after simulation, we list them as possible mix-ups. Contrast figures use the WCAG 2 formula.</p>' +
+ '<h2>How to use these colors in a design</h2><ul><li>Do not use color as the only way to communicate information. Add labels, icons, patterns or different line styles.</li><li>Pair colors that differ clearly in lightness, and check the pair with the <a href="/color-tools/contrast-checker">contrast checker</a>.</li><li>For a complete set of colors chosen to remain distinguishable, see our <a href="/color-tools/color-blind-safe-palettes">color blind safe palettes</a>.</li></ul>' +
+ '<h2>All colors by family</h2>' + chart +
+ '<p>Want to check your own color vision? Take our free ' + T + '. It is a screening tool, not a medical diagnosis; an optometrist or ophthalmologist can diagnose color vision deficiency.</p>' + DISCLAIM,
   scripts: ['/js/pset.mjs'],
-  faq: [['Which colors are hardest for color blind people?', 'For the common red-green types, reds, greens, oranges, browns and some yellows fall on the same confusion lines. Each color page lists the specific named colors that become nearly identical.'],
+  faq: [
+    ['Which colors are hardest for color blind people?', 'For the common red-green types, reds, greens, oranges, browns and some yellows fall on the same confusion lines. Each entry in the chart lists the specific named colors that become nearly identical.'],
     ['Are these simulations exact?', 'No simulation shows exactly what one person sees, because severity varies. They are a good guide to which colors are likely to be confused.'],
-    ['Can I use these colors in my designs?', 'Yes, they are standard CSS named colors. Use the design tips on each page and never rely on color alone to carry meaning.']],
+    ['Can I use these colors in my designs?', 'Yes, they are standard CSS named colors. Check the contrast of text against its background and never rely on color alone to carry meaning.'],
+  ],
   related: ['/color-tools/color-blindness-simulator', '/color-tools/contrast-checker', '/color-tests/pairs'],
 };
 export const colorPages = [index, ...members];
+export const colorRedirects = C.filter((c) => !RETAINED.has(c.name)).map((c) => [urlOf(c.name), BASE + '#' + anchor(c)]);
 export { urlOf as colorUrl };
