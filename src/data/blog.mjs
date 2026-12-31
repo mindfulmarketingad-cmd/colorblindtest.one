@@ -132,7 +132,11 @@ ${fig(hueSvg, 'Correct order vs an order with crossings.')}
 <li><strong>Use tools.</strong> The <a href="/color-tools/color-picker">color picker</a> names colors from a photo; the simulator helps family and colleagues understand what you see.</li>
 <li><strong>Know your rights at work and school.</strong> See <a href="/blog/color-blindness-and-jobs">color blindness and jobs</a> and <a href="/blog/color-blindness-in-children">color blindness in children</a>.</li>
 </ol>
-<p class="cta-inline"><a class="btn btn-primary" href="/#test">Start the color blind test</a> <a class="btn btn-outline" href="/color-tests">View other tests</a></p>`,
+<p class="cta-inline"><a class="btn btn-primary" href="/#test">Start the color blind test</a> <a class="btn btn-outline" href="/color-tests">View other tests</a></p>
+<h2 id="glasses-after-a-screen">Glasses after a screen, not during it</h2>
+<p>Do not wear color blind glasses while you take an online or clinical plate test. They change the colors the test is measuring. Away from the test, some people with mild to moderate red-green deficiency try a lighter indoor lens or an outdoor one. EnChroma’s Eton listing is one frame sold with an indoor lens or an outdoor lens. It is not a cure, and the return window is on the listing. A Philippines licence medical is a different task: see the <a href="/color-tests/lto-color-blind-test">LTO color blind test</a>.</p>
+{{disclosure}}
+{{product:enchroma-eton}}`,
     faq: [
       ['Are online color blind tests accurate?', 'They are reliable screening tools when you use good screen settings, but they cannot diagnose. Confirm any result with an eye care professional.'],
       ['How long does an online color blind test take?', 'Our main <a href="/">color blind test</a> takes about 2 minutes. Hue tests take longer.'],
@@ -295,7 +299,8 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
 <h2>How color blind drivers read signals</h2>
 <ul><li><strong>Position:</strong> in vertical signals red is on top and green on the bottom; in horizontal ones red is usually on the left.</li><li><strong>Brightness:</strong> protans may see red lights as dim, so they rely on position.</li><li><strong>Signal design:</strong> signal greens are often blue-tinted, which helps red-green color blind drivers separate them.</li></ul>
 <h2>Safety tips</h2>
-<ul><li>Take extra care with single flashing lights and brake lights in bright sun.</li><li>Do not wear dark outdoor color blind glasses at night.</li><li>Know your type: take our ${T} and the <a href="/color-tests/farnsworth-lantern-test">lantern test</a>.</li></ul>`,
+<ul><li>Take extra care with single flashing lights and brake lights in bright sun.</li><li>Do not wear dark outdoor color blind glasses at night.</li><li>Know your type: take our ${T} and the <a href="/color-tests/farnsworth-lantern-test">lantern test</a>.</li></ul>
+<p>Rules differ by place. The <a href="/blog/driving">driving rules index</a> covers US states and other countries. For a Philippines licence medical, the practice plates and the sourced certificate rules are on the <a href="/color-tests/lto-color-blind-test">LTO color blind test</a> page.</p>`,
     faq: [['Can I get a CDL if I am color blind?', 'You must be able to recognize red, green and amber traffic signal colors under federal rules. A medical examiner decides; mild deficiency may still meet the standard.']],
     sources: ['fmcsa', 'nei'],
     related: ['/color-tests/farnsworth-lantern-test', '/color-tests/color-vision-test-for-jobs', '/color-blind-glasses/best-outdoor-and-indoor-color-blind-glasses'],
@@ -317,30 +322,59 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
     related: ['/color-tests/color-vision-test-for-jobs', '/color-tests/farnsworth-lantern-test', '/color-tools/color-picker'],
   },
   {
-    url: '/blog/ishihara-test-explained', hub: 'blog', kind: 'article', icon: 'ishihara', nav: 'The Ishihara Test Explained', updated: '2026-12-12',
-    h1: 'The Ishihara Test Explained: Plates, Scoring and Limits',
-    title: 'Ishihara Test Explained – How the Plates Work and How They Are Scored',
-    description: 'What the Ishihara color blindness test is, how it is given, the five plate types, how scores are read, why numbers vanish, what it misses and how to try it online.',
-    intro: 'The Ishihara test is the dotted-number color vision test most people know from school or a work medical. It is a fast screen for red-green color blindness. Here is how it is given, how it is scored and what it cannot tell you.',
-    body: `<h2>What the Ishihara test is</h2>
-<p>The Ishihara test is a book of plates made of colored dots. Each plate hides a number or a winding line in dots of one color among background dots of another. People with typical color vision read the figure; people with red-green color blindness read a different number or nothing at all. Japanese ophthalmologist Shinobu Ishihara first published the plates in 1917, and editions with 14, 24 and 38 plates are still used in clinics, schools and workplace screening.</p>
-<h2>How the test is given</h2>
-<p>The test is meant to be done in a fixed way, because lighting and timing change the result. The instructions that come with the 14-plate edition say:</p>
-<ul><li><strong>Light:</strong> a room lit adequately by daylight. Direct sunlight or electric light can change how the plate colors look.</li><li><strong>Distance:</strong> plates held about 75 cm (around 30 inches) from the eyes.</li><li><strong>Time:</strong> an answer for each plate without more than about three seconds' delay.</li></ul>
-<p>Wear your usual glasses or contact lenses, but not tinted or color-enhancing lenses. Answer with your first impression.</p>
+    url: '/blog/ishihara-test-explained', hub: 'blog', kind: 'article', icon: 'ishihara', nav: 'Ishihara Color Blind Test', updated: '2026-12-17',
+    h1: 'The Ishihara Test: How the Ishihara Color Blind Test Works',
+    title: 'Ishihara Test – How the Ishihara Color Blind Test Works',
+    description: 'The Ishihara color blind test screens red-green deficiency with dotted plates. Plate types, the 14-plate scoring rule, what it misses, and online tests versus a clinic.',
+    intro: 'The Ishihara test is the dotted-plate color blind test used in clinics, schools and job medicals. It is a fast screen for red-green color blindness. Here is how the plates work, how a score is read, and what a screen cannot tell you.',
+    leadCta: { href: '/color-tests/ishihara-test', label: 'Take the free Ishihara-style test' },
+    body: `<p>If you want to try the task now, take our <a href="/color-tests/ishihara-test">free Ishihara-style color blind test</a>. Those plates are original and drawn in your browser. They are not copies of Ishihara’s book, and a result on a screen is not a clinical score.</p>
+<h2>What the Ishihara test is</h2>
+<p>The Ishihara test is a book of plates made of colored dots. Each plate hides a number, or on some plates a winding line, in one set of dots among background dots of another color. People with typical color vision read the figure the key expects. People with red-green color blindness may read a different number, or no number at all. Japanese ophthalmologist Shinobu Ishihara first published the plates in 1917. Editions with 14, 24 and 38 plates are still used in clinics, schools and workplace screening. The National Eye Institute describes color vision deficiency as trouble telling certain colors apart, which is the difference these plates are built to reveal.</p>
+<h2>How Ishihara plates work</h2>
+<p>The figure dots and the background dots are chosen so that, for someone missing or weak in one cone type, both sets fall on the same confusion line and look like one color. The number vanishes because the color difference that would outline it is the difference that person cannot see. Dot size and lightness are varied on purpose, so you cannot trace the figure by its edge or by which dots are lighter. That is the whole trick: brightness is noise, and hue along one cone axis is the only signal.</p>
+<p>Our guide to <a href="/blog/how-does-an-online-color-blind-test-work">how an online color blind test works</a> shows the cone curves behind that idea. On our own plates the program pushes the figure and the background apart along a single cone axis: the long-wavelength (L) cones for a protan plate, the medium-wavelength (M) cones for a deutan plate, and, as an extra the printed book does not include, the short-wavelength (S) cones for a tritan plate. A smaller push makes a harder plate. That is how an online test estimates severity. The printed book is not built to grade severity that way.</p>
 <h2>The five plate types</h2>
-<ul><li><strong>Demonstration plate:</strong> readable by almost everyone; it checks that you understand the task.</li><li><strong>Transformation plates:</strong> typical and red-green deficient viewers read different numbers.</li><li><strong>Vanishing plates:</strong> a number visible to typical vision disappears for red-green deficiency.</li><li><strong>Hidden-digit plates:</strong> a number seen mainly by people with red-green deficiency.</li><li><strong>Classification plates:</strong> help separate protan (red-weak) from deutan (green-weak) types. Some plates ask you to trace a winding line instead of reading a number.</li></ul>
+<p>The instructions supplied with the 14-plate edition sort the plates by what they are for. The names below are the usual clinical names for those jobs:</p>
+<ul>
+<li><strong>Demonstration plate.</strong> Almost everyone can read it, including many people with red-green deficiency. It checks that you understand the task and that the light is good enough to try the rest. In the 14-plate instructions the first plate is the one both groups are expected to read.</li>
+<li><strong>Transformation plates.</strong> Typical color vision and red-green deficiency read different numbers. A “wrong” number is information, not a misread digit.</li>
+<li><strong>Vanishing plates.</strong> A number that typical color vision can read disappears for red-green deficiency.</li>
+<li><strong>Hidden-digit plates.</strong> A number that people with red-green deficiency are more likely to see than people with typical color vision. Seeing it is not a better score. It is the pattern the key expects from deficiency.</li>
+<li><strong>Classification plates.</strong> Used to separate protan (red-weak) from deutan (green-weak). Longer books also include plates where you trace a winding path instead of naming a number, which is how the test is given to people who do not read digits.</li>
+</ul>
+<p>A 14-plate book is a short screen. A 38-plate book repeats each job more times. The scoring table further down is the rule printed with the 14-plate edition, not a rule we invented for every edition.</p>
+<h2>How the test is given</h2>
+<p>The test is meant to be done in a fixed way, because lighting and timing change which dots you can separate. The instructions that come with the 14-plate edition say:</p>
+<ul>
+<li><strong>Light:</strong> a room lit adequately by daylight. Direct sunlight, or ordinary electric light, can change how the plate colors look.</li>
+<li><strong>Distance:</strong> the plates held about 75 cm (around 30 inches) from the eyes, at a right angle to the line of vision.</li>
+<li><strong>Time:</strong> an answer for each plate within about three seconds. The instructions say the examiner should not allow more than about three seconds of delay.</li>
+</ul>
+<p>Wear your usual clear glasses or contact lenses if you need them to see the page sharply. Do not wear tinted lenses or color-filtering glasses. Answer with your first impression, and do not let someone trace the number for you. The same conditions are why an online test asks you to turn night mode off and sit about an arm’s length from the screen.</p>
 <h2>How the Ishihara test is scored</h2>
-<p>Scoring counts how many of the screening plates you read the way a person with typical color vision would. The 14-plate edition's instructions give this rule:</p>
-<table class="tbl"><thead><tr><th>Plates read normally (14-plate edition)</th><th>How it is read</th></tr></thead><tbody>
+<p>Scoring counts how many of the screening plates you read the way a person with typical color vision would. It does not count how confident you felt. The 14-plate edition’s instructions give this rule:</p>
+<table class="tbl"><thead><tr><th>Plates read as a person with typical color vision would</th><th>How the instructions read it</th></tr></thead><tbody>
 <tr><td>10 or more</td><td>Color vision regarded as normal</td></tr>
 <tr><td>8 or 9</td><td>Rare; other tests, such as an anomaloscope, are needed</td></tr>
-<tr><td>7 or fewer</td><td>Color vision regarded as deficient</td></tr></tbody></table>
-<p>Longer editions use the same idea with more plates and their own cut-offs. A plate score tells you whether a red-green deficiency is likely and, from the classification plates, whether it looks protan or deutan. It does not grade severity well; that needs an anomaloscope or an arrangement test. See <a href="/blog/color-vision-tests-at-the-eye-doctor">color vision tests at the eye doctor</a>.</p>
-<h2>Why the numbers vanish</h2>
-<p>The figure and background dots are chosen so that, for a person missing or weak in one cone type, both sets fall on the same confusion line and look like the same color. Random dot sizes and lightness stop you finding the figure by its outline or brightness. Our guide <a href="/blog/how-does-an-online-color-blind-test-work">how does an online color blind test work?</a> explains the color science with diagrams.</p>
+<tr><td>7 or fewer</td><td>Color vision regarded as deficient</td></tr>
+</tbody></table>
+<p>Longer editions use the same idea with more plates and their own cut-offs. Some employers require more correct plates than the booklet’s “normal” line. A plate score can suggest a red-green deficiency and, from the classification plates, whether it looks protan or deutan. It does not grade severity well. Mild <a href="/blog/deuteranomaly">deuteranomaly</a>, the most common type, and a strong deficiency can miss many of the same plates. Severity is what an <a href="/color-tests/anomaloscope-test">anomaloscope</a> or a hue-arrangement test is for. What a clinic visit looks like is in <a href="/blog/color-vision-tests-at-the-eye-doctor">color vision tests at the eye doctor</a>.</p>
 <h2>What the Ishihara test cannot tell you</h2>
-<ul><li><strong>Blue-yellow color blindness.</strong> The plates are designed for red-green deficiency; the instructions say they are not designed to diagnose blue-yellow (tritan) defects. See <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia</a>.</li><li><strong>Severity.</strong> Mild and strong deficiencies can fail the same plates. The most common type, <a href="/blog/deuteranomaly">deuteranomaly</a>, ranges from barely noticeable to strong.</li><li><strong>Total color blindness.</strong> Colour Blind Awareness notes that people diagnosed only with plates are sometimes wrongly told they are "totally" color blind; a full exam can clarify this. See <a href="/blog/achromatopsia">achromatopsia</a>.</li><li><strong>Acquired changes.</strong> A new difficulty with colors, or a difference between the eyes, needs an eye exam rather than a repeat of the plates (National Eye Institute).</li></ul>`,
+<ul>
+<li><strong>Blue-yellow color blindness.</strong> The plates are designed for red-green deficiency. The 14-plate instructions say the test is not designed to diagnose blue-yellow (tritan) defects. See <a href="/blog/tritanopia-blue-yellow-color-blindness">tritanopia</a> and the <a href="/color-tests/blue-yellow-test">blue-yellow test</a>.</li>
+<li><strong>Severity.</strong> A fail is a fail. It does not say mild, moderate or strong. Deuteranomaly in particular runs from barely noticeable to nearly as strong as deuteranopia.</li>
+<li><strong>Total color blindness.</strong> Colour Blind Awareness notes that people screened only with plates are sometimes told they are “totally” color blind. That label is usually wrong. Total color blindness is <a href="/blog/achromatopsia">achromatopsia</a>, which is rare and affects sharpness and glare as well as color.</li>
+<li><strong>Acquired changes.</strong> A new difficulty with colors, or a difference between the two eyes, needs an eye exam rather than another pass through the book. The National Eye Institute lists eye disease, some medicines and injury among the causes of acquired color vision loss.</li>
+<li><strong>A licence or a job decision.</strong> The booklet’s 10-out-of-14 rule is not a driving or hiring standard. In the Philippines, the LTO orders we could read require a medical certificate that says the applicant is not colorblind, but they do not name Ishihara or a pass mark. Practice plates and that sourcing are on the <a href="/color-tests/lto-color-blind-test">LTO color blind test</a> page.</li>
+</ul>
+<h2>Online Ishihara test vs a clinical book</h2>
+<p>A clinic uses a printed book in daylight, at a set distance, with about three seconds a plate, and compares your answers with the key in the instructions. An online Ishihara-style test uses a phone or laptop that is not color-calibrated. Night mode, brightness, the panel and the room light all move the dots. That is why an online result is a screen you use to decide whether to book an exam, not the number an examiner writes down.</p>
+<p>Our <a href="/color-tests/ishihara-test">Ishihara-style test</a> and the main <a href="/">color blind test</a> generate new plates each time, so there is no key to memorize. They add tritan plates the printed book leaves out. They still are not a substitute for the book under standard light. If a school, an employer or a licensing clinic wants a result, ask which edition it uses and which score it accepts. Other ways to look at the same question are the <a href="/color-tests/cambridge-color-test">Cambridge-style test</a>, the <a href="/color-tests/farnsworth-d100-hue-test">D-100 hue test</a> and the <a href="/color-tests/red-green-test">red-green test</a>. How often each type shows up is in <a href="/blog/how-common-is-color-blindness">how common is color blindness</a>.</p>
+<h2>If the plates suggest a deficiency</h2>
+<p>The next step is an eye exam, not a purchase. Color-filtering glasses do not make Ishihara plates readable in a way an examiner will accept, and you should take them off for any plate test, online or printed. After an eye doctor has told you the type, some people with mild to moderate red-green deficiency compare an outdoor lens for everyday color. Pilestone’s TP-012 listing is Lens A, which that listing recommends for mild to moderate red-green deficiency. It is not a cure and it is not for this test. Read <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a> before you buy, and check the return window on the listing.</p>
+{{disclosure}}
+{{product:pilestone-tp012}}`,
     faq: [
       ['What does the Ishihara test check for?', 'Red-green color blindness: protan (red-weak) and deutan (green-weak) types. It is not designed to diagnose blue-yellow (tritan) color blindness.'],
       ['How many plates are in the Ishihara test?', 'Editions with 14, 24 and 38 plates are in use. Shorter editions are quicker screens; the 38-plate edition has more plates of each type.'],
@@ -349,7 +383,7 @@ ${[['European Caucasian', 8, 'about 8%'], ['Chinese and Japanese', 6.5, '4–6.5
       ['Can you cheat the Ishihara test?', 'Not reliably, and there is no point: the goal is to understand your vision so you can adapt or get support. Glasses that change colors are not allowed in clinical or job testing.'],
     ],
     sources: [['Ishihara, Tests for Colour-Blindness: instructions for the 14-plate edition (copy hosted by Stanford VISTA Lab)', 'https://web.stanford.edu/group/vista/wikiupload/0/0a/Ishihara.14.Plate.Instructions.pdf'], 'cbaTypes', 'aao', 'nei'],
-    related: ['/color-tests/ishihara-test', '/blog/color-vision-tests-at-the-eye-doctor', '/blog/deuteranomaly', '/color-tools/color-blindness-simulator'],
+    related: ['/color-tests/ishihara-test', '/color-tests/lto-color-blind-test', '/blog/color-vision-tests-at-the-eye-doctor', '/blog/deuteranomaly', '/color-tests/anomaloscope-test'],
   },
   {
     url: '/blog/tritanopia-blue-yellow-color-blindness', hub: 'blog', kind: 'article', icon: 'blueyellow', nav: 'Tritanopia (Blue-Yellow)', updated: '2026-12-13',

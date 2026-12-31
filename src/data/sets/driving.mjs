@@ -94,7 +94,7 @@ const C = [
   ['South Africa', 'none', 'South Africa\'s driver eyesight regulation tests acuity and field, not colour.', 'Regulation 102 of the National Road Traffic Regulations, 2000 sets the eyesight standards: for codes A1, A, B and EB, 6/12 in each eye or 6/9 in the better eye, plus a minimum field of vision; stricter acuity applies to heavy codes. It contains no colour vision criterion.', 'Heavy vehicle codes (C1, C, EC1, EC) need 6/9 in each eye, again without a colour criterion.', [['acts.co.za – National Road Traffic Regulations, reg. 102', 'https://www.acts.co.za/national-road-traffic-act-1996/r225_102__defective_vision_dis.php']]],
 ];
 const ST = { none: 'No colour vision requirement', commercial: 'Colour check for commercial licences only', advice: 'No formal test; should recognise signals', required: 'Colour recognition required', restricted: 'Restrictions depend on severity' };
-const GLASSES = new Set(['European Union', 'India', 'New Zealand', 'Philippines', 'Singapore', 'South Korea', 'United Kingdom']);
+const GLASSES = new Set(['Australia', 'Brazil', 'Canada', 'China', 'European Union', 'Germany', 'India', 'Japan', 'New Zealand', 'Philippines', 'Singapore', 'South Korea', 'United Kingdom']);
 const GLASSES_BLOCK = `<h2>Daylight glasses are not a licence shortcut</h2>
 <p>Nothing in the rule above changes if you buy glasses. Outdoor color blind lenses are dark, like sunglasses. Some drivers with mild to moderate red-green deficiency try them in daylight, and they are the wrong tool at night or in a colour-vision exam. If you experiment, do it first as a passenger. This is one outdoor listing we checked.</p>
 {{disclosure}}
@@ -112,6 +112,7 @@ const countryMembers = C.map(([name, status, short, detail, comm, src], i) => {
     card: ST[status],
     intro: pick(name, [`What ${the}${name} requires from colour blind drivers, based on the official rules, plus what changes for professional drivers.`, `Can you drive with colour blindness in ${the}${name}? Here is the official rule, what it means in practice, and how it compares with other countries.`, `Colour vision rules for drivers in ${the}${name}, from the official source, with tips for driving safely with a colour vision deficiency.`]),
     body: `<p class="verdict"><strong>Short answer:</strong> ${short}</p>
+${name === 'Philippines' ? `<p>The colour check is part of the medical certificate from an LTO-accredited clinic. Administrative Order AVT-2015-026 tells the physician to state that the applicant is not colour blind, but the orders we could read do not name the plate book or a pass mark. Practice plates, and a sourced guide to the certificate, the condition codes and what is still unconfirmed, are on the <a href="/color-tests/lto-color-blind-test">LTO color blind test</a> page.</p>` : ''}
 <div class="ps" data-ps="signals"></div>
 <h2>What the rules say</h2><p>${detail}</p>
 <table class="facts"><tbody><tr><th>Status</th><td>${ST[status]}</td></tr><tr><th>Official source</th><td>${src.map(([t, u]) => `<a href="${u}" rel="noopener" target="_blank">${t}</a>`).join('<br>')}</td></tr></tbody></table>
@@ -140,10 +141,11 @@ const index = {
 <h2>Other countries</h2><table class="facts"><thead><tr><th>Country</th><td><strong>Colour rule</strong></td></tr></thead><tbody>${countryMembers.map((m) => `<tr><th><a href="${m.url}">${m.nav}</a></th><td>${ST[m.status]}</td></tr>`).join('')}</tbody></table>
 <p>Countries we researched but left out because we could not confirm the current official rule: Italy, Ireland, France, the Netherlands, the United Arab Emirates, Mexico, Malaysia and Switzerland.</p>
 <p>Rules change, and many agencies publish their vision standards only in forms or medical guidance. Every page links to the official source we used, and where a source could not be confirmed we say so and point you to the licensing agency instead.</p>
+<p>Applying in the Philippines? The medical-certificate wording and a practice plate test are on the <a href="/color-tests/lto-color-blind-test">LTO color blind test</a>.</p>
 <p>New to the topic? Start with our guide to <a href="/blog/color-blindness-and-driving">color blindness and driving</a> or take the free ${T}.</p>
 ${GLASSES_BLOCK}
 ${DISCLAIM}`,
   faq: [['Can you drive if you are color blind?', 'In most places, yes. The US, UK, EU, Australia and New Zealand set no color requirement for regular licenses. Some countries, such as Japan, China, South Korea and Singapore, require applicants to recognize signal colors.'], ['Do truck drivers need normal color vision?', 'US interstate CDL drivers must recognize red, green and amber signal colors (49 CFR 391.41(b)(10)), which is not the same as normal color vision.'], ['How current is this information?', 'Each page was last reviewed on December 7, 2026 and links to its source. Always check with the licensing authority.']],
-  sources: [S.cfr, S.eyewiki], related: ['/blog/color-blindness-and-driving', '/color-tests/farnsworth-lantern-test', '/blog/jobs'],
+  sources: [S.cfr, S.eyewiki], related: ['/color-tests/lto-color-blind-test', '/blog/color-blindness-and-driving', '/color-tests/farnsworth-lantern-test', '/blog/jobs'],
 };
 export const drivingPages = [index, ...stateMembers, ...countryMembers];

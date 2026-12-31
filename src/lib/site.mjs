@@ -21,7 +21,7 @@ export const imageFor = (url) => `/images/${slugOf(url)}.webp`;
 export function productCard(key) {
   const p = PRODUCTS[key];
   if (!p) throw new Error(`Unknown product ${key}`);
-  return `<div class="product"><div class="product-ico">${icon('glasses', 40)}</div><div class="product-body">
+  return `<div class="product"><div class="product-ico">${icon(p.icon || 'glasses', 40)}</div><div class="product-body">
     <p class="eyebrow">${p.brand}</p><h3 class="product-name">${p.name}</h3><p class="product-best"><strong>Best for:</strong> ${p.bestFor}</p>
     <ul>${p.points.map((x) => `<li>${x}</li>`).join('')}</ul>
     <a class="btn btn-primary" href="${amazonUrl(p.asin)}" rel="sponsored nofollow noopener" target="_blank">Check price on Amazon</a>

@@ -106,7 +106,12 @@ ${local}`,
 <p>The picker converts your color to the CIELAB color space and finds the closest of the 148 named colors in the CSS Color specification, measured by color difference (ΔE). If the difference is under 2, it is effectively an exact match. Color names are a practical aid: the National Eye Institute notes that apps which identify colors from photos can help people with color vision deficiency.</p>
 <h2>Uses</h2>
 <ul><li>Check a clothing or paint color from a photo.</li><li>Grab exact HEX codes for design work.</li><li>Pair with the <a href="/color-tools/color-mixer">color mixer</a> or <a href="/color-tools/color-wheel">color wheel</a> to build palettes.</li></ul>
-<p>Wondering whether you see colors normally? Take our ${T}.</p>${local}`,
+<p>Wondering whether you see colors normally? Take our ${T}.</p>
+<h2>Naming a color is separate from filtering one</h2>
+<p>This picker works whether or not you own glasses. If you already know you have mild to moderate red-green deficiency and you also want to try a lighter indoor lens for rooms and screens, EnChroma’s Eton listing includes an Indoor Universal option as well as outdoor lenses. The lens does not name colors for you, it is not for a color vision exam, and it is not a cure.</p>
+{{disclosure}}
+{{product:enchroma-eton}}
+${local}`,
     faq: [['Can I pick a color from a screenshot?', 'Yes. Upload the image, then tap or click the pixel you want.']],
     related: ['/color-tools/hex-to-rgb', '/blog/designing-for-color-blindness', '/color-tests/color-personality-test'],
   },

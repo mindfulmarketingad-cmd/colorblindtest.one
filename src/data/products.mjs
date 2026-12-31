@@ -1,5 +1,6 @@
-// Amazon products used on the Color Blind Glasses hub. Every ASIN was opened on amazon.com on 2026-12-07
-// and the facts below come from the listing text. Prices and ratings are deliberately not stored.
+// Amazon products. Glasses ASINs were opened on amazon.com on 2026-12-07.
+// muffin-match (B00H56I05O) was confirmed on its Amazon product page on 2026-12-17.
+// Facts below come from the listing text. Prices and ratings are deliberately not stored.
 export const PRODUCTS = {
   'enchroma-california': {
     asin: 'B09NYNDXK3', brand: 'EnChroma', name: 'EnChroma California (Outdoor Deutan / Protan)',
@@ -30,6 +31,16 @@ export const PRODUCTS = {
     asin: 'B07G85QWND', brand: 'Pilestone', name: 'Pilestone TP-025 (Lens B)',
     bestFor: 'Strong or severe red-green color blindness',
     points: ['Lens B, a darker tint Pilestone describes for strong/severe deutan and protan deficiency', 'Listed for indoor and outdoor use', 'Pilestone calls it its most popular lens', 'Pilestone states a 60-day return policy in the US'],
+  },
+  'muffin-match': {
+    asin: 'B00H56I05O', brand: 'Learning Resources', name: 'Mini Muffin Match Up', icon: 'kids',
+    bestFor: 'Colour-name and sorting practice for children about 3 to 7',
+    points: [
+      'Listing says the set is for ages 3 and up; the manufacturer age on the listing is 36 months to 7 years',
+      'Described for colour recognition, matching, sorting and counting',
+      'Includes a muffin pan, 60 mini muffin counters, squeezy tweezers, two dice, 12 double-sided sorting inserts and an activity guide',
+      'Activity guide warns of small parts and says the set is not for children under 3. It is not a colour vision test',
+    ],
   },
   'pilestone-styles': {
     asin: 'B0H5C5ZFFQ', brand: 'Pilestone', name: 'Pilestone multi-style listing (incl. blue-yellow and clip-on lenses)',

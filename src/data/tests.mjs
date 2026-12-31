@@ -1,4 +1,5 @@
 // Color Tests hub. Order = order on the hub page and homepage grid. `extra: true` marks tests beyond the user's core list.
+import { ltoTestPage } from './lto-test.mjs';
 const T = '<a href="/">color blind test</a>';
 const disclaimer = '<p class="note"><strong>Screening only, not a medical diagnosis.</strong> Online results depend on your screen and lighting. If you are worried about your color vision, or it has changed, see an optometrist or ophthalmologist.</p>';
 
@@ -11,6 +12,7 @@ export const testPages = [
     intro: 'Every test here runs in your browser, is free, and needs no sign-up. Start with the Ishihara-style test for a quick screen, then use the others to look at your color vision from different angles.',
     body: `<h2>Which test should I take?</h2>
 <p>If you only take one, take the <a href="/color-tests/ishihara-test">Ishihara test</a> or the main ${T} on our homepage. It is the fastest way to screen for red-green color blindness, the most common type. The <a href="/color-tests/farnsworth-d100-hue-test">Farnsworth D-100 hue test</a> and the <a href="/color-tests/cambridge-color-test">Cambridge color test</a> look at finer color discrimination and can hint at blue-yellow problems that plate tests miss. The <a href="/color-tests/farnsworth-lantern-test">lantern test</a> mimics the signal-light checks used for some jobs. The <a href="/color-tests/anomaloscope-test">anomaloscope practice test</a> shows the red–green matching task clinics use when they need a precise classification.</p>
+<p>Applying for a driver’s licence in the Philippines? The <a href="/color-tests/lto-color-blind-test">LTO color blind test</a> is a plate practice screen plus a sourced guide to the medical certificate. It is not the LTO exam.</p>
 <p>Want to know how these methods work? Read our guide: <a href="/blog/how-does-an-online-color-blind-test-work">How does an online color blind test work?</a></p>
 ${disclaimer}`,
     faq: [
@@ -44,8 +46,9 @@ ${disclaimer}`,
       ['Can the Ishihara test detect blue-yellow color blindness?', 'No. The original plates target red-green deficiency. Our version adds blue-yellow (tritan) plates as an extra screen.'],
       ['What if I can see every number?', 'That is consistent with typical color vision. Screens vary, so see an eye care professional if you notice color problems in daily life.'],
     ],
-    related: ['/blog/ishihara-test-explained', '/color-tests/anomaloscope-test', '/color-blind-glasses/best-glasses-for-red-green-color-blindness', '/color-tools/color-blindness-simulator'],
+    related: ['/blog/ishihara-test-explained', '/color-tests/lto-color-blind-test', '/color-tests/anomaloscope-test', '/color-tools/color-blindness-simulator'],
   },
+  ltoTestPage,
   {
     url: '/color-tests/farnsworth-d100-hue-test', hub: 'tests', kind: 'test', icon: 'd100', nav: 'Farnsworth D-100 Hue Test',
     h1: 'Farnsworth D-100 Hue Test (Online Hue Arrangement)',
@@ -60,6 +63,10 @@ ${disclaimer}`,
 <h2>How our online version works</h2>
 <p>We use 48 on-screen chips with equal CIELAB lightness and chroma, in 4 rows of 11 loose chips. Each chip gets the classic error score: the difference between its number and each neighbor's, minus 2. A perfect row scores 0. The program then compares where your errors cluster with where a simulated protan, deutan or tritan observer would struggle, and reports the closest pattern.</p>
 <p>Phones and laptop screens are not color-calibrated, so small error scores are common even with typical vision. For a faster screen, take the main ${T}, or try the shorter <a href="/color-tests/hue-arrangement-test">15-chip hue arrangement test</a>.</p>
+<h2>Glasses do not change an arrangement score</h2>
+<p>Take this test without color-filtering glasses. A lens is not how a hue test is meant to be done, and it will not turn a pattern of errors into a perfect row. Away from the test, some people with mild to moderate red-green deficiency try a lens for everyday color. Pilestone’s TP-012 listing is Lens A, which that listing recommends for mild to moderate red-green deficiency. It is not a cure. Check the return window on the listing.</p>
+{{disclosure}}
+{{product:pilestone-tp012}}
 ${disclaimer}`,
     faq: [
       ['What is a normal score on the 100 hue test?', 'In the clinic, scores depend on age and test conditions. On our simplified 48-chip version, a total error score close to 0 means a near-perfect arrangement.'],
@@ -123,6 +130,10 @@ ${disclaimer}`,
 <h2>How our version works</h2>
 <p>Our test is an original, simplified version of the same idea. The C and the background differ only in what one cone type sees, and dot brightness is randomized to hide brightness cues. Three interleaved staircases (one per cone axis) lower the difference after two correct answers in a row and raise it after a miss. Your threshold is the average at the last few turning points. Unlike plate tests, it can pick up <a href="/blog/tritanopia-blue-yellow-color-blindness">blue-yellow (tritan) problems</a>.</p>
 <p>Because your screen is not calibrated, compare the three axes with each other rather than reading the numbers as clinical values. Take the main ${T} too, and see <a href="/blog/how-does-an-online-color-blind-test-work">how online color blind tests work</a>.</p>
+<h2>A lens is a different question from a threshold</h2>
+<p>Do not wear color-filtering glasses for this test. The staircases are trying to measure the smallest color difference you can see, and a tint changes that difference. After you know your type, some people with mild to moderate red-green deficiency look at a frame that can be bought with an indoor or an outdoor lens. EnChroma’s Eton listing is one of those. It does not lower a clinical threshold and it is not a cure.</p>
+{{disclosure}}
+{{product:enchroma-eton}}
 ${disclaimer}`,
     faq: [
       ['Why do I have to guess sometimes?', 'Adaptive tests deliberately push to the edge of what you can see. Guessing is expected and the staircase accounts for it.'],
@@ -216,6 +227,10 @@ ${disclaimer}`,
     body: `<h2>About 15-cap hue tests</h2>
 <p>Short hue arrangement tests such as the Farnsworth D-15 use 15 caps spanning the hue circle. They are quick and are designed to separate moderate-to-severe color vision deficiency from milder forms. People with protan, deutan or tritan defects tend to make characteristic "crossings" across the hue circle. Our version compares your order with the order a simulated dichromat would produce.</p>
 <p>For a more detailed version with 48 chips, try the <a href="/color-tests/farnsworth-d100-hue-test">Farnsworth D-100 hue test</a>. For a quick screen, take the main ${T}.</p>
+<h2>Stronger deficiencies and everyday lenses</h2>
+<p>A 15-cap arrangement test is meant to flag moderate to severe deficiency, not to sell glasses. Take it with color-filtering lenses off. If an eye doctor has already found a strong red-green deficiency, Pilestone’s TP-025 listing is Lens B, which that listing describes for strong or severe deutan and protan deficiency. It is darker, it is not a cure, and it will not turn a failed arrangement test into a pass.</p>
+{{disclosure}}
+{{product:pilestone-tp025}}
 ${disclaimer}`,
     faq: [['Is a perfect order a pass?', 'A near-perfect order is consistent with typical color vision, but an online version is only a screen.']],
     related: ['/color-tests/farnsworth-d100-hue-test', '/blog/types-of-color-blindness', '/color-tools/color-wheel'],
@@ -236,7 +251,11 @@ ${disclaimer}`,
 </tbody></table>
 <p>Other fields that often screen color vision include electrical and electronics work (color-coded wiring), the military, policing and firefighting, maritime work, and some laboratory and design roles. Employers set their own policies, and the test used (plates, lantern or <a href="/color-tests/anomaloscope-test">anomaloscope</a>) matters. Read <a href="/blog/color-blindness-and-jobs">color blindness and jobs</a> and <a href="/blog/color-blindness-and-driving">color blindness and driving</a>.</p>
 <h2>Practice is not certification</h2>
-<p>This quick screen and our <a href="/color-tests/farnsworth-lantern-test">lantern test</a> can help you see where you stand, but only an authorized examiner can certify you. Color blind glasses are generally <strong>not</strong> accepted for occupational color vision tests – see <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a> For a fuller screen, take the main ${T}.</p>
+<p>This quick screen and our <a href="/color-tests/farnsworth-lantern-test">lantern test</a> can help you see where you stand, but only an authorized examiner can certify you. Color blind glasses are generally <strong>not</strong> accepted for occupational color vision tests – see <a href="/blog/do-color-blind-glasses-work">do color blind glasses work?</a> For a fuller screen, take the main ${T}. A Philippines licence medical is covered separately on the <a href="/color-tests/lto-color-blind-test">LTO color blind test</a> page.</p>
+<h2>Everyday color, after the exam</h2>
+<p>The standards above are about the test you are asked to pass, not about glasses you might wear on a day off. Pilestone’s TP-012 listing is Lens A, described on the listing for mild to moderate red-green deficiency. It does not change a job standard. Match the lens to your type and read the return policy.</p>
+{{disclosure}}
+{{product:pilestone-tp012}}
 ${disclaimer}`,
     faq: [['Can I wear color blind glasses during a job color vision test?', 'Generally no – tinted lenses can distort plate tests, and many standards prohibit them. Check with the examiner.']],
     related: ['/blog/color-blindness-and-jobs', '/blog/color-blindness-and-driving', '/color-tests/farnsworth-lantern-test', '/color-tests/anomaloscope-test'],
